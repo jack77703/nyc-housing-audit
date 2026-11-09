@@ -1,0 +1,69 @@
+{
+  "files": {
+    "registration_contacts": {
+      "bytes": 81112886,
+      "column_count": 15,
+      "columns": [
+        "registrationcontactid",
+        "registrationid",
+        "type",
+        "contactdescription",
+        "corporationname",
+        "title",
+        "firstname",
+        "middleinitial",
+        "lastname",
+        "businesshousenumber",
+        "businessstreetname",
+        "businessapartment",
+        "businesscity",
+        "businessstate",
+        "businesszip"
+      ],
+      "dataset_id": "feu5-w2e2",
+      "description": "HPD Registration Contacts",
+      "downloaded_at": "2026-11-09T17:45:02.391401+00:00",
+      "file": "registration_contacts.csv",
+      "landing_url": "https://data.cityofnewyork.us/d/feu5-w2e2",
+      "portal_cached_row_count": 744753,
+      "portal_name": "Registration Contacts",
+      "portal_rows_updated_at": "2026-11-04T18:50:27+00:00",
+      "seconds": 46.5,
+      "sha256": "72d9f5546446ec4e7eb0398b0cb0a2bca8857fc8b8f0c589fa1d580b3a8c9e5a",
+      "url": "https://data.cityofnewyork.us/api/v3/views/feu5-w2e2/export.csv"
+    },
+    "registrations": {
+      "bytes": 25502274,
+      "column_count": 16,
+      "columns": [
+        "registrationid",
+        "buildingid",
+        "boroid",
+        "boro",
+        "housenumber",
+        "lowhousenumber",
+        "highhousenumber",
+        "streetname",
+        "streetcode",
+        "zip",
+        "block",
+        "lot",
+        "bin",
+        "communityboard",
+        "lastregistrationdate",
+        "registrationenddate"
+      ],
+      "dataset_id": "tesw-yqqr",
+      "description": "HPD Multiple Dwelling Registrations",
+      "downloaded_at": "2026-11-09T17:44:14.041676+00:00",
+      "file": "registrations.csv",
+      "landing_url": "https://data.cityofnewyork.us/d/tesw-yqqr",
+      "portal_cached_row_count": 187127,
+      "portal_name": "Multiple Dwelling Registrations",
+      "portal_rows_updated_at": "2026-11-04T17:16:25+00:00",
+      "seconds": 40.4,
+      "sha256": "2c94436f243ba9c4a4d955b3d86adb4ff29ee38f2a016ce5193b68de79f94f90",
+      "url": "https://data.cityofnewyork.us/api/v3/views/tesw-yqqr/export.csv"
+    }
+  }
+}

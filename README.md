@@ -35,7 +35,13 @@ uv run python scripts/profile_raw.py --snapshot 2026-11-09
 | registrations | [`tesw-yqqr`](https://data.cityofnewyork.us/d/tesw-yqqr) | HPD building registrations |
 | registration_contacts | [`feu5-w2e2`](https://data.cityofnewyork.us/d/feu5-w2e2) | Registered contacts (not beneficial owners) |
 
-TODO: historical PLUTO releases for 2020 to 2025 from NYC Planning.
+Historical PLUTO (year-end release per analysis year, see `HISTORICAL_PLUTO` in `sources.py`):
+
+```bash
+uv run python scripts/download_pluto_history.py --snapshot 2026-11-09
+```
+
+2022 uses 22v2; no later 2022 CSV release was found at known NYC Planning paths.
 
 ## Layout
 

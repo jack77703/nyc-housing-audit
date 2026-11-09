@@ -25,6 +25,20 @@ class Source:
         return f"{PORTAL}/d/{self.dataset_id}"
 
 
+# Last available PLUTO CSV release per analysis year, from NYC Planning (BYTES of the Big Apple).
+# URLs verified by HTTP HEAD on 2026-11-09. 22v3 was not found under any known path,
+# so 2022 uses 22v2 until a later 2022 release is located.
+_DCP_OLD = "https://www.nyc.gov/assets/planning/download/zip/data-maps/open-data"
+_DCP_NEW = "https://s-media.nyc.gov/agencies/dcp/assets/files/zip/data-tools/bytes/pluto"
+HISTORICAL_PLUTO: dict[int, tuple[str, str]] = {
+    2020: ("20v8", f"{_DCP_OLD}/nyc_pluto_20v8_csv.zip"),
+    2021: ("21v4", f"{_DCP_OLD}/nyc_pluto_21v4_csv.zip"),
+    2022: ("22v2", f"{_DCP_OLD}/nyc_pluto_22v2_csv.zip"),
+    2023: ("23v3_1", f"{_DCP_NEW}/nyc_pluto_23v3_1_csv.zip"),
+    2024: ("24v4_1", f"{_DCP_NEW}/nyc_pluto_24v4_1_csv.zip"),
+    2025: ("25v4", f"{_DCP_NEW}/nyc_pluto_25v4_csv.zip"),
+}
+
 SOURCES: dict[str, Source] = {
     s.name: s
     for s in [
