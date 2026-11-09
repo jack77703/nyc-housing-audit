@@ -48,5 +48,11 @@ SOURCES: dict[str, Source] = {
         Source("pluto", "64uk-42ks", "Primary Land Use Tax Lot Output (current release)"),
         Source("registrations", "tesw-yqqr", "HPD Multiple Dwelling Registrations"),
         Source("registration_contacts", "feu5-w2e2", "HPD Registration Contacts"),
+        # HPD building list: buildingid-to-BBL crosswalk, legal unit counts, lifecycle status.
+        Source("hpd_buildings", "kj4p-ruqc", "Buildings Subject to HPD Jurisdiction"),
+        Source("nta2020", "9nt8-h7nd", "2020 Neighborhood Tabulation Areas (names and WKT boundaries)"),
+        # Supplementary: shown as plain facts (litigation) or used only for validation (AEP).
+        Source("litigations", "59kj-x8nc", "HPD Housing Litigations", core=False),
+        Source("aep", "hcir-3275", "Buildings Selected for the Alternative Enforcement Program", core=False),
     ]
 }

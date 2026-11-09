@@ -1,0 +1,58 @@
+{
+  "files": {
+    "pluto_20v8": {
+      "analysis_year": 2020,
+      "bytes": 64822553,
+      "downloaded_at": "2026-11-09T17:46:44.592231+00:00",
+      "file": "pluto_20v8_csv.zip",
+      "pluto_version": "20v8",
+      "sha256": "17208fdfe644c7e96a4da12324f86bd9979afd73ff93226281dee280255978d2",
+      "url": "https://www.nyc.gov/assets/planning/download/zip/data-maps/open-data/nyc_pluto_20v8_csv.zip"
+    },
+    "pluto_21v4": {
+      "analysis_year": 2021,
+      "bytes": 93698884,
+      "downloaded_at": "2026-11-09T17:47:12.586320+00:00",
+      "file": "pluto_21v4_csv.zip",
+      "pluto_version": "21v4",
+      "sha256": "4f8a41dd3c647eb543e40731aa540c9024c4dcad60b054935036f16d8c5d7bfc",
+      "url": "https://www.nyc.gov/assets/planning/download/zip/data-maps/open-data/nyc_pluto_21v4_csv.zip"
+    },
+    "pluto_22v2": {
+      "analysis_year": 2022,
+      "bytes": 86233998,
+      "downloaded_at": "2026-11-09T17:49:01.368484+00:00",
+      "file": "pluto_22v2_csv.zip",
+      "pluto_version": "22v2",
+      "sha256": "741d2b46929c6df95039aae10c2add143da167a5600647b14d255b881e06a0ef",
+      "url": "https://www.nyc.gov/assets/planning/download/zip/data-maps/open-data/nyc_pluto_22v2_csv.zip"
+    },
+    "pluto_23v3_1": {
+      "analysis_year": 2023,
+      "bytes": 70189449,
+      "downloaded_at": "2026-11-09T17:50:28.051718+00:00",
+      "file": "pluto_23v3_1_csv.zip",
+      "pluto_version": "23v3_1",
+      "sha256": "16b9468304c50e2db2f33726540a8924586e0b1ad21dee5928db6bab600f7668",
+      "url": "https://s-media.nyc.gov/agencies/dcp/assets/files/zip/data-tools/bytes/pluto/nyc_pluto_23v3_1_csv.zip"
+    },
+    "pluto_24v4_1": {
+      "analysis_year": 2024,
+      "bytes": 89930729,
+      "downloaded_at": "2026-11-09T17:51:43.865924+00:00",
+      "file": "pluto_24v4_1_csv.zip",
+      "pluto_version": "24v4_1",
+      "sha256": "b3ba8bbb0e49edbd8f6b3527e407460f1364ea31ba53f18727afdf2148a15b3c",
+      "url": "https://s-media.nyc.gov/agencies/dcp/assets/files/zip/data-tools/bytes/pluto/nyc_pluto_24v4_1_csv.zip"
+    },
+    "pluto_25v4": {
+      "analysis_year": 2025,
+      "bytes": 69279465,
+      "downloaded_at": "2026-11-09T17:53:33.391635+00:00",
+      "file": "pluto_25v4_csv.zip",
+      "pluto_version": "25v4",
+      "sha256": "3306cf4cde7e4989693e752931e254680f1fa95783f1849ce1eca141c30ce9fd",
+      "url": "https://s-media.nyc.gov/agencies/dcp/assets/files/zip/data-tools/bytes/pluto/nyc_pluto_25v4_csv.zip"
+    }
+  }
+}

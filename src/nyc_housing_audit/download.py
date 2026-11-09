@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import fcntl
 import hashlib
 import json
 import time
@@ -38,9 +39,15 @@ def stream_to_file(chunks: Iterable[bytes], dest: Path) -> dict:
 
 
 def update_manifest(path: Path, name: str, entry: dict) -> None:
-    data = json.loads(path.read_text()) if path.exists() else {"files": {}}
-    data["files"][name] = entry
-    path.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n")
+    """Merge one entry into the manifest under an exclusive lock (safe across processes)."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path.with_name(path.name + ".lock"), "w") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        data = json.loads(path.read_text()) if path.exists() else {"files": {}}
+        data["files"][name] = entry
+        tmp = path.with_name(path.name + ".tmp")
+        tmp.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n")
+        tmp.replace(path)
 
 
 def fetch_metadata(source: Source, session: requests.Session) -> dict:
