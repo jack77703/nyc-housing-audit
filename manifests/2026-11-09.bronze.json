@@ -1,0 +1,244 @@
+{
+  "hpd_buildings": {
+    "rows_raw": 381934,
+    "rows_out": 381934,
+    "cast_fail": {
+      "buildingid": {
+        "raw_non_empty": 381934,
+        "failed": 0,
+        "share": 0.0
+      },
+      "boroid": {
+        "raw_non_empty": 381934,
+        "failed": 0,
+        "share": 0.0
+      },
+      "block": {
+        "raw_non_empty": 381934,
+        "failed": 0,
+        "share": 0.0
+      },
+      "lot": {
+        "raw_non_empty": 381934,
+        "failed": 0,
+        "share": 0.0
+      },
+      "bin": {
+        "raw_non_empty": 369843,
+        "failed": 0,
+        "share": 0.0
+      },
+      "legalstories": {
+        "raw_non_empty": 367478,
+        "failed": 0,
+        "share": 0.0
+      },
+      "legalclassa": {
+        "raw_non_empty": 367185,
+        "failed": 0,
+        "share": 0.0
+      },
+      "legalclassb": {
+        "raw_non_empty": 357952,
+        "failed": 0,
+        "share": 0.0
+      },
+      "registrationid": {
+        "raw_non_empty": 381934,
+        "failed": 0,
+        "share": 0.0
+      }
+    },
+    "seconds": 0.5
+  },
+  "registrations": {
+    "rows_raw": 187127,
+    "rows_out": 187127,
+    "cast_fail": {
+      "registrationid": {
+        "raw_non_empty": 187127,
+        "failed": 0,
+        "share": 0.0
+      },
+      "buildingid": {
+        "raw_non_empty": 187127,
+        "failed": 0,
+        "share": 0.0
+      },
+      "boroid": {
+        "raw_non_empty": 187127,
+        "failed": 0,
+        "share": 0.0
+      },
+      "block": {
+        "raw_non_empty": 187127,
+        "failed": 0,
+        "share": 0.0
+      },
+      "lot": {
+        "raw_non_empty": 187127,
+        "failed": 0,
+        "share": 0.0
+      },
+      "bin": {
+        "raw_non_empty": 187094,
+        "failed": 0,
+        "share": 0.0
+      },
+      "lastregistrationdate": {
+        "raw_non_empty": 184495,
+        "failed": 0,
+        "share": 0.0
+      },
+      "registrationenddate": {
+        "raw_non_empty": 187127,
+        "failed": 0,
+        "share": 0.0
+      }
+    },
+    "seconds": 0.3
+  },
+  "registration_contacts": {
+    "rows_raw": 744753,
+    "rows_out": 744753,
+    "cast_fail": {
+      "registrationcontactid": {
+        "raw_non_empty": 744753,
+        "failed": 0,
+        "share": 0.0
+      },
+      "registrationid": {
+        "raw_non_empty": 744753,
+        "failed": 0,
+        "share": 0.0
+      }
+    },
+    "seconds": 0.5
+  },
+  "litigations": {
+    "rows_raw": 242293,
+    "rows_out": 242293,
+    "cast_fail": {
+      "litigationid": {
+        "raw_non_empty": 242293,
+        "failed": 0,
+        "share": 0.0
+      },
+      "buildingid": {
+        "raw_non_empty": 242293,
+        "failed": 0,
+        "share": 0.0
+      },
+      "block": {
+        "raw_non_empty": 242293,
+        "failed": 0,
+        "share": 0.0
+      },
+      "lot": {
+        "raw_non_empty": 242293,
+        "failed": 0,
+        "share": 0.0
+      },
+      "caseopendate": {
+        "raw_non_empty": 241995,
+        "failed": 0,
+        "share": 0.0
+      },
+      "findingdate": {
+        "raw_non_empty": 335,
+        "failed": 0,
+        "share": 0.0
+      },
+      "bin": {
+        "raw_non_empty": 241980,
+        "failed": 0,
+        "share": 0.0
+      },
+      "bbl": {
+        "raw_non_empty": 241980,
+        "failed": 2,
+        "share": 8e-06
+      },
+      "latitude": {
+        "raw_non_empty": 242222,
+        "failed": 0,
+        "share": 0.0
+      },
+      "longitude": {
+        "raw_non_empty": 242222,
+        "failed": 0,
+        "share": 0.0
+      }
+    },
+    "seconds": 0.5
+  },
+  "aep": {
+    "rows_raw": 4387,
+    "rows_out": 4387,
+    "cast_fail": {
+      "building_id": {
+        "raw_non_empty": 4387,
+        "failed": 0,
+        "share": 0.0
+      },
+      "total_units": {
+        "raw_non_empty": 4387,
+        "failed": 0,
+        "share": 0.0
+      },
+      "aep_start_date": {
+        "raw_non_empty": 4387,
+        "failed": 0,
+        "share": 0.0
+      },
+      "of_b_c_violations_at_start": {
+        "raw_non_empty": 4387,
+        "failed": 0,
+        "share": 0.0
+      },
+      "discharge_date": {
+        "raw_non_empty": 3529,
+        "failed": 0,
+        "share": 0.0
+      },
+      "bin": {
+        "raw_non_empty": 4383,
+        "failed": 0,
+        "share": 0.0
+      },
+      "bbl": {
+        "raw_non_empty": 4383,
+        "failed": 0,
+        "share": 0.0
+      },
+      "latitude": {
+        "raw_non_empty": 4387,
+        "failed": 0,
+        "share": 0.0
+      },
+      "longitude": {
+        "raw_non_empty": 4387,
+        "failed": 0,
+        "share": 0.0
+      }
+    },
+    "seconds": 0.1
+  },
+  "nta2020": {
+    "rows_raw": 262,
+    "rows_out": 262,
+    "cast_fail": {
+      "shape_length": {
+        "raw_non_empty": 262,
+        "failed": 0,
+        "share": 0.0
+      },
+      "shape_area": {
+        "raw_non_empty": 262,
+        "failed": 0,
+        "share": 0.0
+      }
+    },
+    "seconds": 0.2
+  }
+}
