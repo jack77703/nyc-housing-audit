@@ -45,7 +45,7 @@ def typed_expr(col: str, typ: str) -> str:
     raise ValueError(f"unknown type {typ}")
 
 
-def convert(spec: Spec, csv: Path, out: Path, con: duckdb.DuckDBPyConnection | None = None) -> dict:
+def convert(spec: Spec, csv: Path | str, out: Path, con: duckdb.DuckDBPyConnection | None = None) -> dict:
     con = con or duckdb.connect()
     src = f"read_csv('{csv}', all_varchar=true, header=true, max_line_size=10000000)"
     header = [r[0] for r in con.execute(f"DESCRIBE SELECT * FROM {src}").fetchall()]

@@ -91,8 +91,9 @@ def main() -> None:
     reports = json.loads(report_path.read_text()) if report_path.exists() else {}
 
     for name in args.only or list(SPECS):
-        csv = raw / f"{name}.csv"
-        if not csv.exists():
+        # Chunked sources are a directory of page CSVs with identical headers.
+        csv = f"{raw / name}/*.csv" if (raw / name).is_dir() else raw / f"{name}.csv"
+        if not (raw / name).is_dir() and not Path(csv).exists():
             print(f"[{name}] raw file missing, skipping")
             continue
         start = time.time()
