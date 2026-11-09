@@ -240,5 +240,179 @@
       }
     },
     "seconds": 0.2
+  },
+  "violations": {
+    "rows_raw": 11377456,
+    "rows_out": 11377456,
+    "cast_fail": {
+      "violationid": {
+        "raw_non_empty": 11377456,
+        "failed": 0,
+        "share": 0.0
+      },
+      "buildingid": {
+        "raw_non_empty": 11377456,
+        "failed": 0,
+        "share": 0.0
+      },
+      "registrationid": {
+        "raw_non_empty": 11377456,
+        "failed": 0,
+        "share": 0.0
+      },
+      "block": {
+        "raw_non_empty": 11377456,
+        "failed": 0,
+        "share": 0.0
+      },
+      "lot": {
+        "raw_non_empty": 11377456,
+        "failed": 0,
+        "share": 0.0
+      },
+      "inspectiondate": {
+        "raw_non_empty": 11377456,
+        "failed": 0,
+        "share": 0.0
+      },
+      "approveddate": {
+        "raw_non_empty": 11377456,
+        "failed": 0,
+        "share": 0.0
+      },
+      "originalcertifybydate": {
+        "raw_non_empty": 10563247,
+        "failed": 0,
+        "share": 0.0
+      },
+      "originalcorrectbydate": {
+        "raw_non_empty": 10563209,
+        "failed": 0,
+        "share": 0.0
+      },
+      "newcertifybydate": {
+        "raw_non_empty": 96193,
+        "failed": 0,
+        "share": 0.0
+      },
+      "newcorrectbydate": {
+        "raw_non_empty": 96193,
+        "failed": 0,
+        "share": 0.0
+      },
+      "certifieddate": {
+        "raw_non_empty": 4095870,
+        "failed": 0,
+        "share": 0.0
+      },
+      "novissueddate": {
+        "raw_non_empty": 10563247,
+        "failed": 0,
+        "share": 0.0
+      },
+      "currentstatusdate": {
+        "raw_non_empty": 11377456,
+        "failed": 0,
+        "share": 0.0
+      },
+      "currentstatusid": {
+        "raw_non_empty": 11377456,
+        "failed": 0,
+        "share": 0.0
+      },
+      "bin": {
+        "raw_non_empty": 11367434,
+        "failed": 0,
+        "share": 0.0
+      },
+      "bbl": {
+        "raw_non_empty": 11367434,
+        "failed": 1143,
+        "share": 0.000101
+      },
+      "latitude": {
+        "raw_non_empty": 11375215,
+        "failed": 0,
+        "share": 0.0
+      },
+      "longitude": {
+        "raw_non_empty": 11375215,
+        "failed": 0,
+        "share": 0.0
+      }
+    },
+    "seconds": 37.6
+  },
+  "complaints": {
+    "rows_raw": 16452312,
+    "rows_out": 16452312,
+    "cast_fail": {
+      "received_date": {
+        "raw_non_empty": 16452312,
+        "failed": 0,
+        "share": 0.0
+      },
+      "problem_id": {
+        "raw_non_empty": 16452312,
+        "failed": 0,
+        "share": 0.0
+      },
+      "complaint_id": {
+        "raw_non_empty": 16452312,
+        "failed": 0,
+        "share": 0.0
+      },
+      "building_id": {
+        "raw_non_empty": 16452312,
+        "failed": 0,
+        "share": 0.0
+      },
+      "block": {
+        "raw_non_empty": 16452312,
+        "failed": 0,
+        "share": 0.0
+      },
+      "lot": {
+        "raw_non_empty": 16452312,
+        "failed": 0,
+        "share": 0.0
+      },
+      "complaint_status_date": {
+        "raw_non_empty": 16452312,
+        "failed": 0,
+        "share": 0.0
+      },
+      "problem_status_date": {
+        "raw_non_empty": 16451620,
+        "failed": 0,
+        "share": 0.0
+      },
+      "unique_key": {
+        "raw_non_empty": 14299704,
+        "failed": 0,
+        "share": 0.0
+      },
+      "bin": {
+        "raw_non_empty": 16414737,
+        "failed": 0,
+        "share": 0.0
+      },
+      "bbl": {
+        "raw_non_empty": 16414737,
+        "failed": 2220,
+        "share": 0.000135
+      },
+      "latitude": {
+        "raw_non_empty": 16447174,
+        "failed": 0,
+        "share": 0.0
+      },
+      "longitude": {
+        "raw_non_empty": 16447174,
+        "failed": 0,
+        "share": 0.0
+      }
+    },
+    "seconds": 51.9
   }
 }
