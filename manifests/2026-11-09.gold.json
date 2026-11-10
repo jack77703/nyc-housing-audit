@@ -1,0 +1,116 @@
+{
+  "snapshot": "2026-11-09",
+  "gold_rows": 4595719,
+  "gold_rows_by_year": {
+    "2020": 764338,
+    "2021": 765197,
+    "2022": 765090,
+    "2023": 766331,
+    "2024": 766874,
+    "2025": 767889
+  },
+  "complaint_outcomes_unclassified": 0,
+  "complaint_outcomes": {
+    "VIOLATION_ISSUED": 3254013,
+    "RESOLVED_PER_CONTACT": 4570148,
+    "OPEN": 40331,
+    "NO_VIOLATION": 4982263,
+    "NO_ACCESS": 3263935,
+    "MISSING": 249,
+    "HEAT_NOT_REQUIRED": 42812,
+    "PRIOR_VIOLATION": 298438,
+    "PENDING_FOLLOWUP": 123
+  },
+  "reconciliation": {
+    "complaints": {
+      "2020": {
+        "BAD_DATE": 0,
+        "NO_BBL": 1268,
+        "NOT_IN_PLUTO": 1572,
+        "NON_RESIDENTIAL": 3860,
+        "IN_UNIVERSE": 468534
+      },
+      "2021": {
+        "BAD_DATE": 0,
+        "NO_BBL": 2897,
+        "NOT_IN_PLUTO": 1836,
+        "NON_RESIDENTIAL": 5038,
+        "IN_UNIVERSE": 607732
+      },
+      "2022": {
+        "BAD_DATE": 0,
+        "NO_BBL": 3041,
+        "NOT_IN_PLUTO": 2411,
+        "NON_RESIDENTIAL": 7561,
+        "IN_UNIVERSE": 720458
+      },
+      "2023": {
+        "BAD_DATE": 0,
+        "NO_BBL": 2755,
+        "NOT_IN_PLUTO": 3985,
+        "NON_RESIDENTIAL": 7346,
+        "IN_UNIVERSE": 733380
+      },
+      "2024": {
+        "BAD_DATE": 0,
+        "NO_BBL": 3237,
+        "NOT_IN_PLUTO": 3941,
+        "NON_RESIDENTIAL": 7954,
+        "IN_UNIVERSE": 808037
+      },
+      "2025": {
+        "BAD_DATE": 0,
+        "NO_BBL": 2368,
+        "NOT_IN_PLUTO": 1896,
+        "NON_RESIDENTIAL": 9902,
+        "IN_UNIVERSE": 842114
+      }
+    },
+    "violations": {
+      "2020": {
+        "BAD_DATE": 0,
+        "NO_BBL": 174,
+        "NOT_IN_PLUTO": 955,
+        "NON_RESIDENTIAL": 2146,
+        "IN_UNIVERSE": 421580
+      },
+      "2021": {
+        "BAD_DATE": 0,
+        "NO_BBL": 713,
+        "NOT_IN_PLUTO": 1806,
+        "NON_RESIDENTIAL": 5882,
+        "IN_UNIVERSE": 760579
+      },
+      "2022": {
+        "BAD_DATE": 0,
+        "NO_BBL": 1028,
+        "NOT_IN_PLUTO": 1332,
+        "NON_RESIDENTIAL": 7717,
+        "IN_UNIVERSE": 849334
+      },
+      "2023": {
+        "BAD_DATE": 0,
+        "NO_BBL": 1022,
+        "NOT_IN_PLUTO": 1818,
+        "NON_RESIDENTIAL": 8903,
+        "IN_UNIVERSE": 869043
+      },
+      "2024": {
+        "BAD_DATE": 0,
+        "NO_BBL": 1006,
+        "NOT_IN_PLUTO": 1659,
+        "NON_RESIDENTIAL": 9421,
+        "IN_UNIVERSE": 983336
+      },
+      "2025": {
+        "BAD_DATE": 0,
+        "NO_BBL": 811,
+        "NOT_IN_PLUTO": 704,
+        "NON_RESIDENTIAL": 7093,
+        "IN_UNIVERSE": 909347
+      }
+    }
+  },
+  "errors": [],
+  "seconds": 183.3
+}
