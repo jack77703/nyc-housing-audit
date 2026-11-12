@@ -72,3 +72,31 @@ SOURCES: dict[str, Source] = {
         Source("ll44_buildings", "hu6m-9cfi", "Local Law 44 - Building", core=False),
     ]
 }
+
+# Independent validation sources: the NYC Housing and Vacancy Survey (NYCHVS) public use files
+# and DOHMH Environment and Health Data Portal (EHDP) indicators derived from the same survey.
+# Fetched by scripts/download_validation.py into data/raw/<snapshot>/<group>/<file>.
+_EHDP = "https://raw.githubusercontent.com/nychealth/EHDP-data/production"
+_CENSUS_2021 = "https://www2.census.gov/programs-surveys/nychvs/datasets/2021/microdata"
+EHDP_INDICATORS: dict[int, str] = {
+    40: "Homes with cracks or holes",
+    42: "Homes with leaks",
+    45: "Homes with 3 or more housing problems",
+    47: "Homes using supplemental heat",
+    107: "Homes with cockroaches",
+    2179: "Renter-occupied homes with no housing problems",
+}
+VALIDATION_FILES: dict[str, dict[str, str]] = {
+    "nychvs": {
+        "occupied_puf_23.csv": "https://www.nyc.gov/assets/hpd/data/occupied_puf_23.csv",
+        "allunits_puf_23.csv": "https://www.nyc.gov/assets/hpd/data/allunits_puf_23.csv",
+        "occupied_puf_21.csv": f"{_CENSUS_2021}/occupied_puf_21.csv",
+        "allunits_puf_21.csv": f"{_CENSUS_2021}/allunits_puf_21.csv",
+    },
+    "ehdp": {
+        **{f"{i}.json": f"{_EHDP}/indicators/data/{i}.json" for i in EHDP_INDICATORS},
+        "puma2020_to_cd.csv": f"{_EHDP}/geography/puma2020_to_cd.csv",
+        # Maps TimePeriodID in the indicator files to a survey year.
+        "TimePeriods.json": f"{_EHDP}/indicators/metadata/TimePeriods.json",
+    },
+}

@@ -1,0 +1,101 @@
+{
+  "files": {
+    "ehdp/107.json": {
+      "bytes": 58699,
+      "downloaded_at": "2026-11-12T12:54:07.481534+00:00",
+      "origin": "url",
+      "sha256": "156ed86772715cd208aad73bd7b57aadabad58d8dfb8a8776b71982d687f8c78",
+      "source_last_modified": null,
+      "url": "https://raw.githubusercontent.com/nychealth/EHDP-data/production/indicators/data/107.json"
+    },
+    "ehdp/2179.json": {
+      "bytes": 82236,
+      "downloaded_at": "2026-11-12T12:54:07.629470+00:00",
+      "origin": "url",
+      "sha256": "0f1fcde96c2e346ab4810fb4bc04cf19c4cc065e7ba7c2105c26c0f6615a7cda",
+      "source_last_modified": null,
+      "url": "https://raw.githubusercontent.com/nychealth/EHDP-data/production/indicators/data/2179.json"
+    },
+    "ehdp/40.json": {
+      "bytes": 81448,
+      "downloaded_at": "2026-11-12T12:54:06.898317+00:00",
+      "origin": "url",
+      "sha256": "16268ea7641240bfe9d79a04de9926038bac364e815da0a4dd4b4e76e70e29ae",
+      "source_last_modified": null,
+      "url": "https://raw.githubusercontent.com/nychealth/EHDP-data/production/indicators/data/40.json"
+    },
+    "ehdp/42.json": {
+      "bytes": 75296,
+      "downloaded_at": "2026-11-12T12:54:07.043870+00:00",
+      "origin": "url",
+      "sha256": "5761e1459d137dd72cebec49609920dfd20db9cf1eea0396ebd60f8493685c06",
+      "source_last_modified": null,
+      "url": "https://raw.githubusercontent.com/nychealth/EHDP-data/production/indicators/data/42.json"
+    },
+    "ehdp/45.json": {
+      "bytes": 76944,
+      "downloaded_at": "2026-11-12T12:54:07.186034+00:00",
+      "origin": "url",
+      "sha256": "cc58ad80ff307f684b5d7d2a4701c7d4b7e5d9d6a12adb25fb06953aa3f6af85",
+      "source_last_modified": null,
+      "url": "https://raw.githubusercontent.com/nychealth/EHDP-data/production/indicators/data/45.json"
+    },
+    "ehdp/47.json": {
+      "bytes": 77580,
+      "downloaded_at": "2026-11-12T12:54:07.336900+00:00",
+      "origin": "url",
+      "sha256": "b8db9d792f27489c36f79b671b6940bacb1a509c44aad8e2b65fc093beb639da",
+      "source_last_modified": null,
+      "url": "https://raw.githubusercontent.com/nychealth/EHDP-data/production/indicators/data/47.json"
+    },
+    "ehdp/TimePeriods.json": {
+      "bytes": 38011,
+      "downloaded_at": "2026-11-12T12:54:07.895658+00:00",
+      "origin": "url",
+      "sha256": "c40982f33362969f00c7493b18c429f4d0224c27bae852bfb5a7788470a663b0",
+      "source_last_modified": null,
+      "url": "https://raw.githubusercontent.com/nychealth/EHDP-data/production/indicators/metadata/TimePeriods.json"
+    },
+    "ehdp/puma2020_to_cd.csv": {
+      "bytes": 543,
+      "downloaded_at": "2026-11-12T12:54:07.764609+00:00",
+      "origin": "url",
+      "sha256": "98baee58a7c03e494a1d9a410851f1dabc4c8524194c1a285536edf11befaddb",
+      "source_last_modified": null,
+      "url": "https://raw.githubusercontent.com/nychealth/EHDP-data/production/geography/puma2020_to_cd.csv"
+    },
+    "nychvs/allunits_puf_21.csv": {
+      "bytes": 9237653,
+      "downloaded_at": "2026-11-12T12:54:05.114712+00:00",
+      "origin": "url",
+      "sha256": "0b5a58855f65e88f610188d33076a1e86806dccfae037810911bb77f91185b74",
+      "source_last_modified": "Tue, 22 Aug 2023 14:22:33 GMT",
+      "url": "https://www2.census.gov/programs-surveys/nychvs/datasets/2021/microdata/allunits_puf_21.csv"
+    },
+    "nychvs/allunits_puf_23.csv": {
+      "bytes": 10783120,
+      "downloaded_at": "2026-11-12T12:54:02.403796+00:00",
+      "origin": "url",
+      "sha256": "afee0ffbba8cc59369c18dac90a733c16517af181a5da5f5f245141fcd14da02",
+      "source_last_modified": "Thu, 27 Jun 2024 20:33:07 GMT",
+      "url": "https://www.nyc.gov/assets/hpd/data/allunits_puf_23.csv"
+    },
+    "nychvs/occupied_puf_21.csv": {
+      "bytes": 10064218,
+      "downloaded_at": "2026-11-12T12:54:03.343844+00:00",
+      "origin": "url",
+      "sha256": "51b1e886bb61ff2ce3787e90dc8c58ccf523629dde108156dcc004d479740cf4",
+      "source_last_modified": "Tue, 22 Aug 2023 14:23:12 GMT",
+      "url": "https://www2.census.gov/programs-surveys/nychvs/datasets/2021/microdata/occupied_puf_21.csv"
+    },
+    "nychvs/occupied_puf_23.csv": {
+      "bytes": 12833906,
+      "downloaded_at": "2026-11-12T12:54:01.307948+00:00",
+      "origin": "url",
+      "sha256": "a3ea29294d9198f3a267b5e7e9db5106290d0a0687fdb8c1fd1bd1f65dd90776",
+      "source_last_modified": "Thu, 27 Jun 2024 20:33:07 GMT",
+      "url": "https://www.nyc.gov/assets/hpd/data/occupied_puf_23.csv"
+    }
+  },
+  "snapshot": "2026-11-09"
+}
