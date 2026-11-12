@@ -43,6 +43,23 @@ uv run python scripts/download_pluto_history.py --snapshot 2026-11-09
 
 2022 uses 22v2; no later 2022 CSV release was found at known NYC Planning paths.
 
+Supplementary tenure sources (rent stabilization and subsidized housing):
+
+```bash
+uv run python scripts/download_supplementary.py --snapshot 2026-11-09
+uv run python scripts/bronze_supplementary.py --snapshot 2026-11-09
+uv run python scripts/profile_supplementary.py --snapshot 2026-11-09
+```
+
+| Name | Source | Role |
+| --- | --- | --- |
+| rentstab | [nycdb `rentstab_v2`](https://github.com/nycdb/nycdb/wiki/Dataset:-Rent-Stabilized-Buildings) | Rent-stabilized unit counts per BBL, 2018 to 2024, scraped by JustFix from DOF tax statements |
+| ll44_buildings | [`hu6m-9cfi`](https://data.cityofnewyork.us/d/hu6m-9cfi) | Buildings in HPD-assisted affordable housing projects (Local Law 44) |
+
+Caveats for `rentstab`: there is no 2025 file yet, and counts for 2020 to 2022 are missing for
+roughly 10,000 to 12,000 lots that have a count both before and after, so an empty year is not
+evidence of deregulation. Provenance is recorded in `manifests/<snapshot>.supplementary.json`.
+
 ## Layout
 
 ```

@@ -1,0 +1,131 @@
+{
+  "rentstab": {
+    "rows_raw": 48279,
+    "rows_out": 48279,
+    "cast_fail": {
+      "ucbbl": {
+        "raw_non_empty": 48279,
+        "failed": 0,
+        "share": 0.0
+      },
+      "uc2018": {
+        "raw_non_empty": 40221,
+        "failed": 0,
+        "share": 0.0
+      },
+      "uc2019": {
+        "raw_non_empty": 37836,
+        "failed": 0,
+        "share": 0.0
+      },
+      "uc2020": {
+        "raw_non_empty": 29427,
+        "failed": 0,
+        "share": 0.0
+      },
+      "uc2021": {
+        "raw_non_empty": 29389,
+        "failed": 0,
+        "share": 0.0
+      },
+      "uc2022": {
+        "raw_non_empty": 28258,
+        "failed": 0,
+        "share": 0.0
+      },
+      "uc2023": {
+        "raw_non_empty": 32599,
+        "failed": 0,
+        "share": 0.0
+      },
+      "uc2024": {
+        "raw_non_empty": 42425,
+        "failed": 0,
+        "share": 0.0
+      }
+    },
+    "seconds": 0.2
+  },
+  "ll44_buildings": {
+    "rows_raw": 3231,
+    "rows_out": 3231,
+    "cast_fail": {
+      "projectid": {
+        "raw_non_empty": 3231,
+        "failed": 0,
+        "share": 0.0
+      },
+      "buildingid": {
+        "raw_non_empty": 3231,
+        "failed": 0,
+        "share": 0.0
+      },
+      "borough_code": {
+        "raw_non_empty": 3231,
+        "failed": 0,
+        "share": 0.0
+      },
+      "block": {
+        "raw_non_empty": 3231,
+        "failed": 0,
+        "share": 0.0
+      },
+      "lot": {
+        "raw_non_empty": 3231,
+        "failed": 0,
+        "share": 0.0
+      },
+      "bin": {
+        "raw_non_empty": 3214,
+        "failed": 0,
+        "share": 0.0
+      },
+      "countedrentalunits": {
+        "raw_non_empty": 3231,
+        "failed": 0,
+        "share": 0.0
+      },
+      "countedhomeownershipunits": {
+        "raw_non_empty": 3231,
+        "failed": 0,
+        "share": 0.0
+      },
+      "allcountedunits": {
+        "raw_non_empty": 3231,
+        "failed": 0,
+        "share": 0.0
+      },
+      "totalbuildingunits": {
+        "raw_non_empty": 3231,
+        "failed": 0,
+        "share": 0.0
+      },
+      "basesquarefootage": {
+        "raw_non_empty": 3171,
+        "failed": 0,
+        "share": 0.0
+      },
+      "stories": {
+        "raw_non_empty": 3200,
+        "failed": 0,
+        "share": 0.0
+      },
+      "bbl": {
+        "raw_non_empty": 3231,
+        "failed": 0,
+        "share": 0.0
+      },
+      "latitude": {
+        "raw_non_empty": 3200,
+        "failed": 0,
+        "share": 0.0
+      },
+      "longitude": {
+        "raw_non_empty": 3200,
+        "failed": 0,
+        "share": 0.0
+      }
+    },
+    "seconds": 0.1
+  }
+}

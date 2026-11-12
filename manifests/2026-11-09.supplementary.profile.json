@@ -1,0 +1,125 @@
+{
+  "rentstab": {
+    "rows": 48279,
+    "distinct_bbl": 48279,
+    "bbl_with_no_count_in_any_year": 0,
+    "by_year": {
+      "2018": {
+        "bbl_with_statement": 42674,
+        "bbl_with_rs_units": 40221,
+        "rs_units": 883091,
+        "max_rs_units": 8764,
+        "bbl_statement_without_count": 2453
+      },
+      "2019": {
+        "bbl_with_statement": 42962,
+        "bbl_with_rs_units": 37836,
+        "rs_units": 869220,
+        "max_rs_units": 8764,
+        "bbl_statement_without_count": 5126
+      },
+      "2020": {
+        "bbl_with_statement": 43711,
+        "bbl_with_rs_units": 29427,
+        "rs_units": 800037,
+        "max_rs_units": 8764,
+        "bbl_statement_without_count": 14284,
+        "pluto_lots_6plus_units": 65694,
+        "pluto_lots_6plus_with_rs_units": 29160,
+        "share_pluto_6plus_with_rs_units": 0.4439,
+        "share_pluto_6plus_with_statement": 0.6134,
+        "pluto_unitsres_in_6plus_lots": 2395501,
+        "rs_bbl_not_in_pluto": 0,
+        "share_rs_bbl_not_in_pluto": 0.0,
+        "rs_bbl_on_lot_under_6_units": 267,
+        "rs_bbl_units_exceed_pluto_unitsres": 1933
+      },
+      "2021": {
+        "bbl_with_statement": 44331,
+        "bbl_with_rs_units": 29389,
+        "rs_units": 802506,
+        "max_rs_units": 8764,
+        "bbl_statement_without_count": 14942,
+        "pluto_lots_6plus_units": 66276,
+        "pluto_lots_6plus_with_rs_units": 29102,
+        "share_pluto_6plus_with_rs_units": 0.4391,
+        "share_pluto_6plus_with_statement": 0.6171,
+        "pluto_unitsres_in_6plus_lots": 2434485,
+        "rs_bbl_not_in_pluto": 1,
+        "share_rs_bbl_not_in_pluto": 0.0,
+        "rs_bbl_on_lot_under_6_units": 285,
+        "rs_bbl_units_exceed_pluto_unitsres": 1942
+      },
+      "2022": {
+        "bbl_with_statement": 45132,
+        "bbl_with_rs_units": 28258,
+        "rs_units": 783776,
+        "max_rs_units": 8770,
+        "bbl_statement_without_count": 16874,
+        "pluto_lots_6plus_units": 66183,
+        "pluto_lots_6plus_with_rs_units": 27913,
+        "share_pluto_6plus_with_rs_units": 0.4218,
+        "share_pluto_6plus_with_statement": 0.6288,
+        "pluto_unitsres_in_6plus_lots": 2427446,
+        "rs_bbl_not_in_pluto": 12,
+        "share_rs_bbl_not_in_pluto": 0.0004,
+        "rs_bbl_on_lot_under_6_units": 313,
+        "rs_bbl_units_exceed_pluto_unitsres": 2080
+      },
+      "2023": {
+        "bbl_with_statement": 46081,
+        "bbl_with_rs_units": 32599,
+        "rs_units": 884441,
+        "max_rs_units": 8768,
+        "bbl_statement_without_count": 13482,
+        "pluto_lots_6plus_units": 67133,
+        "pluto_lots_6plus_with_rs_units": 32230,
+        "share_pluto_6plus_with_rs_units": 0.4801,
+        "share_pluto_6plus_with_statement": 0.6338,
+        "pluto_unitsres_in_6plus_lots": 2449992,
+        "rs_bbl_not_in_pluto": 1,
+        "share_rs_bbl_not_in_pluto": 0.0,
+        "rs_bbl_on_lot_under_6_units": 361,
+        "rs_bbl_units_exceed_pluto_unitsres": 2202
+      },
+      "2024": {
+        "bbl_with_statement": 47801,
+        "bbl_with_rs_units": 42425,
+        "rs_units": 996038,
+        "max_rs_units": 8768,
+        "bbl_statement_without_count": 5376,
+        "pluto_lots_6plus_units": 67687,
+        "pluto_lots_6plus_with_rs_units": 41778,
+        "share_pluto_6plus_with_rs_units": 0.6172,
+        "share_pluto_6plus_with_statement": 0.6532,
+        "pluto_unitsres_in_6plus_lots": 2474703,
+        "rs_bbl_not_in_pluto": 0,
+        "share_rs_bbl_not_in_pluto": 0.0,
+        "rs_bbl_on_lot_under_6_units": 635,
+        "rs_bbl_units_exceed_pluto_unitsres": 2652
+      }
+    },
+    "bbl_year_gaps_between_counts": {
+      "2019": 2584,
+      "2020": 10117,
+      "2021": 10637,
+      "2022": 12399,
+      "2023": 8806
+    }
+  },
+  "ll44_buildings": {
+    "rows": 3231,
+    "distinct_bbl": 2700,
+    "null_bbl_rows": 0,
+    "counted_rental_units": 96447,
+    "total_building_units": 185532,
+    "by_construction_type": {
+      "Preservation": 2398,
+      "New Construction": 833
+    },
+    "distinct_bbl_in_pluto_2026": 2593,
+    "distinct_bbl_in_any_pluto_year": 2675,
+    "share_distinct_bbl_not_in_any_pluto_year": 0.0093,
+    "distinct_bbl_also_in_rentstab": 1764
+  }
+}
