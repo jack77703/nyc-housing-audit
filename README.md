@@ -83,6 +83,15 @@ uv run python scripts/build_analysis.py --snapshot 2026-11-09       # metrics ta
 - `manifests/<snapshot>.analysis.json` holds the headline numbers and the invariant results. The script exits non-zero when an invariant fails, and all random draws use a fixed seed, so two runs give identical outputs.
 - The independent check uses the NYC Housing and Vacancy Survey public use files and DOHMH indicator files (`VALIDATION_FILES` in `sources.py`).
 
+Spark versus single-node benchmark (about 10 to 15 minutes, nothing else should run meanwhile):
+
+```bash
+uv run python scripts/benchmark.py --snapshot 2026-11-09 [--runs 3] [--engines spark pandas duckdb]
+```
+
+- Rebuilds silver and gold in Spark (`silver.py`), pandas (`single_node.py`) and DuckDB (`single_node_duckdb.py`), each run in a fresh subprocess under a memory watchdog, and writes the real data layers nowhere (outputs go to the system temp dir).
+- `reports/benchmark_<snapshot>.md` and `manifests/<snapshot>.benchmark.json` are generated entirely by the script and committed. Each engine's gold is compared with the Spark gold.
+
 - The analysis period starts in 2020 and ends with the last complete calendar year before the snapshot. Override the end with `--last-year`.
 - `build_gold.py` exits non-zero when an invariant fails or new vocabulary appears (an unclassified complaint outcome, an unknown violation class, or unmapped class I texts above the tolerance in `rules.py`).
 - Classification rules live in `src/nyc_housing_audit/rules.py`, each as a Python reference plus a Spark SQL twin that the tests compare.
@@ -90,7 +99,7 @@ uv run python scripts/build_analysis.py --snapshot 2026-11-09       # metrics ta
 ## Layout
 
 ```
-src/nyc_housing_audit/   library code (sources, download, paths, rules, silver, analysis, figures)
+src/nyc_housing_audit/   library code (sources, download, paths, rules, silver, single_node, analysis, figures)
 scripts/                 command-line entry points
 tests/                   pytest
 manifests/               committed snapshot manifests and profiles

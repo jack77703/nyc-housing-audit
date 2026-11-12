@@ -1,0 +1,870 @@
+{
+  "snapshot": "2026-11-09",
+  "environment": {
+    "machine": {
+      "cpu": "Apple M5",
+      "logical_cores": 10,
+      "ram_gib": 16.0,
+      "os": "Darwin 25.4.0 (arm64)",
+      "python": "3.12.12"
+    },
+    "versions": {
+      "pyspark": "4.1.4",
+      "pandas": "3.1.1",
+      "duckdb": "2.0.0",
+      "pyarrow": "26.0.1",
+      "numpy": "2.5.4",
+      "psutil": "7.2.2"
+    },
+    "first_year": 2020,
+    "last_year": 2025,
+    "rss_limit_gib": 13.0,
+    "runs": 3,
+    "date": "2026-11-12",
+    "input_mb": {
+      "complaints": 543,
+      "violations": 560,
+      "pluto": 205,
+      "hpd_buildings": 8
+    },
+    "warmup": {
+      "bytes": 1316719462,
+      "seconds": 0.19
+    }
+  },
+  "summary": {
+    "spark": {
+      "engine": "spark",
+      "runs": 3,
+      "ok_runs": 3,
+      "wall_seconds": [
+        235.6,
+        275.2,
+        259.3
+      ],
+      "median_wall_seconds": 259.3,
+      "median_build_seconds": 258.9,
+      "peak_rss_gib": [
+        4.61,
+        4.19,
+        3.73
+      ],
+      "median_peak_rss_gib": 4.19,
+      "rows_out": 4595719,
+      "differing_core": 0,
+      "differing_all": 0
+    },
+    "pandas": {
+      "engine": "pandas",
+      "runs": 3,
+      "ok_runs": 3,
+      "wall_seconds": [
+        80.8,
+        75.2,
+        96.4
+      ],
+      "median_wall_seconds": 80.8,
+      "median_build_seconds": 80.3,
+      "peak_rss_gib": [
+        6.15,
+        6.31,
+        5.83
+      ],
+      "median_peak_rss_gib": 6.15,
+      "rows_out": 4595719,
+      "differing_core": 0,
+      "differing_all": 0
+    },
+    "duckdb": {
+      "engine": "duckdb",
+      "runs": 3,
+      "ok_runs": 3,
+      "wall_seconds": [
+        19.2,
+        15.8,
+        15.4
+      ],
+      "median_wall_seconds": 15.8,
+      "median_build_seconds": 15.4,
+      "peak_rss_gib": [
+        5.18,
+        6.25,
+        7.04
+      ],
+      "median_peak_rss_gib": 6.25,
+      "rows_out": 4595719,
+      "differing_core": 0,
+      "differing_all": 0
+    }
+  },
+  "runs": [
+    {
+      "engine": "spark",
+      "wall_seconds": 235.60858345823362,
+      "peak_rss_bytes": 4953817088,
+      "last_rss_bytes": 2569809920,
+      "returncode": 0,
+      "status": "ok",
+      "spark": {
+        "spark_version": "4.1.4",
+        "master": "local[*]",
+        "driver_memory": "8g",
+        "shuffle_partitions": "64",
+        "default_parallelism": 10,
+        "java_version": "21.0.12.1"
+      },
+      "build_seconds": 235.26776383304968,
+      "self_maxrss_bytes": 109264896,
+      "steps": [
+        {
+          "t": 0.04,
+          "step": "start Spark session"
+        },
+        {
+          "t": 5.43,
+          "step": "read bronze PLUTO and HPD"
+        },
+        {
+          "t": 10.92,
+          "step": "crosswalk"
+        },
+        {
+          "t": 12.74,
+          "step": "write silver complaints"
+        },
+        {
+          "t": 83.84,
+          "step": "write silver violations"
+        },
+        {
+          "t": 131.49,
+          "step": "universe, tagging and metrics"
+        },
+        {
+          "t": 133.22,
+          "step": "write gold"
+        },
+        {
+          "t": 227.99,
+          "step": "write rejects"
+        }
+      ],
+      "comparison": {
+        "reference_rows": 4595719,
+        "engine_rows": 4595719,
+        "rows_only_in_reference": 0,
+        "rows_only_in_engine": 0,
+        "differing_building_years_core": 0,
+        "differing_building_years_all": 0,
+        "core_columns": [
+          "complaints",
+          "problems",
+          "problems_violation_issued",
+          "problems_no_access",
+          "problems_heat",
+          "viol_condition",
+          "viol_admin",
+          "viol_orders",
+          "viol_bc",
+          "viol_bc_open_dec31"
+        ],
+        "columns_compared": 53,
+        "reference_columns_missing_in_engine": [],
+        "differing_rows_by_column": {}
+      }
+    },
+    {
+      "engine": "spark",
+      "wall_seconds": 275.16440300038084,
+      "peak_rss_bytes": 4497481728,
+      "last_rss_bytes": 2477228032,
+      "returncode": 0,
+      "status": "ok",
+      "spark": {
+        "spark_version": "4.1.4",
+        "master": "local[*]",
+        "driver_memory": "8g",
+        "shuffle_partitions": "64",
+        "default_parallelism": 10,
+        "java_version": "21.0.12.1"
+      },
+      "build_seconds": 274.62945558317006,
+      "self_maxrss_bytes": 109510656,
+      "steps": [
+        {
+          "t": 0.11,
+          "step": "start Spark session"
+        },
+        {
+          "t": 6.87,
+          "step": "read bronze PLUTO and HPD"
+        },
+        {
+          "t": 13.16,
+          "step": "crosswalk"
+        },
+        {
+          "t": 15.05,
+          "step": "write silver complaints"
+        },
+        {
+          "t": 105.85,
+          "step": "write silver violations"
+        },
+        {
+          "t": 150.7,
+          "step": "universe, tagging and metrics"
+        },
+        {
+          "t": 152.72,
+          "step": "write gold"
+        },
+        {
+          "t": 266.7,
+          "step": "write rejects"
+        }
+      ],
+      "comparison": {
+        "reference_rows": 4595719,
+        "engine_rows": 4595719,
+        "rows_only_in_reference": 0,
+        "rows_only_in_engine": 0,
+        "differing_building_years_core": 0,
+        "differing_building_years_all": 0,
+        "core_columns": [
+          "complaints",
+          "problems",
+          "problems_violation_issued",
+          "problems_no_access",
+          "problems_heat",
+          "viol_condition",
+          "viol_admin",
+          "viol_orders",
+          "viol_bc",
+          "viol_bc_open_dec31"
+        ],
+        "columns_compared": 53,
+        "reference_columns_missing_in_engine": [],
+        "differing_rows_by_column": {}
+      }
+    },
+    {
+      "engine": "spark",
+      "wall_seconds": 259.3309367080219,
+      "peak_rss_bytes": 4009807872,
+      "last_rss_bytes": 3239460864,
+      "returncode": 0,
+      "status": "ok",
+      "spark": {
+        "spark_version": "4.1.4",
+        "master": "local[*]",
+        "driver_memory": "8g",
+        "shuffle_partitions": "64",
+        "default_parallelism": 10,
+        "java_version": "21.0.12.1"
+      },
+      "build_seconds": 258.87615891592577,
+      "self_maxrss_bytes": 109445120,
+      "steps": [
+        {
+          "t": 0.12,
+          "step": "start Spark session"
+        },
+        {
+          "t": 6.7,
+          "step": "read bronze PLUTO and HPD"
+        },
+        {
+          "t": 13.12,
+          "step": "crosswalk"
+        },
+        {
+          "t": 15.09,
+          "step": "write silver complaints"
+        },
+        {
+          "t": 111.39,
+          "step": "write silver violations"
+        },
+        {
+          "t": 161.68,
+          "step": "universe, tagging and metrics"
+        },
+        {
+          "t": 163.38,
+          "step": "write gold"
+        },
+        {
+          "t": 253.21,
+          "step": "write rejects"
+        }
+      ],
+      "comparison": {
+        "reference_rows": 4595719,
+        "engine_rows": 4595719,
+        "rows_only_in_reference": 0,
+        "rows_only_in_engine": 0,
+        "differing_building_years_core": 0,
+        "differing_building_years_all": 0,
+        "core_columns": [
+          "complaints",
+          "problems",
+          "problems_violation_issued",
+          "problems_no_access",
+          "problems_heat",
+          "viol_condition",
+          "viol_admin",
+          "viol_orders",
+          "viol_bc",
+          "viol_bc_open_dec31"
+        ],
+        "columns_compared": 53,
+        "reference_columns_missing_in_engine": [],
+        "differing_rows_by_column": {}
+      }
+    },
+    {
+      "engine": "pandas",
+      "wall_seconds": 80.81089741596952,
+      "peak_rss_bytes": 6603653120,
+      "last_rss_bytes": 2788098048,
+      "returncode": 0,
+      "status": "ok",
+      "rows": {
+        "complaints_bronze": 16452312,
+        "complaints_rejects": 63596,
+        "violations_bronze": 11377456,
+        "violations_rejects": 49629,
+        "gold_rows": 4595719
+      },
+      "build_seconds": 80.32587445806712,
+      "self_maxrss_bytes": 6841221120,
+      "steps": [
+        {
+          "t": 0.37,
+          "step": "load pluto and hpd_buildings"
+        },
+        {
+          "t": 0.6,
+          "step": "crosswalk and universe",
+          "rows": 6010461
+        },
+        {
+          "t": 5.17,
+          "step": "load complaints"
+        },
+        {
+          "t": 7.29,
+          "step": "complaints silver",
+          "rows": 16452312
+        },
+        {
+          "t": 9.4,
+          "step": "write complaints silver",
+          "rows": 16452312
+        },
+        {
+          "t": 15.15,
+          "step": "complaints tag and metrics",
+          "rows": 16452312
+        },
+        {
+          "t": 16.88,
+          "step": "write complaints rejects"
+        },
+        {
+          "t": 17.01,
+          "step": "load violations"
+        },
+        {
+          "t": 17.56,
+          "step": "violations silver",
+          "rows": 11377456
+        },
+        {
+          "t": 42.55,
+          "step": "write violations silver",
+          "rows": 11377456
+        },
+        {
+          "t": 68.35,
+          "step": "violations tag and metrics",
+          "rows": 11377456
+        },
+        {
+          "t": 70.48,
+          "step": "open at year end",
+          "rows": 11377456
+        },
+        {
+          "t": 75.12,
+          "step": "building-year gold"
+        }
+      ],
+      "comparison": {
+        "reference_rows": 4595719,
+        "engine_rows": 4595719,
+        "rows_only_in_reference": 0,
+        "rows_only_in_engine": 0,
+        "differing_building_years_core": 0,
+        "differing_building_years_all": 0,
+        "core_columns": [
+          "complaints",
+          "problems",
+          "problems_violation_issued",
+          "problems_no_access",
+          "problems_heat",
+          "viol_condition",
+          "viol_admin",
+          "viol_orders",
+          "viol_bc",
+          "viol_bc_open_dec31"
+        ],
+        "columns_compared": 53,
+        "reference_columns_missing_in_engine": [],
+        "differing_rows_by_column": {}
+      }
+    },
+    {
+      "engine": "pandas",
+      "wall_seconds": 75.2349492078647,
+      "peak_rss_bytes": 6775209984,
+      "last_rss_bytes": 2982232064,
+      "returncode": 0,
+      "status": "ok",
+      "rows": {
+        "complaints_bronze": 16452312,
+        "complaints_rejects": 63596,
+        "violations_bronze": 11377456,
+        "violations_rejects": 49629,
+        "gold_rows": 4595719
+      },
+      "build_seconds": 74.85191312478855,
+      "self_maxrss_bytes": 6910803968,
+      "steps": [
+        {
+          "t": 0.24,
+          "step": "load pluto and hpd_buildings"
+        },
+        {
+          "t": 0.42,
+          "step": "crosswalk and universe",
+          "rows": 6010461
+        },
+        {
+          "t": 4.54,
+          "step": "load complaints"
+        },
+        {
+          "t": 6.45,
+          "step": "complaints silver",
+          "rows": 16452312
+        },
+        {
+          "t": 8.42,
+          "step": "write complaints silver",
+          "rows": 16452312
+        },
+        {
+          "t": 13.87,
+          "step": "complaints tag and metrics",
+          "rows": 16452312
+        },
+        {
+          "t": 15.64,
+          "step": "write complaints rejects"
+        },
+        {
+          "t": 15.77,
+          "step": "load violations"
+        },
+        {
+          "t": 16.22,
+          "step": "violations silver",
+          "rows": 11377456
+        },
+        {
+          "t": 41.76,
+          "step": "write violations silver",
+          "rows": 11377456
+        },
+        {
+          "t": 63.34,
+          "step": "violations tag and metrics",
+          "rows": 11377456
+        },
+        {
+          "t": 65.59,
+          "step": "open at year end",
+          "rows": 11377456
+        },
+        {
+          "t": 69.72,
+          "step": "building-year gold"
+        }
+      ],
+      "comparison": {
+        "reference_rows": 4595719,
+        "engine_rows": 4595719,
+        "rows_only_in_reference": 0,
+        "rows_only_in_engine": 0,
+        "differing_building_years_core": 0,
+        "differing_building_years_all": 0,
+        "core_columns": [
+          "complaints",
+          "problems",
+          "problems_violation_issued",
+          "problems_no_access",
+          "problems_heat",
+          "viol_condition",
+          "viol_admin",
+          "viol_orders",
+          "viol_bc",
+          "viol_bc_open_dec31"
+        ],
+        "columns_compared": 53,
+        "reference_columns_missing_in_engine": [],
+        "differing_rows_by_column": {}
+      }
+    },
+    {
+      "engine": "pandas",
+      "wall_seconds": 96.42846929188818,
+      "peak_rss_bytes": 6259425280,
+      "last_rss_bytes": 1037991936,
+      "returncode": 0,
+      "status": "ok",
+      "rows": {
+        "complaints_bronze": 16452312,
+        "complaints_rejects": 63596,
+        "violations_bronze": 11377456,
+        "violations_rejects": 49629,
+        "gold_rows": 4595719
+      },
+      "build_seconds": 95.99145008437335,
+      "self_maxrss_bytes": 6317998080,
+      "steps": [
+        {
+          "t": 0.23,
+          "step": "load pluto and hpd_buildings"
+        },
+        {
+          "t": 0.42,
+          "step": "crosswalk and universe",
+          "rows": 6010461
+        },
+        {
+          "t": 5.27,
+          "step": "load complaints"
+        },
+        {
+          "t": 7.16,
+          "step": "complaints silver",
+          "rows": 16452312
+        },
+        {
+          "t": 9.48,
+          "step": "write complaints silver",
+          "rows": 16452312
+        },
+        {
+          "t": 15.31,
+          "step": "complaints tag and metrics",
+          "rows": 16452312
+        },
+        {
+          "t": 17.11,
+          "step": "write complaints rejects"
+        },
+        {
+          "t": 17.28,
+          "step": "load violations"
+        },
+        {
+          "t": 18.19,
+          "step": "violations silver",
+          "rows": 11377456
+        },
+        {
+          "t": 44.6,
+          "step": "write violations silver",
+          "rows": 11377456
+        },
+        {
+          "t": 82.62,
+          "step": "violations tag and metrics",
+          "rows": 11377456
+        },
+        {
+          "t": 85.45,
+          "step": "open at year end",
+          "rows": 11377456
+        },
+        {
+          "t": 90.27,
+          "step": "building-year gold"
+        }
+      ],
+      "comparison": {
+        "reference_rows": 4595719,
+        "engine_rows": 4595719,
+        "rows_only_in_reference": 0,
+        "rows_only_in_engine": 0,
+        "differing_building_years_core": 0,
+        "differing_building_years_all": 0,
+        "core_columns": [
+          "complaints",
+          "problems",
+          "problems_violation_issued",
+          "problems_no_access",
+          "problems_heat",
+          "viol_condition",
+          "viol_admin",
+          "viol_orders",
+          "viol_bc",
+          "viol_bc_open_dec31"
+        ],
+        "columns_compared": 53,
+        "reference_columns_missing_in_engine": [],
+        "differing_rows_by_column": {}
+      }
+    },
+    {
+      "engine": "duckdb",
+      "wall_seconds": 19.16359783289954,
+      "peak_rss_bytes": 5561696256,
+      "last_rss_bytes": 2985050112,
+      "returncode": 0,
+      "status": "ok",
+      "rows": {
+        "gold_rows": 4595719,
+        "statuses": 5
+      },
+      "build_seconds": 18.84598395926878,
+      "self_maxrss_bytes": 5561810944,
+      "steps": [
+        {
+          "t": 0.17,
+          "step": "pluto years check"
+        },
+        {
+          "t": 0.18,
+          "step": "crosswalk"
+        },
+        {
+          "t": 0.19,
+          "step": "complaints silver"
+        },
+        {
+          "t": 9.02,
+          "step": "violations silver"
+        },
+        {
+          "t": 14.53,
+          "step": "universe"
+        },
+        {
+          "t": 15.07,
+          "step": "complaints tag and metrics"
+        },
+        {
+          "t": 15.73,
+          "step": "write complaints rejects"
+        },
+        {
+          "t": 15.97,
+          "step": "violations tag and metrics"
+        },
+        {
+          "t": 17.15,
+          "step": "open at year end"
+        },
+        {
+          "t": 17.48,
+          "step": "building-year gold"
+        }
+      ],
+      "comparison": {
+        "reference_rows": 4595719,
+        "engine_rows": 4595719,
+        "rows_only_in_reference": 0,
+        "rows_only_in_engine": 0,
+        "differing_building_years_core": 0,
+        "differing_building_years_all": 0,
+        "core_columns": [
+          "complaints",
+          "problems",
+          "problems_violation_issued",
+          "problems_no_access",
+          "problems_heat",
+          "viol_condition",
+          "viol_admin",
+          "viol_orders",
+          "viol_bc",
+          "viol_bc_open_dec31"
+        ],
+        "columns_compared": 53,
+        "reference_columns_missing_in_engine": [],
+        "differing_rows_by_column": {}
+      }
+    },
+    {
+      "engine": "duckdb",
+      "wall_seconds": 15.795968750026077,
+      "peak_rss_bytes": 6714998784,
+      "last_rss_bytes": 3072229376,
+      "returncode": 0,
+      "status": "ok",
+      "rows": {
+        "gold_rows": 4595719,
+        "statuses": 5
+      },
+      "build_seconds": 15.404551458079368,
+      "self_maxrss_bytes": 6836617216,
+      "steps": [
+        {
+          "t": 0.16,
+          "step": "pluto years check"
+        },
+        {
+          "t": 0.16,
+          "step": "crosswalk"
+        },
+        {
+          "t": 0.17,
+          "step": "complaints silver"
+        },
+        {
+          "t": 5.43,
+          "step": "violations silver"
+        },
+        {
+          "t": 10.69,
+          "step": "universe"
+        },
+        {
+          "t": 11.39,
+          "step": "complaints tag and metrics"
+        },
+        {
+          "t": 12.04,
+          "step": "write complaints rejects"
+        },
+        {
+          "t": 12.29,
+          "step": "violations tag and metrics"
+        },
+        {
+          "t": 13.43,
+          "step": "open at year end"
+        },
+        {
+          "t": 13.84,
+          "step": "building-year gold"
+        }
+      ],
+      "comparison": {
+        "reference_rows": 4595719,
+        "engine_rows": 4595719,
+        "rows_only_in_reference": 0,
+        "rows_only_in_engine": 0,
+        "differing_building_years_core": 0,
+        "differing_building_years_all": 0,
+        "core_columns": [
+          "complaints",
+          "problems",
+          "problems_violation_issued",
+          "problems_no_access",
+          "problems_heat",
+          "viol_condition",
+          "viol_admin",
+          "viol_orders",
+          "viol_bc",
+          "viol_bc_open_dec31"
+        ],
+        "columns_compared": 53,
+        "reference_columns_missing_in_engine": [],
+        "differing_rows_by_column": {}
+      }
+    },
+    {
+      "engine": "duckdb",
+      "wall_seconds": 15.426270499825478,
+      "peak_rss_bytes": 7564115968,
+      "last_rss_bytes": 0,
+      "returncode": 0,
+      "status": "ok",
+      "rows": {
+        "gold_rows": 4595719,
+        "statuses": 5
+      },
+      "build_seconds": 14.936080040875822,
+      "self_maxrss_bytes": 7584448512,
+      "steps": [
+        {
+          "t": 0.12,
+          "step": "pluto years check"
+        },
+        {
+          "t": 0.13,
+          "step": "crosswalk"
+        },
+        {
+          "t": 0.14,
+          "step": "complaints silver"
+        },
+        {
+          "t": 6.39,
+          "step": "violations silver"
+        },
+        {
+          "t": 10.87,
+          "step": "universe"
+        },
+        {
+          "t": 11.44,
+          "step": "complaints tag and metrics"
+        },
+        {
+          "t": 12.23,
+          "step": "write complaints rejects"
+        },
+        {
+          "t": 12.49,
+          "step": "violations tag and metrics"
+        },
+        {
+          "t": 13.42,
+          "step": "open at year end"
+        },
+        {
+          "t": 13.75,
+          "step": "building-year gold"
+        }
+      ],
+      "comparison": {
+        "reference_rows": 4595719,
+        "engine_rows": 4595719,
+        "rows_only_in_reference": 0,
+        "rows_only_in_engine": 0,
+        "differing_building_years_core": 0,
+        "differing_building_years_all": 0,
+        "core_columns": [
+          "complaints",
+          "problems",
+          "problems_violation_issued",
+          "problems_no_access",
+          "problems_heat",
+          "viol_condition",
+          "viol_admin",
+          "viol_orders",
+          "viol_bc",
+          "viol_bc_open_dec31"
+        ],
+        "columns_compared": 53,
+        "reference_columns_missing_in_engine": [],
+        "differing_rows_by_column": {}
+      }
+    }
+  ]
+}
