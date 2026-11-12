@@ -11,8 +11,8 @@
     "2025": "25v4"
   },
   "open_severe_violations_restricted_to_inspections_from": null,
-  "git_commit": "5b02edad6db6005b6a88adb996644952ef561f24",
-  "total_bytes": 63521186,
+  "git_commit": "1d3bb2a6b8c36bb19a7e2b761fa5249a0fa16716",
+  "total_bytes": 63521178,
   "files": {
     "building_year.parquet": {
       "rows": 1031519,
@@ -253,8 +253,8 @@
         "quad_violations_only": "DOUBLE",
         "quad_both_low": "DOUBLE"
       },
-      "bytes": 203872,
-      "sha256": "05a7263d27cbb747761b65631050a278f2319f17019261c552d9086e6561e6c0"
+      "bytes": 203864,
+      "sha256": "79a7f8882f8f2540b341e15ba9b7bb5b407a99669754257a1b9aab2ece749590"
     }
   },
   "invariant_errors": []

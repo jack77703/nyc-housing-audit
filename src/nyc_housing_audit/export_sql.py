@@ -82,9 +82,9 @@ def area_select(area_type: str) -> str:
         whens = " ".join(f"WHEN '{code}' THEN '{label}'" for code, label in A.BOROUGHS.items())
         key, name, boro = "m.borough", f"CASE m.borough {whens} END", "m.borough"
     elif area_type == "cd":
-        key, name, boro = "m.cd", "'Community District ' || m.cd", "any_value(m.borough)"
+        key, name, boro = "m.cd", "'Community District ' || m.cd", "mode(m.borough ORDER BY m.borough)"
     else:
-        key, name, boro = "m.nta2020", "any_value(m.ntaname)", "any_value(m.borough)"
+        key, name, boro = "m.nta2020", "min(m.ntaname)", "mode(m.borough ORDER BY m.borough)"
     shares = ",\n       ".join(
         f"100.0 * sum(g.problems_{k}) / nullif(sum(g.problems), 0) AS share_{k}" for k in OUTCOME_KEYS
     )
