@@ -1,6 +1,65 @@
 {
   "snapshot": "2026-11-09",
+  "first_year": 2020,
+  "last_year": 2025,
   "gold_rows": 4595719,
+  "gold_columns": [
+    "year",
+    "bbl",
+    "pluto_version",
+    "borough",
+    "cd",
+    "nta2020",
+    "ntaname",
+    "bldgclass",
+    "yearbuilt",
+    "numbldgs",
+    "units_pluto",
+    "tenure_group",
+    "units_hpd",
+    "hpd_buildings",
+    "units_flag",
+    "multi_building",
+    "complaints",
+    "complaints_anonymous",
+    "complaints_excl_building_wide",
+    "problems",
+    "problems_heat_not_required",
+    "problems_missing",
+    "problems_no_access",
+    "problems_no_violation",
+    "problems_open",
+    "problems_pending_followup",
+    "problems_prior_violation",
+    "problems_resolved_per_contact",
+    "problems_violation_issued",
+    "problems_building_wide",
+    "problems_duplicate_flag",
+    "problems_excl_duplicate",
+    "problems_emergency",
+    "problems_heat",
+    "heat_heat_not_required",
+    "heat_missing",
+    "heat_no_access",
+    "heat_no_violation",
+    "heat_open",
+    "heat_pending_followup",
+    "heat_prior_violation",
+    "heat_resolved_per_contact",
+    "heat_violation_issued",
+    "heat_building_wide",
+    "viol_condition",
+    "viol_admin",
+    "viol_orders",
+    "viol_bc",
+    "viol_c",
+    "viol_bc_open_now",
+    "viol_bc_dismissed",
+    "viol_bc_closed_corrected",
+    "viol_rent_impairing",
+    "viol_bc_open_dec31",
+    "viol_bc_open_dec31_pre_period"
+  ],
   "gold_rows_by_year": {
     "2020": 764338,
     "2021": 765197,
@@ -9,108 +68,636 @@
     "2024": 766874,
     "2025": 767889
   },
-  "complaint_outcomes_unclassified": 0,
-  "complaint_outcomes": {
-    "VIOLATION_ISSUED": 3254013,
-    "RESOLVED_PER_CONTACT": 4570148,
-    "OPEN": 40331,
-    "NO_VIOLATION": 4982263,
-    "NO_ACCESS": 3263935,
-    "MISSING": 249,
+  "gold_lots_by_year": {
+    "2020": {
+      "lots": 764338,
+      "no_nta": 337,
+      "multi_building": 213633,
+      "units_ok": 267992,
+      "units_no_hpd_count": 450333,
+      "units_disagree_gt10pct": 46013,
+      "no_nta_share": 0.000441
+    },
+    "2021": {
+      "lots": 765197,
+      "no_nta": 221,
+      "multi_building": 213484,
+      "units_ok": 268829,
+      "units_no_hpd_count": 450526,
+      "units_disagree_gt10pct": 45842,
+      "no_nta_share": 0.000289
+    },
+    "2022": {
+      "lots": 765090,
+      "no_nta": 201,
+      "multi_building": 213534,
+      "units_ok": 268961,
+      "units_no_hpd_count": 450311,
+      "units_disagree_gt10pct": 45818,
+      "no_nta_share": 0.000263
+    },
+    "2023": {
+      "lots": 766331,
+      "no_nta": 274,
+      "multi_building": 212715,
+      "units_ok": 269737,
+      "units_no_hpd_count": 450765,
+      "units_disagree_gt10pct": 45829,
+      "no_nta_share": 0.000358
+    },
+    "2024": {
+      "lots": 766874,
+      "no_nta": 373,
+      "multi_building": 212621,
+      "units_ok": 270195,
+      "units_no_hpd_count": 450816,
+      "units_disagree_gt10pct": 45863,
+      "no_nta_share": 0.000486
+    },
+    "2025": {
+      "lots": 767889,
+      "no_nta": 456,
+      "multi_building": 212637,
+      "units_ok": 270641,
+      "units_no_hpd_count": 451408,
+      "units_disagree_gt10pct": 45840,
+      "no_nta_share": 0.000594
+    }
+  },
+  "tenure_6plus_units": {
+    "2020": {
+      "CONDO": {
+        "lots": 5960,
+        "units": 338875,
+        "complaints": 8786,
+        "complaints_per_100_units": 2.59
+      },
+      "COOP": {
+        "lots": 6276,
+        "units": 449515,
+        "complaints": 14112,
+        "complaints_per_100_units": 3.14
+      },
+      "NYCHA": {
+        "lots": 711,
+        "units": 196054,
+        "complaints": 641,
+        "complaints_per_100_units": 0.33
+      },
+      "ONE_TWO_FAMILY": {
+        "lots": 26,
+        "units": 3978,
+        "complaints": 1,
+        "complaints_per_100_units": 0.03
+      },
+      "RENTAL_OTHER": {
+        "lots": 52721,
+        "units": 1407079,
+        "complaints": 228477,
+        "complaints_per_100_units": 16.24
+      }
+    },
+    "2021": {
+      "CONDO": {
+        "lots": 6370,
+        "units": 376576,
+        "complaints": 12813,
+        "complaints_per_100_units": 3.4
+      },
+      "COOP": {
+        "lots": 6279,
+        "units": 449586,
+        "complaints": 18439,
+        "complaints_per_100_units": 4.1
+      },
+      "NYCHA": {
+        "lots": 712,
+        "units": 196240,
+        "complaints": 1383,
+        "complaints_per_100_units": 0.7
+      },
+      "ONE_TWO_FAMILY": {
+        "lots": 26,
+        "units": 3978,
+        "complaints": 1,
+        "complaints_per_100_units": 0.03
+      },
+      "RENTAL_OTHER": {
+        "lots": 52889,
+        "units": 1408105,
+        "complaints": 281672,
+        "complaints_per_100_units": 20.0
+      }
+    },
+    "2022": {
+      "CONDO": {
+        "lots": 6433,
+        "units": 378480,
+        "complaints": 16481,
+        "complaints_per_100_units": 4.35
+      },
+      "COOP": {
+        "lots": 6279,
+        "units": 449587,
+        "complaints": 21452,
+        "complaints_per_100_units": 4.77
+      },
+      "NYCHA": {
+        "lots": 713,
+        "units": 196457,
+        "complaints": 2756,
+        "complaints_per_100_units": 1.4
+      },
+      "ONE_TWO_FAMILY": {
+        "lots": 26,
+        "units": 3978,
+        "complaints": 1,
+        "complaints_per_100_units": 0.03
+      },
+      "RENTAL_OTHER": {
+        "lots": 52732,
+        "units": 1398944,
+        "complaints": 348409,
+        "complaints_per_100_units": 24.91
+      }
+    },
+    "2023": {
+      "CONDO": {
+        "lots": 6805,
+        "units": 368257,
+        "complaints": 16020,
+        "complaints_per_100_units": 4.35
+      },
+      "COOP": {
+        "lots": 6279,
+        "units": 449111,
+        "complaints": 19708,
+        "complaints_per_100_units": 4.39
+      },
+      "NYCHA": {
+        "lots": 716,
+        "units": 196944,
+        "complaints": 2675,
+        "complaints_per_100_units": 1.36
+      },
+      "ONE_TWO_FAMILY": {
+        "lots": 26,
+        "units": 3978,
+        "complaints": 7,
+        "complaints_per_100_units": 0.18
+      },
+      "RENTAL_OTHER": {
+        "lots": 53307,
+        "units": 1431702,
+        "complaints": 337062,
+        "complaints_per_100_units": 23.54
+      }
+    },
+    "2024": {
+      "CONDO": {
+        "lots": 7065,
+        "units": 379683,
+        "complaints": 18429,
+        "complaints_per_100_units": 4.85
+      },
+      "COOP": {
+        "lots": 6278,
+        "units": 448473,
+        "complaints": 22506,
+        "complaints_per_100_units": 5.02
+      },
+      "NYCHA": {
+        "lots": 518,
+        "units": 177356,
+        "complaints": 692,
+        "complaints_per_100_units": 0.39
+      },
+      "ONE_TWO_FAMILY": {
+        "lots": 27,
+        "units": 3988,
+        "complaints": 1,
+        "complaints_per_100_units": 0.03
+      },
+      "RENTAL_OTHER": {
+        "lots": 53799,
+        "units": 1465203,
+        "complaints": 382090,
+        "complaints_per_100_units": 26.08
+      }
+    },
+    "2025": {
+      "CONDO": {
+        "lots": 7364,
+        "units": 398584,
+        "complaints": 21786,
+        "complaints_per_100_units": 5.47
+      },
+      "COOP": {
+        "lots": 6303,
+        "units": 450461,
+        "complaints": 26989,
+        "complaints_per_100_units": 5.99
+      },
+      "NYCHA": {
+        "lots": 516,
+        "units": 176348,
+        "complaints": 2695,
+        "complaints_per_100_units": 1.53
+      },
+      "ONE_TWO_FAMILY": {
+        "lots": 27,
+        "units": 3988,
+        "complaints": 4,
+        "complaints_per_100_units": 0.1
+      },
+      "RENTAL_OTHER": {
+        "lots": 54467,
+        "units": 1506384,
+        "complaints": 409757,
+        "complaints_per_100_units": 27.2
+      }
+    }
+  },
+  "bbl_crosswalk": {
+    "complaints": {
+      "2020": {
+        "null_bbl_in_record": 1268,
+        "filled_from_crosswalk": 1268,
+        "still_no_bbl": 0
+      },
+      "2021": {
+        "null_bbl_in_record": 2897,
+        "filled_from_crosswalk": 2897,
+        "still_no_bbl": 0
+      },
+      "2022": {
+        "null_bbl_in_record": 3041,
+        "filled_from_crosswalk": 3041,
+        "still_no_bbl": 0
+      },
+      "2023": {
+        "null_bbl_in_record": 2755,
+        "filled_from_crosswalk": 2755,
+        "still_no_bbl": 0
+      },
+      "2024": {
+        "null_bbl_in_record": 3237,
+        "filled_from_crosswalk": 3237,
+        "still_no_bbl": 0
+      },
+      "2025": {
+        "null_bbl_in_record": 2368,
+        "filled_from_crosswalk": 2367,
+        "still_no_bbl": 1
+      }
+    },
+    "violations": {
+      "2020": {
+        "null_bbl_in_record": 174,
+        "filled_from_crosswalk": 174,
+        "still_no_bbl": 0
+      },
+      "2021": {
+        "null_bbl_in_record": 713,
+        "filled_from_crosswalk": 713,
+        "still_no_bbl": 0
+      },
+      "2022": {
+        "null_bbl_in_record": 1028,
+        "filled_from_crosswalk": 1028,
+        "still_no_bbl": 0
+      },
+      "2023": {
+        "null_bbl_in_record": 1022,
+        "filled_from_crosswalk": 1022,
+        "still_no_bbl": 0
+      },
+      "2024": {
+        "null_bbl_in_record": 1006,
+        "filled_from_crosswalk": 1006,
+        "still_no_bbl": 0
+      },
+      "2025": {
+        "null_bbl_in_record": 811,
+        "filled_from_crosswalk": 811,
+        "still_no_bbl": 0
+      }
+    }
+  },
+  "complaint_outcomes_unclassified_in_period": 0,
+  "complaint_outcomes_unclassified_texts": [],
+  "complaint_outcomes_all_years": {
     "HEAT_NOT_REQUIRED": 42812,
+    "MISSING": 249,
+    "NO_ACCESS": 3263935,
+    "NO_VIOLATION": 4982263,
+    "OPEN": 40331,
+    "PENDING_FOLLOWUP": 123,
     "PRIOR_VIOLATION": 298438,
-    "PENDING_FOLLOWUP": 123
+    "RESOLVED_PER_CONTACT": 4570148,
+    "VIOLATION_ISSUED": 3254013
+  },
+  "violation_classes_all_years": {
+    "A": 2595673,
+    "B": 5339746,
+    "C": 2635785,
+    "I": 806252
+  },
+  "class_i": {
+    "period": {
+      "ADMIN_FILING": 417103,
+      "ORDER": 9078,
+      "ORDER_FALLBACK": 0,
+      "CONDITION": 0
+    },
+    "all_years": {
+      "ADMIN_FILING": 780432,
+      "ORDER": 25786,
+      "ORDER_FALLBACK": 34,
+      "CONDITION": 0
+    },
+    "fallback_tolerance_period": 25,
+    "fallback_texts_all_years": [
+      {
+        "text": "SECTION 27-2026, 2027 HMC: PROPERLY REPAIR THE SOURCE AND ABATE THE EVIDENCE OF A WATER LEAK",
+        "count": 11
+      },
+      {
+        "text": "\u00a7 27-2026, 2027 HMC: PROPERLY REPAIR THE SOURCE AND ABATE THE EVIDENCE OF A WATER LEAK",
+        "count": 6
+      },
+      {
+        "text": "\u00a7 27-2005 ADM CODE & 309 M/D LAW ABATE THE NUISANCE CONSISTING OF 6628G \\",
+        "count": 1
+      },
+      {
+        "text": "SECTION 27-2005 ADM CODE REPAIR THE BROKEN OR DEFECTIVE PLASTERED SURFACES AND PAINT IN A UNIFORM COLOR 3267G \\",
+        "count": 1
+      },
+      {
+        "text": "D26-19.07 ADM CODE PROVIDE ADEQUATE LIGHTING AT OR NEAR THE OUTSIDE OF THE FRONT ENTRANCEWAY OF THE BUILDING AND KEEP SAME BURNING FROM SUNSET EVERY DAY TO SUNR",
+        "count": 1
+      },
+      {
+        "text": "SECTION 27-2005 ADM CODE REPLACE WITH NEW THE MISSING 1293G \\",
+        "count": 1
+      },
+      {
+        "text": "SECTION 27-2026 ADM CODE REPAIR THE LEAKY AND/OR DEFECTIVE FAUCETS 2328G \\",
+        "count": 1
+      },
+      {
+        "text": "D26-10.01 ADM CODE PROPERLY REPAIR THE BROKEN OR DEFECTIVE BRICK CHIMNEY TOP 2 COURSES AT REAR OF BLDG.",
+        "count": 1
+      },
+      {
+        "text": "SECTION 27-2005 ADM CODE PROPERLY REPAIR THE BROKEN OR DEFECTIVE 5279G \\ STY APT 6G LOCATED AT APT 6G",
+        "count": 1
+      },
+      {
+        "text": "D26-10.01 ADM CODE REPLACE WITH NEW THE MISSING FIREPROOF SELFCLOSING DOORS 3 STY PUB HALL APT ENTRANCES AT EAST & WEST.",
+        "count": 1
+      },
+      {
+        "text": "D26-10.01 ADM CODE PROPERLY SECURE THE LOOSE CHAIN TO LOWER SASH WEST STAIR 4 STY CLASS A.",
+        "count": 1
+      },
+      {
+        "text": "\u00a7 27-2005 ADM CODE REPAIR THE BROKEN OR DEFECTIVE PLASTERED SURFACES AND PAINT IN A UNIFORM COLOR 4787G \\",
+        "count": 1
+      },
+      {
+        "text": "D26-11.01, 11.03, 11.05 ADM CODE REMOVE THE ACCUMULATION OF REFUSE AND/OR RUBBISH AND MAINTAIN IN A CLEAN CONDITION THE ENTRANCE TO CELLAR AT REAR YARD CLASS A.",
+        "count": 1
+      },
+      {
+        "text": "D26-10.01 ADM CODE REPLACE WITH NEW THE MISSING FIREPROOF SELFCLOSING DOORS 2 STY PUB HALL APT ENTRANCES AT EAST & WEST.",
+        "count": 1
+      },
+      {
+        "text": "\u00a7 27-2005 ADM CODE PROPERLY REPAIR THE BROKEN OR DEFECTIVE 4578G \\ \\ HHN96276",
+        "count": 1
+      },
+      {
+        "text": "\u00a7 27-2026 ADM CODE REPAIR THE BROKEN OR DEFECTIVE CONNECTION 4578G \\ HHN96276",
+        "count": 1
+      },
+      {
+        "text": "D26-10.01 ADM CODE REPLACE WITH NEW THE BROKEN OR DEFECTIVE PAINTED SPRINKER HEAD IN KITCHEN 2 STY APT 12. , SECTION '' ''",
+        "count": 1
+      },
+      {
+        "text": "\u00a7 27-2005 ADM CODE & 309 M/D LAW ABATE THE NUISANCE CONSISTING OF 6886G \\ HNN96159",
+        "count": 1
+      },
+      {
+        "text": "D26-10.01 ADM CODE REPLACE WITH NEW THE BROKEN OR DEFECTIVE PAINTED SPRINKLER HEAD AT KITCHEN 1 STY APT 4. , SECTION '' ''",
+        "count": 1
+      }
+    ]
+  },
+  "violation_kinds_in_universe": {
+    "2020": {
+      "viol_condition": 419521,
+      "viol_admin": 1178,
+      "viol_orders": 1051
+    },
+    "2021": {
+      "viol_condition": 594678,
+      "viol_admin": 165163,
+      "viol_orders": 1403
+    },
+    "2022": {
+      "viol_condition": 604037,
+      "viol_admin": 244680,
+      "viol_orders": 1541
+    },
+    "2023": {
+      "viol_condition": 704927,
+      "viol_admin": 163546,
+      "viol_orders": 1569
+    },
+    "2024": {
+      "viol_condition": 843315,
+      "viol_admin": 139373,
+      "viol_orders": 1643
+    },
+    "2025": {
+      "viol_condition": 770496,
+      "viol_admin": 137841,
+      "viol_orders": 1818
+    }
+  },
+  "open_dec31": {
+    "note": "Class B/C CONDITION violations open on Dec 31, approximated from the current-status snapshot. pre_period = inspected before the first analysis year.",
+    "excluded_bad_date": 18,
+    "by_year": {
+      "2020": {
+        "citywide_before_universe": 1518923,
+        "citywide_pre_period_inspections": 1309918,
+        "in_universe": 1498466,
+        "in_universe_pre_period": 1290963,
+        "bad_date": 0,
+        "no_bbl": 19,
+        "not_in_pluto": 3925,
+        "non_residential": 16513,
+        "in_universe_pre_period_share": 0.8615,
+        "citywide_pre_period_share": 0.8624
+      },
+      "2021": {
+        "citywide_before_universe": 1618793,
+        "citywide_pre_period_inspections": 1206882,
+        "in_universe": 1598427,
+        "in_universe_pre_period": 1189399,
+        "bad_date": 0,
+        "no_bbl": 19,
+        "not_in_pluto": 2945,
+        "non_residential": 17402,
+        "in_universe_pre_period_share": 0.7441,
+        "citywide_pre_period_share": 0.7455
+      },
+      "2022": {
+        "citywide_before_universe": 1687260,
+        "citywide_pre_period_inspections": 1123505,
+        "in_universe": 1666736,
+        "in_universe_pre_period": 1107341,
+        "bad_date": 0,
+        "no_bbl": 19,
+        "not_in_pluto": 2261,
+        "non_residential": 18244,
+        "in_universe_pre_period_share": 0.6644,
+        "citywide_pre_period_share": 0.6659
+      },
+      "2023": {
+        "citywide_before_universe": 1798224,
+        "citywide_pre_period_inspections": 1048300,
+        "in_universe": 1774181,
+        "in_universe_pre_period": 1032029,
+        "bad_date": 0,
+        "no_bbl": 19,
+        "not_in_pluto": 2044,
+        "non_residential": 21980,
+        "in_universe_pre_period_share": 0.5817,
+        "citywide_pre_period_share": 0.583
+      },
+      "2024": {
+        "citywide_before_universe": 1913757,
+        "citywide_pre_period_inspections": 979234,
+        "in_universe": 1887576,
+        "in_universe_pre_period": 963290,
+        "bad_date": 0,
+        "no_bbl": 19,
+        "not_in_pluto": 1501,
+        "non_residential": 24661,
+        "in_universe_pre_period_share": 0.5103,
+        "citywide_pre_period_share": 0.5117
+      },
+      "2025": {
+        "citywide_before_universe": 1967400,
+        "citywide_pre_period_inspections": 920621,
+        "in_universe": 1941272,
+        "in_universe_pre_period": 905466,
+        "bad_date": 0,
+        "no_bbl": 19,
+        "not_in_pluto": 1981,
+        "non_residential": 24128,
+        "in_universe_pre_period_share": 0.4664,
+        "citywide_pre_period_share": 0.4679
+      }
+    }
   },
   "reconciliation": {
     "complaints": {
       "2020": {
         "BAD_DATE": 0,
-        "NO_BBL": 1268,
-        "NOT_IN_PLUTO": 1572,
-        "NON_RESIDENTIAL": 3860,
-        "IN_UNIVERSE": 468534
+        "NO_BBL": 0,
+        "NOT_IN_PLUTO": 2072,
+        "NON_RESIDENTIAL": 3901,
+        "IN_UNIVERSE": 469261
       },
       "2021": {
         "BAD_DATE": 0,
-        "NO_BBL": 2897,
-        "NOT_IN_PLUTO": 1836,
-        "NON_RESIDENTIAL": 5038,
-        "IN_UNIVERSE": 607732
+        "NO_BBL": 0,
+        "NOT_IN_PLUTO": 3100,
+        "NON_RESIDENTIAL": 5116,
+        "IN_UNIVERSE": 609287
       },
       "2022": {
         "BAD_DATE": 0,
-        "NO_BBL": 3041,
-        "NOT_IN_PLUTO": 2411,
-        "NON_RESIDENTIAL": 7561,
-        "IN_UNIVERSE": 720458
+        "NO_BBL": 0,
+        "NOT_IN_PLUTO": 3543,
+        "NON_RESIDENTIAL": 7684,
+        "IN_UNIVERSE": 722244
       },
       "2023": {
         "BAD_DATE": 0,
-        "NO_BBL": 2755,
-        "NOT_IN_PLUTO": 3985,
-        "NON_RESIDENTIAL": 7346,
-        "IN_UNIVERSE": 733380
+        "NO_BBL": 0,
+        "NOT_IN_PLUTO": 5037,
+        "NON_RESIDENTIAL": 7448,
+        "IN_UNIVERSE": 734981
       },
       "2024": {
         "BAD_DATE": 0,
-        "NO_BBL": 3237,
-        "NOT_IN_PLUTO": 3941,
-        "NON_RESIDENTIAL": 7954,
-        "IN_UNIVERSE": 808037
+        "NO_BBL": 0,
+        "NOT_IN_PLUTO": 5077,
+        "NON_RESIDENTIAL": 7994,
+        "IN_UNIVERSE": 810098
       },
       "2025": {
         "BAD_DATE": 0,
-        "NO_BBL": 2368,
-        "NOT_IN_PLUTO": 1896,
-        "NON_RESIDENTIAL": 9902,
-        "IN_UNIVERSE": 842114
+        "NO_BBL": 1,
+        "NOT_IN_PLUTO": 2627,
+        "NON_RESIDENTIAL": 9996,
+        "IN_UNIVERSE": 843656
       }
     },
+    "complaints_rejects": 63596,
     "violations": {
       "2020": {
         "BAD_DATE": 0,
-        "NO_BBL": 174,
-        "NOT_IN_PLUTO": 955,
+        "NO_BBL": 0,
+        "NOT_IN_PLUTO": 959,
         "NON_RESIDENTIAL": 2146,
-        "IN_UNIVERSE": 421580
+        "IN_UNIVERSE": 421750
       },
       "2021": {
         "BAD_DATE": 0,
-        "NO_BBL": 713,
-        "NOT_IN_PLUTO": 1806,
-        "NON_RESIDENTIAL": 5882,
-        "IN_UNIVERSE": 760579
+        "NO_BBL": 0,
+        "NOT_IN_PLUTO": 1845,
+        "NON_RESIDENTIAL": 5891,
+        "IN_UNIVERSE": 761244
       },
       "2022": {
         "BAD_DATE": 0,
-        "NO_BBL": 1028,
-        "NOT_IN_PLUTO": 1332,
-        "NON_RESIDENTIAL": 7717,
-        "IN_UNIVERSE": 849334
+        "NO_BBL": 0,
+        "NOT_IN_PLUTO": 1396,
+        "NON_RESIDENTIAL": 7757,
+        "IN_UNIVERSE": 850258
       },
       "2023": {
         "BAD_DATE": 0,
-        "NO_BBL": 1022,
-        "NOT_IN_PLUTO": 1818,
-        "NON_RESIDENTIAL": 8903,
-        "IN_UNIVERSE": 869043
+        "NO_BBL": 0,
+        "NOT_IN_PLUTO": 1825,
+        "NON_RESIDENTIAL": 8919,
+        "IN_UNIVERSE": 870042
       },
       "2024": {
         "BAD_DATE": 0,
-        "NO_BBL": 1006,
-        "NOT_IN_PLUTO": 1659,
-        "NON_RESIDENTIAL": 9421,
-        "IN_UNIVERSE": 983336
+        "NO_BBL": 0,
+        "NOT_IN_PLUTO": 1665,
+        "NON_RESIDENTIAL": 9426,
+        "IN_UNIVERSE": 984331
       },
       "2025": {
         "BAD_DATE": 0,
-        "NO_BBL": 811,
+        "NO_BBL": 0,
         "NOT_IN_PLUTO": 704,
-        "NON_RESIDENTIAL": 7093,
-        "IN_UNIVERSE": 909347
+        "NON_RESIDENTIAL": 7096,
+        "IN_UNIVERSE": 910155
       }
-    }
+    },
+    "violations_rejects": 49629
   },
   "errors": [],
-  "seconds": 183.3
+  "seconds": 248.2
 }

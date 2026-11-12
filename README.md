@@ -43,12 +43,27 @@ uv run python scripts/download_pluto_history.py --snapshot 2026-11-09
 
 2022 uses 22v2; no later 2022 CSV release was found at known NYC Planning paths.
 
+## Build
+
+Every derived layer is snapshot-scoped, so a new snapshot never overwrites an old one:
+
+```bash
+uv run python scripts/bronze_all.py --snapshot 2026-11-09      # data/bronze/<snapshot>/*.parquet
+uv run python scripts/bronze_pluto.py --snapshot 2026-11-09    # PLUTO per year, with owner fields and 2020 NTA
+uv run python scripts/profile_bronze.py --snapshot 2026-11-09  # reports/profile_<snapshot>.md
+uv run python scripts/build_gold.py --snapshot 2026-11-09      # silver, rejects, gold, manifests/<snapshot>.gold.json
+```
+
+- The analysis period starts in 2020 and ends with the last complete calendar year before the snapshot. Override the end with `--last-year`.
+- `build_gold.py` exits non-zero when an invariant fails or new vocabulary appears (an unclassified complaint outcome, an unknown violation class, or unmapped class I texts above the tolerance in `rules.py`).
+- Classification rules live in `src/nyc_housing_audit/rules.py`, each as a Python reference plus a Spark SQL twin that the tests compare.
+
 ## Layout
 
 ```
-src/nyc_housing_audit/   library code (sources, download, later: transforms)
+src/nyc_housing_audit/   library code (sources, download, paths, rules, silver)
 scripts/                 command-line entry points
 tests/                   pytest
 manifests/               committed snapshot manifests and profiles
-data/                    git-ignored raw, bronze, silver, gold
+data/<layer>/<snapshot>/ git-ignored raw, bronze, silver, gold
 ```
