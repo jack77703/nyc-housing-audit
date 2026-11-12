@@ -8,11 +8,12 @@ from __future__ import annotations
 
 import argparse
 import json
-from pathlib import Path
 
 import duckdb
 
-ROOT = Path(__file__).resolve().parents[1]
+from nyc_housing_audit import paths
+
+ROOT = paths.ROOT
 
 # Join keys to profile per source (CSV header names as exported).
 KEYS = {
@@ -29,7 +30,7 @@ def main() -> None:
     parser.add_argument("--snapshot", required=True)
     args = parser.parse_args()
 
-    raw_dir = ROOT / "data" / "raw" / args.snapshot
+    raw_dir = paths.raw_dir(args.snapshot)
     manifest = json.loads((raw_dir / "manifest.json").read_text())["files"]
     con = duckdb.connect()
     report = {}
@@ -60,7 +61,7 @@ def main() -> None:
         }
         print(f"{name:24s} rows={rows:>12,}  portal={expected or 0:>12,}  nulls={nulls}")
 
-    out = ROOT / "manifests" / f"{args.snapshot}.profile.json"
+    out = paths.manifest(args.snapshot, "profile")
     out.write_text(json.dumps(report, indent=2) + "\n")
     print(f"wrote {out.relative_to(ROOT)}")
 

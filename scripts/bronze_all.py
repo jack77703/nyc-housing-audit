@@ -11,9 +11,8 @@ import json
 import time
 from pathlib import Path
 
+from nyc_housing_audit import paths
 from nyc_housing_audit.bronze import Spec, convert
-
-ROOT = Path(__file__).resolve().parents[1]
 
 GEO = {"latitude": "double", "longitude": "double"}
 
@@ -86,8 +85,8 @@ def main() -> None:
     parser.add_argument("--only", nargs="*", choices=sorted(SPECS))
     args = parser.parse_args()
 
-    raw = ROOT / "data" / "raw" / args.snapshot
-    report_path = ROOT / "manifests" / f"{args.snapshot}.bronze.json"
+    raw = paths.raw_dir(args.snapshot)
+    report_path = paths.manifest(args.snapshot, "bronze")
     reports = json.loads(report_path.read_text()) if report_path.exists() else {}
 
     for name in args.only or list(SPECS):
@@ -97,7 +96,7 @@ def main() -> None:
             print(f"[{name}] raw file missing, skipping")
             continue
         start = time.time()
-        rep = convert(SPECS[name], csv, ROOT / "data" / "bronze" / f"{name}.parquet")
+        rep = convert(SPECS[name], csv, paths.bronze(args.snapshot, name))
         rep["seconds"] = round(time.time() - start, 1)
         reports[name] = rep
         report_path.write_text(json.dumps(reports, indent=2) + "\n")

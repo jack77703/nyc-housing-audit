@@ -11,12 +11,11 @@ from __future__ import annotations
 import argparse
 import shutil
 from datetime import date
-from pathlib import Path
 
+from nyc_housing_audit import paths
 from nyc_housing_audit.download import download_source, update_manifest
 from nyc_housing_audit.sources import SOURCES
 
-ROOT = Path(__file__).resolve().parents[1]
 
 
 def main() -> None:
@@ -26,9 +25,9 @@ def main() -> None:
     parser.add_argument("--force", action="store_true", help="re-download existing files")
     args = parser.parse_args()
 
-    raw_dir = ROOT / "data" / "raw" / args.snapshot
+    raw_dir = paths.raw_dir(args.snapshot)
     manifest = raw_dir / "manifest.json"
-    tracked = ROOT / "manifests" / f"{args.snapshot}.json"
+    tracked = paths.manifest(args.snapshot)
 
     for name in args.only or list(SOURCES):
         dest = raw_dir / f"{name}.csv"

@@ -10,13 +10,12 @@ from __future__ import annotations
 import argparse
 import shutil
 from datetime import datetime, timezone
-from pathlib import Path
 
+from nyc_housing_audit import paths
 from nyc_housing_audit.chunked import download_chunked
 from nyc_housing_audit.download import update_manifest
 from nyc_housing_audit.sources import SOURCES
 
-ROOT = Path(__file__).resolve().parents[1]
 
 # name -> (date field to partition on, first full year)
 CHUNKED = {"complaints": ("received_date", 2010), "violations": ("inspectiondate", 2000)}
@@ -28,7 +27,7 @@ def main() -> None:
     parser.add_argument("--only", nargs="*", choices=sorted(CHUNKED))
     args = parser.parse_args()
 
-    raw = ROOT / "data" / "raw" / args.snapshot
+    raw = paths.raw_dir(args.snapshot)
     last = int(args.snapshot[:4])
     for name in args.only or list(CHUNKED):
         field, first = CHUNKED[name]
@@ -42,7 +41,7 @@ def main() -> None:
             **result,
         }
         update_manifest(raw / "manifest.json", name, entry)
-        shutil.copyfile(raw / "manifest.json", ROOT / "manifests" / f"{args.snapshot}.json")
+        shutil.copyfile(raw / "manifest.json", paths.manifest(args.snapshot))
         print(f"[{name}] done; portal total {result['total_expected_rows']:,} rows")
 
 

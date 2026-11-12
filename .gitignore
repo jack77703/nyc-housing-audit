@@ -7,3 +7,4 @@ __pycache__/
 *.part
 *.lock
 *.tmp
+.claude/
