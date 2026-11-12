@@ -12,10 +12,10 @@ from pathlib import Path
 
 import duckdb
 
+from nyc_housing_audit import paths
 from nyc_housing_audit.rentstab import long_sql
 from nyc_housing_audit.sources import RENTSTAB_YEARS
 
-ROOT = Path(__file__).resolve().parents[1]
 
 
 def main() -> None:
@@ -24,7 +24,7 @@ def main() -> None:
     parser.add_argument("--pluto", type=Path, help="bronze PLUTO parquet (default: this snapshot)")
     args = parser.parse_args()
 
-    bronze = ROOT / "data" / "bronze" / args.snapshot
+    bronze = paths.bronze_dir(args.snapshot)
     pluto = args.pluto or bronze / "pluto.parquet"
     con = duckdb.connect()
     con.execute(f"CREATE VIEW rs_wide AS SELECT * FROM '{bronze / 'rentstab.parquet'}'")
@@ -114,7 +114,7 @@ def main() -> None:
         "distinct_bbl_also_in_rentstab": l_in_rs,
     }
 
-    out = ROOT / "manifests" / f"{args.snapshot}.supplementary.profile.json"
+    out = paths.manifest(args.snapshot, "supplementary.profile")
     out.write_text(json.dumps(profile, indent=2) + "\n")
     print(json.dumps(profile, indent=2))
 

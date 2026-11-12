@@ -13,10 +13,10 @@ from pathlib import Path
 
 import requests
 
+from nyc_housing_audit import paths
 from nyc_housing_audit.download import CHUNK, USER_AGENT, download_source, stream_to_file, update_manifest
 from nyc_housing_audit.sources import SOURCES, SUPPLEMENTARY_URLS
 
-ROOT = Path(__file__).resolve().parents[1]
 PORTAL_SOURCES = ["ll44_buildings"]
 
 
@@ -48,11 +48,11 @@ def main() -> None:
     parser.add_argument("--force", action="store_true", help="re-download existing files")
     args = parser.parse_args()
 
-    raw_dir = ROOT / "data" / "raw" / args.snapshot
+    raw_dir = paths.raw_dir(args.snapshot)
     raw_dir.mkdir(parents=True, exist_ok=True)
     # Separate manifest so this can run alongside download.py without write races.
     manifest = raw_dir / "manifest.supplementary.json"
-    tracked = ROOT / "manifests" / f"{args.snapshot}.supplementary.json"
+    tracked = paths.manifest(args.snapshot, "supplementary")
 
     for name in [*SUPPLEMENTARY_URLS, *PORTAL_SOURCES]:
         if (raw_dir / f"{name}.csv").exists() and not args.force:

@@ -9,12 +9,11 @@ from __future__ import annotations
 import argparse
 import json
 import time
-from pathlib import Path
 
+from nyc_housing_audit import paths
 from nyc_housing_audit.bronze import Spec, convert
 from nyc_housing_audit.rentstab import RENTSTAB_SPEC
 
-ROOT = Path(__file__).resolve().parents[1]
 
 SPECS = {
     "rentstab": RENTSTAB_SPEC,
@@ -38,9 +37,9 @@ def main() -> None:
     parser.add_argument("--only", nargs="*", choices=sorted(SPECS))
     args = parser.parse_args()
 
-    raw = ROOT / "data" / "raw" / args.snapshot
-    out_dir = ROOT / "data" / "bronze" / args.snapshot
-    report_path = ROOT / "manifests" / f"{args.snapshot}.supplementary.bronze.json"
+    raw = paths.raw_dir(args.snapshot)
+    out_dir = paths.bronze_dir(args.snapshot)
+    report_path = paths.manifest(args.snapshot, "supplementary.bronze")
     reports = json.loads(report_path.read_text()) if report_path.exists() else {}
 
     for name in args.only or list(SPECS):

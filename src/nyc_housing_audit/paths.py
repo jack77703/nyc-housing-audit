@@ -18,6 +18,11 @@ def raw_dir(snapshot: str) -> Path:
     return ROOT / "data" / "raw" / snapshot
 
 
+def raw_group(snapshot: str, group: str) -> Path:
+    """Sub-folder of the raw snapshot for a group of small files (for example nychvs, ehdp)."""
+    return raw_dir(snapshot) / group
+
+
 def bronze_dir(snapshot: str) -> Path:
     return ROOT / "data" / "bronze" / snapshot
 
@@ -53,6 +58,15 @@ def manifest(snapshot: str, kind: str | None = None) -> Path:
 
 def report(snapshot: str, name: str = "profile") -> Path:
     return ROOT / "reports" / f"{name}_{snapshot}.md"
+
+
+def figures_dir() -> Path:
+    return ROOT / "reports" / "figures"
+
+
+def figure(snapshot: str, name: str) -> Path:
+    """reports/figures/<name>_<snapshot>.png, so a new snapshot never overwrites old figures."""
+    return figures_dir() / f"{name}_{snapshot}.png"
 
 
 def snapshot_year(snapshot: str) -> int:
