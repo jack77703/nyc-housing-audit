@@ -1,0 +1,2994 @@
+{
+  "snapshot": "2026-11-09",
+  "first_year": 2020,
+  "last_year": 2025,
+  "seed": 20261109,
+  "metrics_table": "data/gold/2026-11-09/building_year_metrics.parquet",
+  "metrics_columns": [
+    "year",
+    "bbl",
+    "borough",
+    "cd",
+    "nta2020",
+    "ntaname",
+    "tenure_group",
+    "units_pluto",
+    "units_hpd",
+    "unit_band",
+    "rent_stabilized",
+    "rs_units_latest",
+    "rs_units_latest_year",
+    "subsidized_ll44",
+    "peer_tenure",
+    "peer_group_size",
+    "peer_group_small",
+    "complaints",
+    "viol_bc",
+    "viol_bc_open_dec31",
+    "viol_bc_open_dec31_in_period",
+    "complaint_rate",
+    "severe_violation_rate",
+    "open_severe_prevalence",
+    "open_severe_prevalence_in_period",
+    "complaint_pct",
+    "severe_violation_pct",
+    "open_severe_pct",
+    "open_severe_in_period_pct",
+    "units_flag",
+    "multi_building",
+    "crosswalk_records",
+    "crosswalk_record_share"
+  ],
+  "report": "reports/analysis_2026-11-09.md",
+  "figures": [
+    "fig1_complaint_outcomes_by_year_2026-11-09.png",
+    "fig2_complaint_violation_correlation_2026-11-09.png",
+    "fig3_heat_outcomes_by_year_2026-11-09.png",
+    "fig4_complaint_rate_by_tenure_2026-11-09.png",
+    "fig5_open_severe_stock_by_inspection_period_2026-11-09.png",
+    "fig6_survey_leaks_vs_complaint_rate_2026-11-09.png",
+    "fig7_called_311_after_heating_breakdown_2026-11-09.png"
+  ],
+  "headline": {
+    "2020": {
+      "lots": 764338,
+      "units": 3607192,
+      "complaints": 292217,
+      "viol_bc": 322077,
+      "open_dec31": 1498466,
+      "open_dec31_in_period": 207503,
+      "complaint_rate": 8.100955,
+      "severe_violation_rate": 8.928746,
+      "open_severe_prevalence": 41.541066,
+      "open_severe_prevalence_in_period": 5.75248
+    },
+    "2021": {
+      "lots": 765197,
+      "units": 3647058,
+      "complaints": 365579,
+      "viol_bc": 458414,
+      "open_dec31": 1598427,
+      "open_dec31_in_period": 409028,
+      "complaint_rate": 10.023943,
+      "severe_violation_rate": 12.569419,
+      "open_severe_prevalence": 43.827847,
+      "open_severe_prevalence_in_period": 11.215286
+    },
+    "2022": {
+      "lots": 765090,
+      "units": 3639731,
+      "complaints": 453242,
+      "viol_bc": 478598,
+      "open_dec31": 1666736,
+      "open_dec31_in_period": 559395,
+      "complaint_rate": 12.452624,
+      "severe_violation_rate": 13.149268,
+      "open_severe_prevalence": 45.792835,
+      "open_severe_prevalence_in_period": 15.36913
+    },
+    "2023": {
+      "lots": 766331,
+      "units": 3663129,
+      "complaints": 435724,
+      "viol_bc": 571639,
+      "open_dec31": 1774181,
+      "open_dec31_in_period": 742152,
+      "complaint_rate": 11.894858,
+      "severe_violation_rate": 15.605211,
+      "open_severe_prevalence": 48.433484,
+      "open_severe_prevalence_in_period": 20.260056
+    },
+    "2024": {
+      "lots": 766874,
+      "units": 3687892,
+      "complaints": 483085,
+      "viol_bc": 687146,
+      "open_dec31": 1887576,
+      "open_dec31_in_period": 924286,
+      "complaint_rate": 13.099218,
+      "severe_violation_rate": 18.632487,
+      "open_severe_prevalence": 51.183061,
+      "open_severe_prevalence_in_period": 25.062719
+    },
+    "2025": {
+      "lots": 767889,
+      "units": 3749177,
+      "complaints": 523746,
+      "viol_bc": 637927,
+      "open_dec31": 1941272,
+      "open_dec31_in_period": 1035806,
+      "complaint_rate": 13.969626,
+      "severe_violation_rate": 17.015121,
+      "open_severe_prevalence": 51.778617,
+      "open_severe_prevalence_in_period": 27.627557
+    },
+    "pooled": {
+      "lots": 4595719,
+      "units": 21994179,
+      "complaints": 2553593,
+      "viol_bc": 3155801,
+      "open_dec31": 10366658,
+      "open_dec31_in_period": 3878170,
+      "complaint_rate": 11.610313,
+      "severe_violation_rate": 14.348346,
+      "open_severe_prevalence": 47.133644,
+      "open_severe_prevalence_in_period": 17.632711
+    }
+  },
+  "key_findings": [
+    "Of 4,189,527 complaint problems received in 2020 to 2025, 18.5% ended with a violation issued and 1.1% with a violation already on record, while 19.2% ended because the inspector could not get in and 28.2% were closed as resolved after contact with the tenant, without an inspection finding.",
+    "Complaint rate and severe violation rate rank buildings similarly (Spearman 0.74, 95% interval 0.74 to 0.75, 1,026,371 building-years), but the figure falls to 0.46 among building-years with any activity, and most inspections are triggered by complaints, so the agreement is partly mechanical.",
+    "7.8% of building-years with a severe violation had no complaint that year, and 8.6% of building-years with 5 or more complaints had no severe violation.",
+    "Heat and hot water is the largest complaint category (34.1% of problems): only 5.0% of these problems ended with a violation issued, 72.0% were closed as restored after contact, and 42.9% were building-wide repeats of a complaint HPD already had.",
+    "In 2025 rental lots had 23.8 complaints per 100 units (27.2 in lots with 6 or more units), against 6.0 for co-ops, 5.4 for condos and 1.5 for NYCHA, whose tenants report to NYCHA and not to HPD.",
+    "Rental lots with stabilized units reported had 32.2 complaints per 100 units in 2025, against 9.7 for rental lots with no stabilization record found.",
+    "The record held 1,941,272 severe (class B and C) violations still open on December 31, 2025, 51.8 per 100 units, but 46.6% of them were inspected before 2020 (86.2% of the 2020 stock) and 32.6% before 2015, so a large part of the count is old records never closed in the database; counting only violations inspected since 2020 gives 27.6 per 100 units.",
+    "The level of the complaint rate depends on the unit of count: problem rows instead of unique complaints raise the 2025 rate by 61.1% and dropping building-wide repeat complaints lowers it by 26.3%, while unit denominators and BBL fill-in move citywide rates by 2.0% or less; the ranking of buildings is least stable in run a (rank correlation 0.935 among building-years with a nonzero baseline).",
+    "As a consistency check (not validation, because HPD selects on violation counts), 97.0% of the 1,473 lots selected for the Alternative Enforcement Program were in the citywide top 10% for open severe violations the year before, 95.3% for severe violation rate and 91.1% for complaint rate.",
+    "Against the Housing and Vacancy Survey, the only source that does not depend on anyone filing a complaint, area complaint rates track survey-reported leaks across 51 PUMAs (Spearman 0.74, 95% interval 0.59 to 0.83) and heat complaints track supplemental heat use (0.65, 0.45 to 0.77).",
+    "Only 37.5% (standard error 1.6) of renter households with a heating breakdown said they called 311 in the 2023 survey, from 46.6% in the Bronx to 27.7% in Queens (40.1% of rent stabilized and 31.2% of unregulated renters), so complaint counts understate conditions, and unevenly.",
+    "Exact-match lookup on registration contact names works but splits owners across spellings: 7,124 of 103,188 corporation names appear in more than one spelling (15,982 spellings in total), and 5 of the 10 sampled names had at least one spelling that exact match does not merge."
+  ],
+  "complaint_outcomes": {
+    "pooled_problems": 4189527,
+    "pooled_shares_pct": {
+      "Violation issued": 18.526698,
+      "Prior violation": 1.149151,
+      "No violation": 32.373607,
+      "No access": 19.233842,
+      "Resolved per contact": 28.16843,
+      "Other": 0.548272
+    },
+    "year": {
+      "2020": {
+        "problems": 469261,
+        "Violation issued": 17.866816,
+        "Prior violation": 1.320161,
+        "No violation": 32.86721,
+        "No access": 17.319573,
+        "Resolved per contact": 30.500084,
+        "Other": 0.126156
+      },
+      "2021": {
+        "problems": 609287,
+        "Violation issued": 19.49738,
+        "Prior violation": 1.153972,
+        "No violation": 35.540722,
+        "No access": 14.764635,
+        "Resolved per contact": 28.660713,
+        "Other": 0.382578
+      },
+      "2022": {
+        "problems": 722244,
+        "Violation issued": 17.021394,
+        "Prior violation": 1.0142,
+        "No violation": 33.543789,
+        "No access": 15.480502,
+        "Resolved per contact": 32.410653,
+        "Other": 0.529461
+      },
+      "2023": {
+        "problems": 734981,
+        "Violation issued": 19.314513,
+        "Prior violation": 1.106151,
+        "No violation": 39.20183,
+        "No access": 14.744871,
+        "Resolved per contact": 24.973979,
+        "Other": 0.658656
+      },
+      "2024": {
+        "problems": 810098,
+        "Violation issued": 19.745019,
+        "Prior violation": 1.271945,
+        "No violation": 32.891206,
+        "No access": 20.819456,
+        "Resolved per contact": 24.698123,
+        "Other": 0.574252
+      },
+      "2025": {
+        "problems": 843656,
+        "Violation issued": 17.625193,
+        "Prior violation": 1.085632,
+        "No violation": 22.364329,
+        "No access": 29.12763,
+        "Resolved per contact": 28.999497,
+        "Other": 0.797719
+      }
+    },
+    "borough": {
+      "BX": {
+        "problems": 1472137,
+        "Violation issued": 19.144346,
+        "Prior violation": 1.387031,
+        "No violation": 30.620248,
+        "No access": 17.043115,
+        "Resolved per contact": 31.400678,
+        "Other": 0.404582
+      },
+      "BK": {
+        "problems": 1225199,
+        "Violation issued": 19.533888,
+        "Prior violation": 0.999593,
+        "No violation": 34.443303,
+        "No access": 20.830902,
+        "Resolved per contact": 23.537482,
+        "Other": 0.654832
+      },
+      "MN": {
+        "problems": 892177,
+        "Violation issued": 17.167445,
+        "Prior violation": 1.148091,
+        "No violation": 32.138466,
+        "No access": 18.098651,
+        "Resolved per contact": 30.846682,
+        "Other": 0.600666
+      },
+      "QN": {
+        "problems": 524003,
+        "Violation issued": 16.69437,
+        "Prior violation": 0.878621,
+        "No violation": 31.707261,
+        "No access": 22.727732,
+        "Resolved per contact": 27.384576,
+        "Other": 0.607439
+      },
+      "SI": {
+        "problems": 76011,
+        "Violation issued": 18.915683,
+        "Prior violation": 0.830143,
+        "No violation": 40.324427,
+        "No access": 25.158201,
+        "Resolved per contact": 14.180842,
+        "Other": 0.590704
+      }
+    },
+    "tenure": {
+      "RENTAL_OTHER": {
+        "problems": 3525934,
+        "Violation issued": 18.870262,
+        "Prior violation": 1.191486,
+        "No violation": 32.216145,
+        "No access": 18.305079,
+        "Resolved per contact": 28.883439,
+        "Other": 0.533589
+      },
+      "COOP": {
+        "problems": 177483,
+        "Violation issued": 16.574545,
+        "Prior violation": 1.124051,
+        "No violation": 29.090673,
+        "No access": 17.310954,
+        "Resolved per contact": 35.282816,
+        "Other": 0.61696
+      },
+      "CONDO": {
+        "problems": 140626,
+        "Violation issued": 15.329313,
+        "Prior violation": 1.111459,
+        "No violation": 32.240126,
+        "No access": 19.651416,
+        "Resolved per contact": 31.074623,
+        "Other": 0.593062
+      },
+      "ONE_TWO_FAMILY": {
+        "problems": 330296,
+        "Violation issued": 17.48795,
+        "Prior violation": 0.753264,
+        "No violation": 35.97016,
+        "No access": 30.012776,
+        "Resolved per contact": 15.138845,
+        "Other": 0.637004
+      },
+      "NYCHA": {
+        "problems": 15188,
+        "Violation issued": 13.774032,
+        "Prior violation": 0.572821,
+        "No violation": 30.313405,
+        "No access": 19.041348,
+        "Resolved per contact": 35.488544,
+        "Other": 0.80985
+      }
+    },
+    "unit_band": {
+      "1-2": {
+        "problems": 330947,
+        "Violation issued": 17.472586,
+        "Prior violation": 0.752386,
+        "No violation": 35.969808,
+        "No access": 30.026862,
+        "Resolved per contact": 15.141699,
+        "Other": 0.636658
+      },
+      "3-5": {
+        "problems": 295409,
+        "Violation issued": 20.350429,
+        "Prior violation": 1.0477,
+        "No violation": 35.75585,
+        "No access": 26.372589,
+        "Resolved per contact": 15.912515,
+        "Other": 0.560917
+      },
+      "6-19": {
+        "problems": 751039,
+        "Violation issued": 20.011211,
+        "Prior violation": 1.274235,
+        "No violation": 34.038046,
+        "No access": 20.345149,
+        "Resolved per contact": 23.731391,
+        "Other": 0.599969
+      },
+      "20-49": {
+        "problems": 1154980,
+        "Violation issued": 19.771858,
+        "Prior violation": 1.289633,
+        "No violation": 32.272247,
+        "No access": 17.195882,
+        "Resolved per contact": 28.956952,
+        "Other": 0.513429
+      },
+      "50-99": {
+        "problems": 1000155,
+        "Violation issued": 17.554679,
+        "Prior violation": 1.191615,
+        "No violation": 30.096435,
+        "No access": 16.152096,
+        "Resolved per contact": 34.509851,
+        "Other": 0.495323
+      },
+      "100+": {
+        "problems": 656997,
+        "Violation issued": 15.831427,
+        "Prior violation": 0.940035,
+        "No violation": 30.783398,
+        "No access": 17.590948,
+        "Resolved per contact": 34.273368,
+        "Other": 0.580825
+      }
+    }
+  },
+  "agreement": {
+    "building_years": 1026371,
+    "quadrant_shares_pct_by_threshold": {
+      "50": {
+        "BOTH_HIGH": 11.905929,
+        "COMPLAINTS_ONLY": 7.117991,
+        "VIOLATIONS_ONLY": 2.112394,
+        "BOTH_LOW": 78.863686,
+        "agree": 90.769614,
+        "high_violations_given_high_complaints": 62.583992
+      },
+      "75": {
+        "BOTH_HIGH": 8.082068,
+        "COMPLAINTS_ONLY": 5.647471,
+        "VIOLATIONS_ONLY": 2.544012,
+        "BOTH_LOW": 83.72645,
+        "agree": 91.808518,
+        "high_violations_given_high_complaints": 58.866275
+      },
+      "90": {
+        "BOTH_HIGH": 4.181139,
+        "COMPLAINTS_ONLY": 3.668751,
+        "VIOLATIONS_ONLY": 2.161304,
+        "BOTH_LOW": 89.988805,
+        "agree": 94.169944,
+        "high_violations_given_high_complaints": 53.263662
+      }
+    },
+    "spearman": {
+      "Citywide": {
+        "all": {
+          "rho": 0.744564,
+          "lo": 0.742428,
+          "hi": 0.746755,
+          "n": 1026371,
+          "clusters": 175946,
+          "n_boot": 200
+        },
+        "active": {
+          "rho": 0.455909,
+          "lo": 0.451481,
+          "hi": 0.460665,
+          "n": 242128,
+          "clusters": 78570,
+          "n_boot": 200
+        }
+      },
+      "Bronx": {
+        "all": {
+          "rho": 0.788403,
+          "lo": 0.785025,
+          "hi": 0.792647,
+          "n": 136222,
+          "clusters": 23422,
+          "n_boot": 200
+        },
+        "active": {
+          "rho": 0.522502,
+          "lo": 0.512637,
+          "hi": 0.533557,
+          "n": 53872,
+          "clusters": 14227,
+          "n_boot": 200
+        }
+      },
+      "Brooklyn": {
+        "all": {
+          "rho": 0.737212,
+          "lo": 0.733587,
+          "hi": 0.740685,
+          "n": 470016,
+          "clusters": 80980,
+          "n_boot": 200
+        },
+        "active": {
+          "rho": 0.408187,
+          "lo": 0.40003,
+          "hi": 0.414455,
+          "n": 89109,
+          "clusters": 31430,
+          "n_boot": 200
+        }
+      },
+      "Manhattan": {
+        "all": {
+          "rho": 0.724413,
+          "lo": 0.719277,
+          "hi": 0.729612,
+          "n": 159330,
+          "clusters": 27118,
+          "n_boot": 200
+        },
+        "active": {
+          "rho": 0.540033,
+          "lo": 0.531839,
+          "hi": 0.549067,
+          "n": 61107,
+          "clusters": 18016,
+          "n_boot": 200
+        }
+      },
+      "Queens": {
+        "all": {
+          "rho": 0.700127,
+          "lo": 0.694425,
+          "hi": 0.706549,
+          "n": 247923,
+          "clusters": 42225,
+          "n_boot": 200
+        },
+        "active": {
+          "rho": 0.283454,
+          "lo": 0.271663,
+          "hi": 0.296078,
+          "n": 35376,
+          "clusters": 13900,
+          "n_boot": 200
+        }
+      },
+      "Staten Island": {
+        "all": {
+          "rho": 0.690525,
+          "lo": 0.670964,
+          "hi": 0.708446,
+          "n": 12880,
+          "clusters": 2201,
+          "n_boot": 200
+        },
+        "active": {
+          "rho": 0.387374,
+          "lo": 0.340812,
+          "hi": 0.439298,
+          "n": 2664,
+          "clusters": 997,
+          "n_boot": 200
+        }
+      }
+    },
+    "disagreement": {
+      "by_with_viol": 159969,
+      "by_viol_no_complaint": 12416,
+      "viol_total": 2970329,
+      "viol_in_no_complaint": 51206,
+      "by_many_complaints": 93715,
+      "by_many_no_bc": 8017,
+      "by_many_no_condition": 7199,
+      "by_with_complaint": 229712,
+      "by_complaint_no_bc": 82159,
+      "pct_viol_building_years_without_complaint": 7.761504,
+      "pct_violations_in_building_years_without_complaint": 1.723917,
+      "pct_many_complaints_no_severe_violation": 8.55466,
+      "pct_many_complaints_no_violation_any_class": 7.681801,
+      "pct_any_complaint_no_severe_violation": 35.76609
+    },
+    "bootstrap": {
+      "replicates": 200,
+      "clustered_by": "bbl",
+      "seed": 20261109
+    }
+  },
+  "heat_funnel": {
+    "pooled_heat_problems": 1428013,
+    "pooled_share_of_all_problems_pct": 34.085304,
+    "pooled_shares_pct": {
+      "Violation issued": 4.999394,
+      "Prior violation": 0.063025,
+      "No violation": 6.860302,
+      "No access": 14.60673,
+      "Resolved per contact": 72.04003,
+      "Heat not required": 1.415113,
+      "Other": 0.015406
+    },
+    "pooled_building_wide_pct": 42.903461,
+    "by_year": {
+      "2020": {
+        "heat_problems": 162333,
+        "building_wide_pct": 38.060653,
+        "Violation issued": 3.943745,
+        "Prior violation": 0.103491,
+        "No violation": 9.368397,
+        "No access": 13.137193,
+        "Resolved per contact": 73.160725,
+        "Heat not required": 0.280904,
+        "Other": 0.005544
+      },
+      "2021": {
+        "heat_problems": 197376,
+        "building_wide_pct": 39.304171,
+        "Violation issued": 4.281676,
+        "Prior violation": 0.102849,
+        "No violation": 8.343973,
+        "No access": 11.897596,
+        "Resolved per contact": 74.305893,
+        "Heat not required": 1.046226,
+        "Other": 0.021786
+      },
+      "2022": {
+        "heat_problems": 265770,
+        "building_wide_pct": 45.920533,
+        "Violation issued": 4.088121,
+        "Prior violation": 0.036121,
+        "No violation": 6.394251,
+        "No access": 10.322083,
+        "Resolved per contact": 77.845506,
+        "Heat not required": 1.311284,
+        "Other": 0.002634
+      },
+      "2023": {
+        "heat_problems": 226687,
+        "building_wide_pct": 42.134309,
+        "Violation issued": 6.019754,
+        "Prior violation": 0.065729,
+        "No violation": 6.666461,
+        "No access": 15.888428,
+        "Resolved per contact": 69.372306,
+        "Heat not required": 1.983793,
+        "Other": 0.003529
+      },
+      "2024": {
+        "heat_problems": 262845,
+        "building_wide_pct": 43.609352,
+        "Violation issued": 5.526831,
+        "Prior violation": 0.051742,
+        "No violation": 5.430577,
+        "No access": 20.018642,
+        "Resolved per contact": 67.321045,
+        "Heat not required": 1.633662,
+        "Other": 0.017501
+      },
+      "2025": {
+        "heat_problems": 313002,
+        "building_wide_pct": 45.087252,
+        "Violation issued": 5.591338,
+        "Prior violation": 0.047284,
+        "No violation": 6.360662,
+        "No access": 15.242395,
+        "Resolved per contact": 70.995393,
+        "Heat not required": 1.728743,
+        "Other": 0.034185
+      }
+    }
+  },
+  "tenure_contrast": {
+    "by_tenure_year": {
+      "RENTAL_OTHER": {
+        "2020": {
+          "lots": 155171,
+          "units": 1745182,
+          "complaint_rate": 14.191872,
+          "severe_violation_rate": 16.503436,
+          "open_severe_prevalence": 60.734984,
+          "open_severe_prevalence_in_period": 10.388429,
+          "complaint_rate_6plus": 16.237681
+        },
+        "2021": {
+          "lots": 155178,
+          "units": 1745718,
+          "complaint_rate": 17.530781,
+          "severe_violation_rate": 23.151105,
+          "open_severe_prevalence": 65.222275,
+          "open_severe_prevalence_in_period": 19.800162,
+          "complaint_rate_6plus": 20.003622
+        },
+        "2022": {
+          "lots": 154875,
+          "units": 1736055,
+          "complaint_rate": 21.778227,
+          "severe_violation_rate": 23.981671,
+          "open_severe_prevalence": 68.20671,
+          "open_severe_prevalence_in_period": 26.488447,
+          "complaint_rate_6plus": 24.905143
+        },
+        "2023": {
+          "lots": 155290,
+          "units": 1768311,
+          "complaint_rate": 20.61306,
+          "severe_violation_rate": 28.298699,
+          "open_severe_prevalence": 71.863264,
+          "open_severe_prevalence_in_period": 34.23261,
+          "complaint_rate_6plus": 23.542748
+        },
+        "2024": {
+          "lots": 155381,
+          "units": 1800564,
+          "complaint_rate": 22.713439,
+          "severe_violation_rate": 33.535437,
+          "open_severe_prevalence": 75.66357,
+          "open_severe_prevalence_in_period": 41.684717,
+          "complaint_rate_6plus": 26.077615
+        },
+        "2025": {
+          "lots": 155563,
+          "units": 1840247,
+          "complaint_rate": 23.77833,
+          "severe_violation_rate": 30.492537,
+          "open_severe_prevalence": 76.167221,
+          "open_severe_prevalence_in_period": 45.324622,
+          "complaint_rate_6plus": 27.201364
+        }
+      },
+      "COOP": {
+        "2020": {
+          "lots": 7099,
+          "units": 452943,
+          "complaint_rate": 3.122468,
+          "severe_violation_rate": 2.415315,
+          "open_severe_prevalence": 23.040868,
+          "open_severe_prevalence_in_period": 1.766006,
+          "complaint_rate_6plus": 3.139384
+        },
+        "2021": {
+          "lots": 7101,
+          "units": 453008,
+          "complaint_rate": 4.08006,
+          "severe_violation_rate": 3.947392,
+          "open_severe_prevalence": 24.448796,
+          "open_severe_prevalence_in_period": 4.27211,
+          "complaint_rate_6plus": 4.101329
+        },
+        "2022": {
+          "lots": 7102,
+          "units": 453009,
+          "complaint_rate": 4.748029,
+          "severe_violation_rate": 4.048926,
+          "open_severe_prevalence": 25.303029,
+          "open_severe_prevalence_in_period": 6.261244,
+          "complaint_rate_6plus": 4.77149
+        },
+        "2023": {
+          "lots": 7098,
+          "units": 452517,
+          "complaint_rate": 4.370444,
+          "severe_violation_rate": 4.818383,
+          "open_severe_prevalence": 26.064877,
+          "open_severe_prevalence_in_period": 8.372724,
+          "complaint_rate_6plus": 4.388225
+        },
+        "2024": {
+          "lots": 7095,
+          "units": 451866,
+          "complaint_rate": 4.991524,
+          "severe_violation_rate": 6.163996,
+          "open_severe_prevalence": 27.182616,
+          "open_severe_prevalence_in_period": 10.820686,
+          "complaint_rate_6plus": 5.018362
+        },
+        "2025": {
+          "lots": 7121,
+          "units": 453852,
+          "complaint_rate": 5.95833,
+          "severe_violation_rate": 5.378846,
+          "open_severe_prevalence": 27.410037,
+          "open_severe_prevalence_in_period": 12.276028,
+          "complaint_rate_6plus": 5.991418
+        }
+      },
+      "CONDO": {
+        "2020": {
+          "lots": 8369,
+          "units": 346530,
+          "complaint_rate": 2.547831,
+          "severe_violation_rate": 1.574467,
+          "open_severe_prevalence": 9.851095,
+          "open_severe_prevalence_in_period": 1.102935,
+          "complaint_rate_6plus": 2.592696
+        },
+        "2021": {
+          "lots": 9089,
+          "units": 385120,
+          "complaint_rate": 3.352462,
+          "severe_violation_rate": 2.308371,
+          "open_severe_prevalence": 9.854591,
+          "open_severe_prevalence_in_period": 2.363939,
+          "complaint_rate_6plus": 3.4025
+        },
+        "2022": {
+          "lots": 9339,
+          "units": 387260,
+          "complaint_rate": 4.282394,
+          "severe_violation_rate": 2.688375,
+          "open_severe_prevalence": 10.673966,
+          "open_severe_prevalence_in_period": 3.517017,
+          "complaint_rate_6plus": 4.354523
+        },
+        "2023": {
+          "lots": 9903,
+          "units": 377537,
+          "complaint_rate": 4.275872,
+          "severe_violation_rate": 3.652357,
+          "open_severe_prevalence": 11.937638,
+          "open_severe_prevalence_in_period": 5.099103,
+          "complaint_rate_6plus": 4.350223
+        },
+        "2024": {
+          "lots": 10082,
+          "units": 389098,
+          "complaint_rate": 4.779773,
+          "severe_violation_rate": 4.752787,
+          "open_severe_prevalence": 12.716591,
+          "open_severe_prevalence_in_period": 6.481915,
+          "complaint_rate_6plus": 4.853786
+        },
+        "2025": {
+          "lots": 10511,
+          "units": 408437,
+          "complaint_rate": 5.422623,
+          "severe_violation_rate": 4.507917,
+          "open_severe_prevalence": 12.89795,
+          "open_severe_prevalence_in_period": 7.314225,
+          "complaint_rate_6plus": 5.465849
+        }
+      },
+      "ONE_TWO_FAMILY": {
+        "2020": {
+          "lots": 592721,
+          "units": 865997,
+          "complaint_rate": 2.416867,
+          "severe_violation_rate": 2.000584,
+          "open_severe_prevalence": 34.349888,
+          "open_severe_prevalence_in_period": 1.638112,
+          "complaint_rate_6plus": 0.025138
+        },
+        "2021": {
+          "lots": 592866,
+          "units": 866514,
+          "complaint_rate": 3.087428,
+          "severe_violation_rate": 3.070579,
+          "open_severe_prevalence": 35.568612,
+          "open_severe_prevalence_in_period": 3.952389,
+          "complaint_rate_6plus": 0.025138
+        },
+        "2022": {
+          "lots": 592823,
+          "units": 866505,
+          "complaint_rate": 3.957623,
+          "severe_violation_rate": 3.694612,
+          "open_severe_prevalence": 37.297419,
+          "open_severe_prevalence_in_period": 6.489287,
+          "complaint_rate_6plus": 0.025138
+        },
+        "2023": {
+          "lots": 593085,
+          "units": 867373,
+          "complaint_rate": 3.759744,
+          "severe_violation_rate": 3.85751,
+          "open_severe_prevalence": 38.775244,
+          "open_severe_prevalence_in_period": 8.934564,
+          "complaint_rate_6plus": 0.175968
+        },
+        "2024": {
+          "lots": 593665,
+          "units": 868817,
+          "complaint_rate": 3.71298,
+          "severe_violation_rate": 4.170729,
+          "open_severe_prevalence": 40.358441,
+          "open_severe_prevalence_in_period": 11.391812,
+          "complaint_rate_6plus": 0.025075
+        },
+        "2025": {
+          "lots": 594044,
+          "units": 870100,
+          "complaint_rate": 3.938168,
+          "severe_violation_rate": 3.658315,
+          "open_severe_prevalence": 41.290886,
+          "open_severe_prevalence_in_period": 13.158258,
+          "complaint_rate_6plus": 0.100301
+        }
+      },
+      "NYCHA": {
+        "2020": {
+          "lots": 978,
+          "units": 196540,
+          "complaint_rate": 0.326142,
+          "severe_violation_rate": 0.173502,
+          "open_severe_prevalence": 1.303551,
+          "open_severe_prevalence_in_period": 0.101252,
+          "complaint_rate_6plus": 0.326951
+        },
+        "2021": {
+          "lots": 963,
+          "units": 196698,
+          "complaint_rate": 0.708701,
+          "severe_violation_rate": 0.448403,
+          "open_severe_prevalence": 1.482476,
+          "open_severe_prevalence_in_period": 0.339607,
+          "complaint_rate_6plus": 0.704749
+        },
+        "2022": {
+          "lots": 951,
+          "units": 196902,
+          "complaint_rate": 1.408823,
+          "severe_violation_rate": 0.759769,
+          "open_severe_prevalence": 1.769916,
+          "open_severe_prevalence_in_period": 0.673939,
+          "complaint_rate_6plus": 1.402852
+        },
+        "2023": {
+          "lots": 955,
+          "units": 197391,
+          "complaint_rate": 1.362777,
+          "severe_violation_rate": 1.103394,
+          "open_severe_prevalence": 2.062911,
+          "open_severe_prevalence_in_period": 1.103394,
+          "complaint_rate_6plus": 1.358254
+        },
+        "2024": {
+          "lots": 651,
+          "units": 177547,
+          "complaint_rate": 0.395951,
+          "severe_violation_rate": 0.415101,
+          "open_severe_prevalence": 1.270086,
+          "open_severe_prevalence_in_period": 0.358215,
+          "complaint_rate_6plus": 0.390176
+        },
+        "2025": {
+          "lots": 650,
+          "units": 176541,
+          "complaint_rate": 1.535054,
+          "severe_violation_rate": 1.208784,
+          "open_severe_prevalence": 1.843198,
+          "open_severe_prevalence_in_period": 0.930096,
+          "complaint_rate_6plus": 1.528228
+        }
+      }
+    },
+    "rental_by_rent_stabilized_year": {
+      "Stabilized units reported": {
+        "2020": {
+          "lots": 43224,
+          "units": 1121726,
+          "complaint_rate": 18.669265,
+          "severe_violation_rate": 21.026525,
+          "open_severe_prevalence": 53.476963,
+          "open_severe_prevalence_in_period": 12.832813,
+          "complaint_rate_6plus": 18.716749
+        },
+        "2021": {
+          "lots": 43378,
+          "units": 1128473,
+          "complaint_rate": 22.769087,
+          "severe_violation_rate": 29.613469,
+          "open_severe_prevalence": 58.368698,
+          "open_severe_prevalence_in_period": 23.822723,
+          "complaint_rate_6plus": 22.819373
+        },
+        "2022": {
+          "lots": 43423,
+          "units": 1131354,
+          "complaint_rate": 28.096864,
+          "severe_violation_rate": 30.038432,
+          "open_severe_prevalence": 60.887574,
+          "open_severe_prevalence_in_period": 30.793368,
+          "complaint_rate_6plus": 28.164103
+        },
+        "2023": {
+          "lots": 43727,
+          "units": 1148062,
+          "complaint_rate": 26.883566,
+          "severe_violation_rate": 36.21294,
+          "open_severe_prevalence": 65.903322,
+          "open_severe_prevalence_in_period": 39.805864,
+          "complaint_rate_6plus": 26.942426
+        },
+        "2024": {
+          "lots": 43796,
+          "units": 1151097,
+          "complaint_rate": 30.12257,
+          "severe_violation_rate": 43.892565,
+          "open_severe_prevalence": 72.106868,
+          "open_severe_prevalence_in_period": 49.021064,
+          "complaint_rate_6plus": 30.189921
+        },
+        "2025": {
+          "lots": 43760,
+          "units": 1151115,
+          "complaint_rate": 32.232748,
+          "severe_violation_rate": 40.695934,
+          "open_severe_prevalence": 74.932652,
+          "open_severe_prevalence_in_period": 54.206921,
+          "complaint_rate_6plus": 32.310119
+        }
+      },
+      "No stabilization record found": {
+        "2020": {
+          "lots": 111947,
+          "units": 623456,
+          "complaint_rate": 6.136119,
+          "severe_violation_rate": 8.365466,
+          "open_severe_prevalence": 73.79366,
+          "open_severe_prevalence_in_period": 5.990479,
+          "complaint_rate_6plus": 6.955463
+        },
+        "2021": {
+          "lots": 111800,
+          "units": 617245,
+          "complaint_rate": 7.953892,
+          "severe_violation_rate": 11.336341,
+          "open_severe_prevalence": 77.75227,
+          "open_severe_prevalence_in_period": 12.445949,
+          "complaint_rate_6plus": 9.185007
+        },
+        "2022": {
+          "lots": 111452,
+          "units": 604701,
+          "complaint_rate": 9.956491,
+          "severe_violation_rate": 12.649888,
+          "open_severe_prevalence": 81.900311,
+          "open_severe_prevalence_in_period": 18.434234,
+          "complaint_rate_6plus": 11.808284
+        },
+        "2023": {
+          "lots": 111563,
+          "units": 620249,
+          "complaint_rate": 9.006544,
+          "severe_violation_rate": 13.649679,
+          "open_severe_prevalence": 82.894934,
+          "open_severe_prevalence_in_period": 23.916685,
+          "complaint_rate_6plus": 10.427454
+        },
+        "2024": {
+          "lots": 111585,
+          "units": 649467,
+          "complaint_rate": 9.581703,
+          "severe_violation_rate": 15.178754,
+          "open_severe_prevalence": 81.967367,
+          "open_severe_prevalence_in_period": 28.681981,
+          "complaint_rate_6plus": 11.661747
+        },
+        "2025": {
+          "lots": 111803,
+          "units": 689132,
+          "complaint_rate": 9.656205,
+          "severe_violation_rate": 13.448947,
+          "open_severe_prevalence": 78.229425,
+          "open_severe_prevalence_in_period": 30.487773,
+          "complaint_rate_6plus": 11.305413
+        }
+      }
+    },
+    "rental_by_ll44_last_year": {
+      "In a Local Law 44 subsidized project": {
+        "lots": 1888,
+        "units": 70903,
+        "complaint_rate": 29.127117,
+        "severe_violation_rate": 36.163491,
+        "open_severe_prevalence": 62.26958,
+        "open_severe_prevalence_in_period": 54.623923,
+        "complaint_rate_6plus": 28.915387
+      },
+      "Not in the Local Law 44 list": {
+        "lots": 153675,
+        "units": 1769344,
+        "complaint_rate": 23.563988,
+        "severe_violation_rate": 30.265285,
+        "open_severe_prevalence": 76.724142,
+        "open_severe_prevalence_in_period": 44.951971,
+        "complaint_rate_6plus": 27.117803
+      }
+    }
+  },
+  "open_stock": {
+    "last_year_stock": 1941272,
+    "oldest_inspection_year": 1960,
+    "median_inspection_year": 2021,
+    "age_distribution_last_year": {
+      "In 2025": {
+        "violations": 377844,
+        "pct": 19.463733
+      },
+      "In 2024": {
+        "violations": 226480,
+        "pct": 11.666577
+      },
+      "2020 to 2023": {
+        "violations": 431482,
+        "pct": 22.226767
+      },
+      "2015 to 2019": {
+        "violations": 273524,
+        "pct": 14.089937
+      },
+      "2010 to 2014": {
+        "violations": 173549,
+        "pct": 8.939963
+      },
+      "2000 to 2009": {
+        "violations": 256766,
+        "pct": 13.226688
+      },
+      "Before 2000": {
+        "violations": 201627,
+        "pct": 10.386334
+      }
+    },
+    "pre_period_share_pct_by_year": {
+      "2020": 86.152305,
+      "2021": 74.410592,
+      "2022": 66.437696,
+      "2023": 58.169319,
+      "2024": 51.033177,
+      "2025": 46.642923
+    }
+  },
+  "peer_groups": {
+    "min_group_size": 30,
+    "candidate_schemes": {
+      "A. Tenure group alone": {
+        "groups": 482,
+        "small_groups": 86,
+        "small_rows": 532,
+        "total_rows": 1026371,
+        "median_size": 323.0
+      },
+      "B. Rental split by stabilization record (chosen)": {
+        "groups": 632,
+        "small_groups": 122,
+        "small_rows": 1100,
+        "total_rows": 1026371,
+        "median_size": 235.0
+      },
+      "C. Every tenure group split by stabilization record": {
+        "groups": 908,
+        "small_groups": 241,
+        "small_rows": 1984,
+        "total_rows": 1026371,
+        "median_size": 100.0
+      }
+    },
+    "rates_by_tenure_and_stabilization_record": [
+      {
+        "tenure_group": "RENTAL_OTHER",
+        "rent_stabilized": true,
+        "building_years": 261308,
+        "unit_years": 6831827,
+        "complaint_rate": 26.503189,
+        "severe_violation_rate": 33.656165,
+        "pct_with_complaint": 52.911124,
+        "pct_units_stabilized": 78.601756
+      },
+      {
+        "tenure_group": "RENTAL_OTHER",
+        "rent_stabilized": false,
+        "building_years": 670150,
+        "unit_years": 3804250,
+        "complaint_rate": 8.732207,
+        "severe_violation_rate": 12.474101,
+        "pct_with_complaint": 10.110871,
+        "pct_units_stabilized": 100.0
+      },
+      {
+        "tenure_group": "COOP",
+        "rent_stabilized": true,
+        "building_years": 14087,
+        "unit_years": 1234162,
+        "complaint_rate": 6.285885,
+        "severe_violation_rate": 6.008206,
+        "pct_with_complaint": 53.758785,
+        "pct_units_stabilized": 8.195764
+      },
+      {
+        "tenure_group": "COOP",
+        "rent_stabilized": false,
+        "building_years": 28356,
+        "unit_years": 1482687,
+        "complaint_rate": 3.097822,
+        "severe_violation_rate": 3.175451,
+        "pct_with_complaint": 21.75201,
+        "pct_units_stabilized": 100.0
+      },
+      {
+        "tenure_group": "CONDO",
+        "rent_stabilized": true,
+        "building_years": 8192,
+        "unit_years": 973314,
+        "complaint_rate": 7.954165,
+        "severe_violation_rate": 5.944536,
+        "pct_with_complaint": 55.822754,
+        "pct_units_stabilized": 45.619194
+      },
+      {
+        "tenure_group": "CONDO",
+        "rent_stabilized": false,
+        "building_years": 44100,
+        "unit_years": 1313142,
+        "complaint_rate": 1.328645,
+        "severe_violation_rate": 1.321487,
+        "pct_with_complaint": 12.176871,
+        "pct_units_stabilized": 100.0
+      }
+    ],
+    "group_sizes_by_peer_tenure": {
+      "CONDO": {
+        "groups": 150,
+        "min_size": 5,
+        "median_size": 146.5,
+        "max_size": 2348,
+        "small_groups": 12,
+        "small_rows": 93,
+        "building_years": 52292
+      },
+      "COOP": {
+        "groups": 144,
+        "min_size": 3,
+        "median_size": 181.0,
+        "max_size": 1252,
+        "small_groups": 36,
+        "small_rows": 261,
+        "building_years": 42443
+      },
+      "ONE_TWO_FAMILY": {
+        "groups": 38,
+        "min_size": 1,
+        "median_size": 3.0,
+        "max_size": 10,
+        "small_groups": 38,
+        "small_rows": 178,
+        "building_years": 178
+      },
+      "RENTAL_NO_RS_RECORD_FOUND": {
+        "groups": 150,
+        "min_size": 10,
+        "median_size": 217.5,
+        "max_size": 50272,
+        "small_groups": 18,
+        "small_rows": 246,
+        "building_years": 670150
+      },
+      "RENTAL_RS_COUNT_REPORTED": {
+        "groups": 150,
+        "min_size": 5,
+        "median_size": 914.5,
+        "max_size": 10998,
+        "small_groups": 18,
+        "small_rows": 322,
+        "building_years": 261308
+      }
+    },
+    "pct_of_eligible_building_years_at_zero": {
+      "complaint_rate": 77.619009,
+      "severe_violation_rate": 84.414115,
+      "open_severe_prevalence": 54.75749,
+      "open_severe_prevalence_in_period": 80.31209
+    },
+    "metrics_table_scope": {
+      "rows": 4595719,
+      "eligible": 1026371,
+      "small_lots": 3565179,
+      "nycha": 5148,
+      "in_small_group": 1100,
+      "units_ok": 1616355,
+      "units_no_hpd": 2704159,
+      "units_disagree": 275205,
+      "multi_building": 1278624,
+      "with_crosswalk_records": 3194,
+      "crosswalk_records": 13833,
+      "rent_stabilized": 285563,
+      "subsidized_ll44": 14802
+    }
+  },
+  "sensitivity": {
+    "current_pluto_version": "26v2",
+    "runs": [
+      {
+        "run": "a",
+        "description": "Problem rows instead of unique complaints",
+        "measure": "complaint_rate",
+        "baseline_count": "complaints",
+        "variant_count": "problems",
+        "variant_units": "units_pluto",
+        "periods": {
+          "2025": {
+            "lots_all": 767889,
+            "lots_compared": 767889,
+            "baseline_all": 13.969626,
+            "baseline_same_lots": 13.969626,
+            "variant": 22.502432,
+            "change_pct": 61.081135,
+            "headline": 13.969626
+          },
+          "pooled": {
+            "lots_all": 4595719,
+            "lots_compared": 4595719,
+            "baseline_all": 11.610313,
+            "baseline_same_lots": 11.610313,
+            "variant": 19.048345,
+            "change_pct": 64.064007,
+            "headline": 11.610313
+          }
+        },
+        "spearman_building_rates": 0.998629,
+        "building_years_in_spearman": 1030540,
+        "spearman_nonzero_baseline": 0.934679,
+        "building_years_nonzero_baseline": 230379
+      },
+      {
+        "run": "b",
+        "description": "Duplicate-flagged problems excluded (problem rows)",
+        "measure": "complaint_rate",
+        "baseline_count": "problems",
+        "variant_count": "problems_excl_duplicate",
+        "variant_units": "units_pluto",
+        "periods": {
+          "2025": {
+            "lots_all": 767889,
+            "lots_compared": 767889,
+            "baseline_all": 22.502432,
+            "baseline_same_lots": 22.502432,
+            "variant": 18.572209,
+            "change_pct": -17.465768,
+            "headline": 13.969626
+          },
+          "pooled": {
+            "lots_all": 4595719,
+            "lots_compared": 4595719,
+            "baseline_all": 19.048345,
+            "baseline_same_lots": 19.048345,
+            "variant": 16.060245,
+            "change_pct": -15.686926,
+            "headline": 11.610313
+          }
+        },
+        "spearman_building_rates": 0.999682,
+        "building_years_in_spearman": 1030540,
+        "spearman_nonzero_baseline": 0.988323,
+        "building_years_nonzero_baseline": 230379
+      },
+      {
+        "run": "c",
+        "description": "Building-wide repeat complaints excluded",
+        "measure": "complaint_rate",
+        "baseline_count": "complaints",
+        "variant_count": "complaints_excl_building_wide",
+        "variant_units": "units_pluto",
+        "periods": {
+          "2025": {
+            "lots_all": 767889,
+            "lots_compared": 767889,
+            "baseline_all": 13.969626,
+            "baseline_same_lots": 13.969626,
+            "variant": 10.298447,
+            "change_pct": -26.279723,
+            "headline": 13.969626
+          },
+          "pooled": {
+            "lots_all": 4595719,
+            "lots_compared": 4595719,
+            "baseline_all": 11.610313,
+            "baseline_same_lots": 11.610313,
+            "variant": 8.848032,
+            "change_pct": -23.791614,
+            "headline": 11.610313
+          }
+        },
+        "spearman_building_rates": 0.999575,
+        "building_years_in_spearman": 1030540,
+        "spearman_nonzero_baseline": 0.983416,
+        "building_years_nonzero_baseline": 230379
+      },
+      {
+        "run": "d",
+        "description": "Current PLUTO release units instead of year-matched units",
+        "measure": "complaint_rate",
+        "baseline_count": "complaints",
+        "variant_count": "complaints",
+        "variant_units": "units_current",
+        "periods": {
+          "2025": {
+            "lots_all": 767889,
+            "lots_compared": 767163,
+            "baseline_all": 13.969626,
+            "baseline_same_lots": 14.02743,
+            "variant": 14.031692,
+            "change_pct": 0.030381,
+            "headline": 13.969626
+          },
+          "pooled": {
+            "lots_all": 4595719,
+            "lots_compared": 4581401,
+            "baseline_all": 11.610313,
+            "baseline_same_lots": 11.722865,
+            "variant": 11.741525,
+            "change_pct": 0.159177,
+            "headline": 11.610313
+          }
+        },
+        "spearman_building_rates": 0.999964,
+        "building_years_in_spearman": 1023866,
+        "spearman_nonzero_baseline": 0.998294,
+        "building_years_nonzero_baseline": 229896
+      },
+      {
+        "run": "d",
+        "description": "Current PLUTO release units instead of year-matched units",
+        "measure": "severe_violation_rate",
+        "baseline_count": "viol_bc",
+        "variant_count": "viol_bc",
+        "variant_units": "units_current",
+        "periods": {
+          "2025": {
+            "lots_all": 767889,
+            "lots_compared": 767163,
+            "baseline_all": 17.015121,
+            "baseline_same_lots": 17.094206,
+            "variant": 17.099399,
+            "change_pct": 0.030381,
+            "headline": 17.015121
+          },
+          "pooled": {
+            "lots_all": 4595719,
+            "lots_compared": 4581401,
+            "baseline_all": 14.348346,
+            "baseline_same_lots": 14.492529,
+            "variant": 14.515598,
+            "change_pct": 0.159177,
+            "headline": 14.348346
+          }
+        },
+        "spearman_building_rates": 0.99999,
+        "building_years_in_spearman": 1023866,
+        "spearman_nonzero_baseline": 0.999,
+        "building_years_nonzero_baseline": 160183
+      },
+      {
+        "run": "d",
+        "description": "Current PLUTO release units instead of year-matched units",
+        "measure": "open_severe_prevalence",
+        "baseline_count": "viol_bc_open_dec31",
+        "variant_count": "viol_bc_open_dec31",
+        "variant_units": "units_current",
+        "periods": {
+          "2025": {
+            "lots_all": 767889,
+            "lots_compared": 767163,
+            "baseline_all": 51.778617,
+            "baseline_same_lots": 52.004799,
+            "variant": 52.020599,
+            "change_pct": 0.030381,
+            "headline": 51.778617
+          },
+          "pooled": {
+            "lots_all": 4595719,
+            "lots_compared": 4581401,
+            "baseline_all": 47.133644,
+            "baseline_same_lots": 47.513059,
+            "variant": 47.588689,
+            "change_pct": 0.159177,
+            "headline": 47.133644
+          }
+        },
+        "spearman_building_rates": 0.999801,
+        "building_years_in_spearman": 1023866,
+        "spearman_nonzero_baseline": 0.998218,
+        "building_years_nonzero_baseline": 464990
+      },
+      {
+        "run": "e",
+        "description": "Records placed through the building list dropped",
+        "measure": "complaint_rate",
+        "baseline_count": "complaints",
+        "variant_count": "complaints_record",
+        "variant_units": "units_pluto",
+        "periods": {
+          "2025": {
+            "lots_all": 767889,
+            "lots_compared": 767889,
+            "baseline_all": 13.969626,
+            "baseline_same_lots": 13.969626,
+            "variant": 13.941193,
+            "change_pct": -0.203534,
+            "headline": 13.969626
+          },
+          "pooled": {
+            "lots_all": 4595719,
+            "lots_compared": 4595719,
+            "baseline_all": 11.610313,
+            "baseline_same_lots": 11.610313,
+            "variant": 11.581655,
+            "change_pct": -0.246829,
+            "headline": 11.610313
+          }
+        },
+        "spearman_building_rates": 0.998661,
+        "building_years_in_spearman": 1030540,
+        "spearman_nonzero_baseline": 0.996657,
+        "building_years_nonzero_baseline": 230379
+      },
+      {
+        "run": "e",
+        "description": "Records placed through the building list dropped",
+        "measure": "severe_violation_rate",
+        "baseline_count": "viol_bc",
+        "variant_count": "viol_bc_record",
+        "variant_units": "units_pluto",
+        "periods": {
+          "2025": {
+            "lots_all": 767889,
+            "lots_compared": 767889,
+            "baseline_all": 17.015121,
+            "baseline_same_lots": 17.015121,
+            "variant": 17.001598,
+            "change_pct": -0.079476,
+            "headline": 17.015121
+          },
+          "pooled": {
+            "lots_all": 4595719,
+            "lots_compared": 4595719,
+            "baseline_all": 14.348346,
+            "baseline_same_lots": 14.348346,
+            "variant": 14.335689,
+            "change_pct": -0.088218,
+            "headline": 14.348346
+          }
+        },
+        "spearman_building_rates": 0.99945,
+        "building_years_in_spearman": 1030540,
+        "spearman_nonzero_baseline": 0.998609,
+        "building_years_nonzero_baseline": 160415
+      },
+      {
+        "run": "e",
+        "description": "Records placed through the building list dropped",
+        "measure": "open_severe_prevalence",
+        "baseline_count": "viol_bc_open_dec31",
+        "variant_count": "stock_record",
+        "variant_units": "units_pluto",
+        "periods": {
+          "2025": {
+            "lots_all": 767889,
+            "lots_compared": 767889,
+            "baseline_all": 51.778617,
+            "baseline_same_lots": 51.778617,
+            "variant": 51.731087,
+            "change_pct": -0.091795,
+            "headline": 51.778617
+          },
+          "pooled": {
+            "lots_all": 4595719,
+            "lots_compared": 4595719,
+            "baseline_all": 47.133644,
+            "baseline_same_lots": 47.133644,
+            "variant": 47.092992,
+            "change_pct": -0.086248,
+            "headline": 47.133644
+          }
+        },
+        "spearman_building_rates": 0.999425,
+        "building_years_in_spearman": 1030540,
+        "spearman_nonzero_baseline": 0.998984,
+        "building_years_nonzero_baseline": 466248
+      },
+      {
+        "run": "f",
+        "description": "HPD unit count instead of PLUTO units",
+        "measure": "complaint_rate",
+        "baseline_count": "complaints",
+        "variant_count": "complaints",
+        "variant_units": "units_hpd",
+        "periods": {
+          "2025": {
+            "lots_all": 767889,
+            "lots_compared": 316481,
+            "baseline_all": 13.969626,
+            "baseline_same_lots": 17.176542,
+            "variant": 17.52646,
+            "change_pct": 2.037185,
+            "headline": 13.969626
+          },
+          "pooled": {
+            "lots_all": 4595719,
+            "lots_compared": 1891560,
+            "baseline_all": 11.610313,
+            "baseline_same_lots": 14.324788,
+            "variant": 14.652148,
+            "change_pct": 2.285274,
+            "headline": 11.610313
+          }
+        },
+        "spearman_building_rates": 0.999501,
+        "building_years_in_spearman": 922418,
+        "spearman_nonzero_baseline": 0.981125,
+        "building_years_nonzero_baseline": 228420
+      },
+      {
+        "run": "f",
+        "description": "HPD unit count instead of PLUTO units",
+        "measure": "severe_violation_rate",
+        "baseline_count": "viol_bc",
+        "variant_count": "viol_bc",
+        "variant_units": "units_hpd",
+        "periods": {
+          "2025": {
+            "lots_all": 767889,
+            "lots_compared": 316481,
+            "baseline_all": 17.015121,
+            "baseline_same_lots": 20.962303,
+            "variant": 21.389344,
+            "change_pct": 2.037185,
+            "headline": 17.015121
+          },
+          "pooled": {
+            "lots_all": 4595719,
+            "lots_compared": 1891560,
+            "baseline_all": 14.348346,
+            "baseline_same_lots": 17.737542,
+            "variant": 18.142893,
+            "change_pct": 2.285274,
+            "headline": 14.348346
+          }
+        },
+        "spearman_building_rates": 0.999873,
+        "building_years_in_spearman": 922418,
+        "spearman_nonzero_baseline": 0.989305,
+        "building_years_nonzero_baseline": 159438
+      },
+      {
+        "run": "f",
+        "description": "HPD unit count instead of PLUTO units",
+        "measure": "open_severe_prevalence",
+        "baseline_count": "viol_bc_open_dec31",
+        "variant_count": "viol_bc_open_dec31",
+        "variant_units": "units_hpd",
+        "periods": {
+          "2025": {
+            "lots_all": 767889,
+            "lots_compared": 316481,
+            "baseline_all": 51.778617,
+            "baseline_same_lots": 63.505432,
+            "variant": 64.799155,
+            "change_pct": 2.037185,
+            "headline": 51.778617
+          },
+          "pooled": {
+            "lots_all": 4595719,
+            "lots_compared": 1891560,
+            "baseline_all": 47.133644,
+            "baseline_same_lots": 57.93857,
+            "variant": 59.262625,
+            "change_pct": 2.285274,
+            "headline": 47.133644
+          }
+        },
+        "spearman_building_rates": 0.997562,
+        "building_years_in_spearman": 922418,
+        "spearman_nonzero_baseline": 0.982994,
+        "building_years_nonzero_baseline": 461943
+      }
+    ]
+  },
+  "aep_consistency_check": {
+    "label": "consistency check, not validation",
+    "rows_outside_period": 2887,
+    "rows_without_bbl": 4,
+    "total": {
+      "k": 0,
+      "selected": 1485,
+      "in_metrics": 1483,
+      "matched": 1473,
+      "city_complaint_90": 1342,
+      "peer_complaint_90": 1073,
+      "city_complaint_95": 1167,
+      "peer_complaint_95": 828,
+      "city_severe_violation_90": 1404,
+      "peer_severe_violation_90": 1274,
+      "city_severe_violation_95": 1321,
+      "peer_severe_violation_95": 1106,
+      "city_open_severe_90": 1429,
+      "peer_open_severe_90": 1425,
+      "city_open_severe_95": 980,
+      "peer_open_severe_95": 1233,
+      "pct_city_complaint_90": 91.106585,
+      "pct_peer_complaint_90": 72.844535,
+      "pct_city_complaint_95": 79.226069,
+      "pct_peer_complaint_95": 56.211813,
+      "pct_city_severe_violation_90": 95.315682,
+      "pct_peer_severe_violation_90": 86.490156,
+      "pct_city_severe_violation_95": 89.680923,
+      "pct_peer_severe_violation_95": 75.084861,
+      "pct_city_open_severe_90": 97.012899,
+      "pct_peer_open_severe_90": 96.741344,
+      "pct_city_open_severe_95": 66.530889,
+      "pct_peer_open_severe_95": 83.706721
+    },
+    "by_selection_year": {
+      "2021": {
+        "k": 2021,
+        "selected": 250,
+        "in_metrics": 250,
+        "matched": 248,
+        "city_complaint_90": 230,
+        "peer_complaint_90": 195,
+        "city_complaint_95": 205,
+        "peer_complaint_95": 166,
+        "city_severe_violation_90": 238,
+        "peer_severe_violation_90": 223,
+        "city_severe_violation_95": 226,
+        "peer_severe_violation_95": 202,
+        "city_open_severe_90": 244,
+        "peer_open_severe_90": 242,
+        "city_open_severe_95": 182,
+        "peer_open_severe_95": 216,
+        "pct_city_complaint_90": 92.741935,
+        "pct_peer_complaint_90": 78.629032,
+        "pct_city_complaint_95": 82.66129,
+        "pct_peer_complaint_95": 66.935484,
+        "pct_city_severe_violation_90": 95.967742,
+        "pct_peer_severe_violation_90": 89.919355,
+        "pct_city_severe_violation_95": 91.129032,
+        "pct_peer_severe_violation_95": 81.451613,
+        "pct_city_open_severe_90": 98.387097,
+        "pct_peer_open_severe_90": 97.580645,
+        "pct_city_open_severe_95": 73.387097,
+        "pct_peer_open_severe_95": 87.096774
+      },
+      "2022": {
+        "k": 2022,
+        "selected": 248,
+        "in_metrics": 247,
+        "matched": 247,
+        "city_complaint_90": 224,
+        "peer_complaint_90": 181,
+        "city_complaint_95": 190,
+        "peer_complaint_95": 141,
+        "city_severe_violation_90": 234,
+        "peer_severe_violation_90": 214,
+        "city_severe_violation_95": 222,
+        "peer_severe_violation_95": 183,
+        "city_open_severe_90": 241,
+        "peer_open_severe_90": 236,
+        "city_open_severe_95": 159,
+        "peer_open_severe_95": 205,
+        "pct_city_complaint_90": 90.688259,
+        "pct_peer_complaint_90": 73.279352,
+        "pct_city_complaint_95": 76.923077,
+        "pct_peer_complaint_95": 57.08502,
+        "pct_city_severe_violation_90": 94.736842,
+        "pct_peer_severe_violation_90": 86.639676,
+        "pct_city_severe_violation_95": 89.878543,
+        "pct_peer_severe_violation_95": 74.089069,
+        "pct_city_open_severe_90": 97.57085,
+        "pct_peer_open_severe_90": 95.546559,
+        "pct_city_open_severe_95": 64.37247,
+        "pct_peer_open_severe_95": 82.995951
+      },
+      "2023": {
+        "k": 2023,
+        "selected": 247,
+        "in_metrics": 247,
+        "matched": 246,
+        "city_complaint_90": 218,
+        "peer_complaint_90": 187,
+        "city_complaint_95": 190,
+        "peer_complaint_95": 142,
+        "city_severe_violation_90": 229,
+        "peer_severe_violation_90": 217,
+        "city_severe_violation_95": 214,
+        "peer_severe_violation_95": 183,
+        "city_open_severe_90": 238,
+        "peer_open_severe_90": 240,
+        "city_open_severe_95": 175,
+        "peer_open_severe_95": 212,
+        "pct_city_complaint_90": 88.617886,
+        "pct_peer_complaint_90": 76.01626,
+        "pct_city_complaint_95": 77.235772,
+        "pct_peer_complaint_95": 57.723577,
+        "pct_city_severe_violation_90": 93.089431,
+        "pct_peer_severe_violation_90": 88.211382,
+        "pct_city_severe_violation_95": 86.99187,
+        "pct_peer_severe_violation_95": 74.390244,
+        "pct_city_open_severe_90": 96.747967,
+        "pct_peer_open_severe_90": 97.560976,
+        "pct_city_open_severe_95": 71.138211,
+        "pct_peer_open_severe_95": 86.178862
+      },
+      "2024": {
+        "k": 2024,
+        "selected": 246,
+        "in_metrics": 245,
+        "matched": 242,
+        "city_complaint_90": 223,
+        "peer_complaint_90": 173,
+        "city_complaint_95": 195,
+        "peer_complaint_95": 135,
+        "city_severe_violation_90": 235,
+        "peer_severe_violation_90": 210,
+        "city_severe_violation_95": 221,
+        "peer_severe_violation_95": 179,
+        "city_open_severe_90": 232,
+        "peer_open_severe_90": 231,
+        "city_open_severe_95": 143,
+        "peer_open_severe_95": 198,
+        "pct_city_complaint_90": 92.14876,
+        "pct_peer_complaint_90": 71.487603,
+        "pct_city_complaint_95": 80.578512,
+        "pct_peer_complaint_95": 55.785124,
+        "pct_city_severe_violation_90": 97.107438,
+        "pct_peer_severe_violation_90": 86.77686,
+        "pct_city_severe_violation_95": 91.322314,
+        "pct_peer_severe_violation_95": 73.966942,
+        "pct_city_open_severe_90": 95.867769,
+        "pct_peer_open_severe_90": 95.454545,
+        "pct_city_open_severe_95": 59.090909,
+        "pct_peer_open_severe_95": 81.818182
+      },
+      "2025": {
+        "k": 2025,
+        "selected": 247,
+        "in_metrics": 247,
+        "matched": 244,
+        "city_complaint_90": 224,
+        "peer_complaint_90": 171,
+        "city_complaint_95": 200,
+        "peer_complaint_95": 122,
+        "city_severe_violation_90": 235,
+        "peer_severe_violation_90": 204,
+        "city_severe_violation_95": 220,
+        "peer_severe_violation_95": 180,
+        "city_open_severe_90": 236,
+        "peer_open_severe_90": 237,
+        "city_open_severe_95": 169,
+        "peer_open_severe_95": 205,
+        "pct_city_complaint_90": 91.803279,
+        "pct_peer_complaint_90": 70.081967,
+        "pct_city_complaint_95": 81.967213,
+        "pct_peer_complaint_95": 50.0,
+        "pct_city_severe_violation_90": 96.311475,
+        "pct_peer_severe_violation_90": 83.606557,
+        "pct_city_severe_violation_95": 90.163934,
+        "pct_peer_severe_violation_95": 73.770492,
+        "pct_city_open_severe_90": 96.721311,
+        "pct_peer_open_severe_90": 97.131148,
+        "pct_city_open_severe_95": 69.262295,
+        "pct_peer_open_severe_95": 84.016393
+      },
+      "2026": {
+        "k": 2026,
+        "selected": 247,
+        "in_metrics": 247,
+        "matched": 246,
+        "city_complaint_90": 223,
+        "peer_complaint_90": 166,
+        "city_complaint_95": 187,
+        "peer_complaint_95": 122,
+        "city_severe_violation_90": 233,
+        "peer_severe_violation_90": 206,
+        "city_severe_violation_95": 218,
+        "peer_severe_violation_95": 179,
+        "city_open_severe_90": 238,
+        "peer_open_severe_90": 239,
+        "city_open_severe_95": 152,
+        "peer_open_severe_95": 197,
+        "pct_city_complaint_90": 90.650407,
+        "pct_peer_complaint_90": 67.479675,
+        "pct_city_complaint_95": 76.01626,
+        "pct_peer_complaint_95": 49.593496,
+        "pct_city_severe_violation_90": 94.715447,
+        "pct_peer_severe_violation_90": 83.739837,
+        "pct_city_severe_violation_95": 88.617886,
+        "pct_peer_severe_violation_95": 72.764228,
+        "pct_city_open_severe_90": 96.747967,
+        "pct_peer_open_severe_90": 97.154472,
+        "pct_city_open_severe_95": 61.788618,
+        "pct_peer_open_severe_95": 80.081301
+      }
+    }
+  },
+  "survey_check": {
+    "puma_level": {
+      "comparisons": [
+        {
+          "indicator": 42,
+          "indicator_name": "Homes with leaks",
+          "survey_cycle": 2023,
+          "our_measure": "complaint_rate",
+          "our_period": "calendar 2022",
+          "pumas_total": 55,
+          "pumas_suppressed": 4,
+          "rho": 0.737176,
+          "lo": 0.590307,
+          "hi": 0.826039,
+          "n": 51,
+          "clusters": 51,
+          "n_boot": 2000
+        },
+        {
+          "indicator": 42,
+          "indicator_name": "Homes with leaks",
+          "survey_cycle": 2023,
+          "our_measure": "severe_violation_rate",
+          "our_period": "calendar 2022",
+          "pumas_total": 55,
+          "pumas_suppressed": 4,
+          "rho": 0.727129,
+          "lo": 0.572669,
+          "hi": 0.824248,
+          "n": 51,
+          "clusters": 51,
+          "n_boot": 2000
+        },
+        {
+          "indicator": 40,
+          "indicator_name": "Homes with cracks or holes",
+          "survey_cycle": 2023,
+          "our_measure": "complaint_rate",
+          "our_period": "calendar 2022",
+          "pumas_total": 55,
+          "pumas_suppressed": 4,
+          "rho": 0.675386,
+          "lo": 0.469401,
+          "hi": 0.814381,
+          "n": 51,
+          "clusters": 51,
+          "n_boot": 2000
+        },
+        {
+          "indicator": 40,
+          "indicator_name": "Homes with cracks or holes",
+          "survey_cycle": 2023,
+          "our_measure": "severe_violation_rate",
+          "our_period": "calendar 2022",
+          "pumas_total": 55,
+          "pumas_suppressed": 4,
+          "rho": 0.659049,
+          "lo": 0.454748,
+          "hi": 0.794834,
+          "n": 51,
+          "clusters": 51,
+          "n_boot": 2000
+        },
+        {
+          "indicator": 47,
+          "indicator_name": "Homes using supplemental heat",
+          "survey_cycle": 2023,
+          "our_measure": "heat_season_rate",
+          "our_period": "October 2021 to May 2022",
+          "pumas_total": 55,
+          "pumas_suppressed": 4,
+          "rho": 0.647493,
+          "lo": 0.449449,
+          "hi": 0.765253,
+          "n": 51,
+          "clusters": 51,
+          "n_boot": 2000
+        },
+        {
+          "indicator": 107,
+          "indicator_name": "Homes with cockroaches",
+          "survey_cycle": 2023,
+          "our_measure": "complaint_rate",
+          "our_period": "calendar 2022",
+          "pumas_total": 55,
+          "pumas_suppressed": 3,
+          "rho": 0.774744,
+          "lo": 0.595298,
+          "hi": 0.884373,
+          "n": 52,
+          "clusters": 52,
+          "n_boot": 2000
+        },
+        {
+          "indicator": 2179,
+          "indicator_name": "Renter-occupied homes with no housing problems",
+          "survey_cycle": 2023,
+          "our_measure": "complaint_rate",
+          "our_period": "calendar 2022",
+          "pumas_total": 55,
+          "pumas_suppressed": 4,
+          "rho": -0.821919,
+          "lo": -0.88817,
+          "hi": -0.694638,
+          "n": 51,
+          "clusters": 51,
+          "n_boot": 2000
+        },
+        {
+          "indicator": 45,
+          "indicator_name": "Homes with 3 or more housing problems",
+          "survey_cycle": 2021,
+          "our_measure": "complaint_rate",
+          "our_period": "calendar 2020",
+          "pumas_total": 55,
+          "pumas_suppressed": 20,
+          "rho": 0.810928,
+          "lo": 0.606529,
+          "hi": 0.922191,
+          "n": 35,
+          "clusters": 35,
+          "n_boot": 2000
+        },
+        {
+          "indicator": 45,
+          "indicator_name": "Homes with 3 or more housing problems",
+          "survey_cycle": 2021,
+          "our_measure": "severe_violation_rate",
+          "our_period": "calendar 2020",
+          "pumas_total": 55,
+          "pumas_suppressed": 20,
+          "rho": 0.709772,
+          "lo": 0.461413,
+          "hi": 0.839432,
+          "n": 35,
+          "clusters": 35,
+          "n_boot": 2000
+        }
+      ],
+      "lots_in_districts_without_puma": {
+        "lots": 129,
+        "units": 2402,
+        "all_units": 3639731
+      },
+      "bootstrap": {
+        "replicates": 2000,
+        "resampled": "PUMAs",
+        "seed": 20261109
+      }
+    },
+    "borough_by_housing_type": {
+      "cycle": 2023,
+      "our_year": 2022,
+      "min_interviews": 50,
+      "strata": [
+        {
+          "borough": "BX",
+          "csr": 5,
+          "type": "Public housing",
+          "renter_interviews": 180,
+          "survey": {
+            "heating_breakdown": {
+              "n": 175,
+              "events": 65,
+              "pct": 34.047004,
+              "se": 4.478302
+            },
+            "rodents": {
+              "n": 177,
+              "events": 88,
+              "pct": 50.856615,
+              "se": 4.431888
+            },
+            "three_plus_problems": {
+              "n": 175,
+              "events": 87,
+              "pct": 46.490395,
+              "se": 3.779652
+            }
+          },
+          "ours": {
+            "borough": "BX",
+            "csr": 5,
+            "lots": 196,
+            "units": 58652,
+            "complaint_rate": 0.625725,
+            "heat_rate": 0.404078,
+            "severe_violation_rate": 0.32906
+          }
+        },
+        {
+          "borough": "BX",
+          "csr": 32,
+          "type": "Rent stabilized",
+          "renter_interviews": 884,
+          "survey": {
+            "heating_breakdown": {
+              "n": 821,
+              "events": 244,
+              "pct": 27.826477,
+              "se": 1.692811
+            },
+            "rodents": {
+              "n": 867,
+              "events": 497,
+              "pct": 55.346433,
+              "se": 1.723555
+            },
+            "three_plus_problems": {
+              "n": 814,
+              "events": 294,
+              "pct": 33.515436,
+              "se": 1.697905
+            }
+          },
+          "ours": {
+            "borough": "BX",
+            "csr": 32,
+            "lots": 6987,
+            "units": 245002,
+            "complaint_rate": 49.100416,
+            "heat_rate": 30.495669,
+            "severe_violation_rate": 51.889372
+          }
+        },
+        {
+          "borough": "BX",
+          "csr": 80,
+          "type": "Private, unregulated",
+          "renter_interviews": 280,
+          "survey": {
+            "heating_breakdown": {
+              "n": 254,
+              "events": 63,
+              "pct": 25.240278,
+              "se": 3.723404
+            },
+            "rodents": {
+              "n": 271,
+              "events": 83,
+              "pct": 29.258467,
+              "se": 2.805533
+            },
+            "three_plus_problems": {
+              "n": 247,
+              "events": 54,
+              "pct": 21.693726,
+              "se": 3.274224
+            }
+          },
+          "ours": {
+            "borough": "BX",
+            "csr": 80,
+            "lots": 14758,
+            "units": 89387,
+            "complaint_rate": 20.396702,
+            "heat_rate": 11.322676,
+            "severe_violation_rate": 24.644523
+          }
+        },
+        {
+          "borough": "BK",
+          "csr": 5,
+          "type": "Public housing",
+          "renter_interviews": 219,
+          "survey": {
+            "heating_breakdown": {
+              "n": 208,
+              "events": 73,
+              "pct": 35.51018,
+              "se": 3.687993
+            },
+            "rodents": {
+              "n": 213,
+              "events": 102,
+              "pct": 47.563501,
+              "se": 3.346757
+            },
+            "three_plus_problems": {
+              "n": 207,
+              "events": 88,
+              "pct": 43.671829,
+              "se": 2.795054
+            }
+          },
+          "ours": {
+            "borough": "BK",
+            "csr": 5,
+            "lots": 380,
+            "units": 61391,
+            "complaint_rate": 1.513251,
+            "heat_rate": 0.739522,
+            "severe_violation_rate": 0.917073
+          }
+        },
+        {
+          "borough": "BK",
+          "csr": 32,
+          "type": "Rent stabilized",
+          "renter_interviews": 999,
+          "survey": {
+            "heating_breakdown": {
+              "n": 904,
+              "events": 188,
+              "pct": 21.297658,
+              "se": 1.177204
+            },
+            "rodents": {
+              "n": 976,
+              "events": 362,
+              "pct": 37.200898,
+              "se": 1.819548
+            },
+            "three_plus_problems": {
+              "n": 897,
+              "events": 219,
+              "pct": 24.009589,
+              "se": 1.389408
+            }
+          },
+          "ours": {
+            "borough": "BK",
+            "csr": 32,
+            "lots": 15973,
+            "units": 305159,
+            "complaint_rate": 27.533188,
+            "heat_rate": 15.615794,
+            "severe_violation_rate": 35.395646
+          }
+        },
+        {
+          "borough": "BK",
+          "csr": 80,
+          "type": "Private, unregulated",
+          "renter_interviews": 741,
+          "survey": {
+            "heating_breakdown": {
+              "n": 592,
+              "events": 66,
+              "pct": 10.976598,
+              "se": 1.433867
+            },
+            "rodents": {
+              "n": 712,
+              "events": 180,
+              "pct": 23.805108,
+              "se": 2.037663
+            },
+            "three_plus_problems": {
+              "n": 577,
+              "events": 101,
+              "pct": 17.052455,
+              "se": 1.978696
+            }
+          },
+          "ours": {
+            "borough": "BK",
+            "csr": 80,
+            "lots": 55775,
+            "units": 253551,
+            "complaint_rate": 9.568489,
+            "heat_rate": 4.820726,
+            "severe_violation_rate": 13.673383
+          }
+        },
+        {
+          "borough": "MN",
+          "csr": 5,
+          "type": "Public housing",
+          "renter_interviews": 186,
+          "survey": {
+            "heating_breakdown": {
+              "n": 183,
+              "events": 89,
+              "pct": 49.589389,
+              "se": 3.682395
+            },
+            "rodents": {
+              "n": 185,
+              "events": 78,
+              "pct": 40.935321,
+              "se": 3.678503
+            },
+            "three_plus_problems": {
+              "n": 182,
+              "events": 89,
+              "pct": 48.388107,
+              "se": 3.832981
+            }
+          },
+          "ours": {
+            "borough": "MN",
+            "csr": 5,
+            "lots": 215,
+            "units": 55091,
+            "complaint_rate": 1.916829,
+            "heat_rate": 1.174421,
+            "severe_violation_rate": 0.844058
+          }
+        },
+        {
+          "borough": "MN",
+          "csr": 32,
+          "type": "Rent stabilized",
+          "renter_interviews": 764,
+          "survey": {
+            "heating_breakdown": {
+              "n": 686,
+              "events": 144,
+              "pct": 20.583634,
+              "se": 1.627687
+            },
+            "rodents": {
+              "n": 746,
+              "events": 278,
+              "pct": 35.626572,
+              "se": 1.575836
+            },
+            "three_plus_problems": {
+              "n": 673,
+              "events": 179,
+              "pct": 26.092977,
+              "se": 1.545087
+            }
+          },
+          "ours": {
+            "borough": "MN",
+            "csr": 32,
+            "lots": 12584,
+            "units": 390307,
+            "complaint_rate": 20.675776,
+            "heat_rate": 12.389478,
+            "severe_violation_rate": 19.949424
+          }
+        },
+        {
+          "borough": "MN",
+          "csr": 80,
+          "type": "Private, unregulated",
+          "renter_interviews": 809,
+          "survey": {
+            "heating_breakdown": {
+              "n": 579,
+              "events": 65,
+              "pct": 11.685646,
+              "se": 1.593987
+            },
+            "rodents": {
+              "n": 762,
+              "events": 168,
+              "pct": 19.904646,
+              "se": 1.475695
+            },
+            "three_plus_problems": {
+              "n": 560,
+              "events": 67,
+              "pct": 10.930815,
+              "se": 1.519748
+            }
+          },
+          "ours": {
+            "borough": "MN",
+            "csr": 80,
+            "lots": 7770,
+            "units": 121000,
+            "complaint_rate": 6.546281,
+            "heat_rate": 3.617355,
+            "severe_violation_rate": 5.775207
+          }
+        },
+        {
+          "borough": "QN",
+          "csr": 5,
+          "type": "Public housing",
+          "renter_interviews": 63,
+          "survey": {
+            "heating_breakdown": {
+              "n": 63,
+              "events": 19,
+              "pct": 34.393237,
+              "se": 7.039569
+            },
+            "rodents": {
+              "n": 63,
+              "events": 22,
+              "pct": 37.947378,
+              "se": 6.690374
+            },
+            "three_plus_problems": {
+              "n": 62,
+              "events": 22,
+              "pct": 38.244427,
+              "se": 6.78588
+            }
+          },
+          "ours": {
+            "borough": "QN",
+            "csr": 5,
+            "lots": 147,
+            "units": 17262,
+            "complaint_rate": 2.438883,
+            "heat_rate": 1.853783,
+            "severe_violation_rate": 1.593095
+          }
+        },
+        {
+          "borough": "QN",
+          "csr": 32,
+          "type": "Rent stabilized",
+          "renter_interviews": 495,
+          "survey": {
+            "heating_breakdown": {
+              "n": 441,
+              "events": 70,
+              "pct": 14.658501,
+              "se": 1.793731
+            },
+            "rodents": {
+              "n": 482,
+              "events": 147,
+              "pct": 28.817334,
+              "se": 2.008371
+            },
+            "three_plus_problems": {
+              "n": 434,
+              "events": 93,
+              "pct": 21.723216,
+              "se": 2.234493
+            }
+          },
+          "ours": {
+            "borough": "QN",
+            "csr": 32,
+            "lots": 7664,
+            "units": 182036,
+            "complaint_rate": 17.165286,
+            "heat_rate": 11.191742,
+            "severe_violation_rate": 14.257619
+          }
+        },
+        {
+          "borough": "QN",
+          "csr": 80,
+          "type": "Private, unregulated",
+          "renter_interviews": 468,
+          "survey": {
+            "heating_breakdown": {
+              "n": 402,
+              "events": 31,
+              "pct": 7.363958,
+              "se": 1.366144
+            },
+            "rodents": {
+              "n": 451,
+              "events": 91,
+              "pct": 21.413996,
+              "se": 1.983306
+            },
+            "three_plus_problems": {
+              "n": 396,
+              "events": 30,
+              "pct": 7.859361,
+              "se": 1.365011
+            }
+          },
+          "ours": {
+            "borough": "QN",
+            "csr": 80,
+            "lots": 31420,
+            "units": 129840,
+            "complaint_rate": 5.939618,
+            "heat_rate": 3.160813,
+            "severe_violation_rate": 7.838108
+          }
+        },
+        {
+          "borough": "SI",
+          "csr": 5,
+          "type": "Public housing",
+          "renter_interviews": 16,
+          "survey": {
+            "heating_breakdown": {
+              "n": 16,
+              "events": 1,
+              "pct": 4.415844,
+              "se": 4.772222
+            },
+            "rodents": {
+              "n": 16,
+              "events": 5,
+              "pct": 42.062375,
+              "se": 12.200173
+            },
+            "three_plus_problems": {
+              "n": 16,
+              "events": 3,
+              "pct": 13.793466,
+              "se": 8.738102
+            }
+          },
+          "ours": {
+            "borough": "SI",
+            "csr": 5,
+            "lots": 13,
+            "units": 4506,
+            "complaint_rate": 0.022193,
+            "heat_rate": 0.0,
+            "severe_violation_rate": 0.0
+          }
+        },
+        {
+          "borough": "SI",
+          "csr": 32,
+          "type": "Rent stabilized",
+          "renter_interviews": 27,
+          "survey": {
+            "heating_breakdown": {
+              "n": 26,
+              "events": 4,
+              "pct": 15.413674,
+              "se": 7.907044
+            },
+            "rodents": {
+              "n": 26,
+              "events": 10,
+              "pct": 34.925402,
+              "se": 10.571369
+            },
+            "three_plus_problems": {
+              "n": 26,
+              "events": 6,
+              "pct": 19.323291,
+              "se": 8.444741
+            }
+          },
+          "ours": {
+            "borough": "SI",
+            "csr": 32,
+            "lots": 215,
+            "units": 8850,
+            "complaint_rate": 18.214689,
+            "heat_rate": 10.248588,
+            "severe_violation_rate": 9.943503
+          }
+        },
+        {
+          "borough": "SI",
+          "csr": 80,
+          "type": "Private, unregulated",
+          "renter_interviews": 87,
+          "survey": {
+            "heating_breakdown": {
+              "n": 78,
+              "events": 0,
+              "pct": 0.0,
+              "se": 0.0
+            },
+            "rodents": {
+              "n": 83,
+              "events": 14,
+              "pct": 18.823388,
+              "se": 4.8132
+            },
+            "three_plus_problems": {
+              "n": 76,
+              "events": 3,
+              "pct": 3.386432,
+              "se": 1.98244
+            }
+          },
+          "ours": {
+            "borough": "SI",
+            "csr": 80,
+            "lots": 1729,
+            "units": 10923,
+            "complaint_rate": 19.051543,
+            "heat_rate": 8.147945,
+            "severe_violation_rate": 24.086789
+          }
+        }
+      ],
+      "rank_agreement": [
+        {
+          "scope": "Private rentals only",
+          "strata": 8,
+          "survey_measure": "heating_breakdown",
+          "our_measure": "heat_rate",
+          "pairs_clearly_ordered": 17,
+          "concordant": 17,
+          "pct_concordant": 100.0
+        },
+        {
+          "scope": "Private rentals only",
+          "strata": 8,
+          "survey_measure": "heating_breakdown",
+          "our_measure": "complaint_rate",
+          "pairs_clearly_ordered": 17,
+          "concordant": 17,
+          "pct_concordant": 100.0
+        },
+        {
+          "scope": "Private rentals only",
+          "strata": 9,
+          "survey_measure": "rodents",
+          "our_measure": "complaint_rate",
+          "pairs_clearly_ordered": 19,
+          "concordant": 19,
+          "pct_concordant": 100.0
+        },
+        {
+          "scope": "Private rentals only",
+          "strata": 9,
+          "survey_measure": "three_plus_problems",
+          "our_measure": "complaint_rate",
+          "pairs_clearly_ordered": 25,
+          "concordant": 22,
+          "pct_concordant": 88.0
+        },
+        {
+          "scope": "Private rentals only",
+          "strata": 9,
+          "survey_measure": "three_plus_problems",
+          "our_measure": "severe_violation_rate",
+          "pairs_clearly_ordered": 25,
+          "concordant": 21,
+          "pct_concordant": 84.0
+        },
+        {
+          "scope": "Including public housing",
+          "strata": 12,
+          "survey_measure": "heating_breakdown",
+          "our_measure": "heat_rate",
+          "pairs_clearly_ordered": 41,
+          "concordant": 17,
+          "pct_concordant": 41.463415
+        },
+        {
+          "scope": "Including public housing",
+          "strata": 12,
+          "survey_measure": "heating_breakdown",
+          "our_measure": "complaint_rate",
+          "pairs_clearly_ordered": 41,
+          "concordant": 17,
+          "pct_concordant": 41.463415
+        },
+        {
+          "scope": "Including public housing",
+          "strata": 13,
+          "survey_measure": "rodents",
+          "our_measure": "complaint_rate",
+          "pairs_clearly_ordered": 43,
+          "concordant": 21,
+          "pct_concordant": 48.837209
+        },
+        {
+          "scope": "Including public housing",
+          "strata": 13,
+          "survey_measure": "three_plus_problems",
+          "our_measure": "complaint_rate",
+          "pairs_clearly_ordered": 56,
+          "concordant": 22,
+          "pct_concordant": 39.285714
+        },
+        {
+          "scope": "Including public housing",
+          "strata": 13,
+          "survey_measure": "three_plus_problems",
+          "our_measure": "severe_violation_rate",
+          "pairs_clearly_ordered": 56,
+          "concordant": 21,
+          "pct_concordant": 37.5
+        }
+      ]
+    },
+    "reporting_propensity": {
+      "variable": "FIX_311 (1 = yes, 2 = no; universe: renters with a heating breakdown of 6+ hours)",
+      "2023": [
+        {
+          "dimension": "All renters",
+          "group": "All",
+          "n": 1180,
+          "events": 453,
+          "pct": 37.486019,
+          "se": 1.627592
+        },
+        {
+          "dimension": "Borough",
+          "group": "Bronx",
+          "n": 396,
+          "events": 182,
+          "pct": 46.638143,
+          "se": 2.759411
+        },
+        {
+          "dimension": "Borough",
+          "group": "Brooklyn",
+          "n": 352,
+          "events": 137,
+          "pct": 37.835218,
+          "se": 2.856889
+        },
+        {
+          "dimension": "Borough",
+          "group": "Manhattan",
+          "n": 302,
+          "events": 97,
+          "pct": 31.002805,
+          "se": 2.979915
+        },
+        {
+          "dimension": "Borough",
+          "group": "Queens",
+          "n": 124,
+          "events": 35,
+          "pct": 27.737673,
+          "se": 5.167616
+        },
+        {
+          "dimension": "Borough",
+          "group": "Staten Island",
+          "n": 6,
+          "events": 2,
+          "pct": 30.627738,
+          "se": 22.918338
+        },
+        {
+          "dimension": "Housing type",
+          "group": "Public housing",
+          "n": 240,
+          "events": 90,
+          "pct": 38.908532,
+          "se": 3.405875
+        },
+        {
+          "dimension": "Housing type",
+          "group": "Rent stabilized",
+          "n": 632,
+          "events": 259,
+          "pct": 40.08486,
+          "se": 2.377136
+        },
+        {
+          "dimension": "Housing type",
+          "group": "Private, unregulated",
+          "n": 217,
+          "events": 67,
+          "pct": 31.155581,
+          "se": 3.418287
+        }
+      ],
+      "2021": [
+        {
+          "dimension": "All renters",
+          "group": "All",
+          "n": 734,
+          "events": 308,
+          "pct": 40.202359,
+          "se": 2.244455
+        },
+        {
+          "dimension": "Borough",
+          "group": "Bronx",
+          "n": 247,
+          "events": 122,
+          "pct": 50.656569,
+          "se": 3.921772
+        },
+        {
+          "dimension": "Borough",
+          "group": "Brooklyn",
+          "n": 199,
+          "events": 80,
+          "pct": 41.226592,
+          "se": 3.747538
+        },
+        {
+          "dimension": "Borough",
+          "group": "Manhattan",
+          "n": 184,
+          "events": 79,
+          "pct": 37.141734,
+          "se": 4.138632
+        },
+        {
+          "dimension": "Borough",
+          "group": "Queens",
+          "n": 89,
+          "events": 22,
+          "pct": 20.345988,
+          "se": 5.115008
+        },
+        {
+          "dimension": "Borough",
+          "group": "Staten Island",
+          "n": 15,
+          "events": 5,
+          "pct": 23.652406,
+          "se": 12.040835
+        },
+        {
+          "dimension": "Housing type",
+          "group": "Public housing",
+          "n": 256,
+          "events": 110,
+          "pct": 41.188909,
+          "se": 3.607325
+        },
+        {
+          "dimension": "Housing type",
+          "group": "Rent stabilized",
+          "n": 314,
+          "events": 139,
+          "pct": 41.877584,
+          "se": 3.431405
+        },
+        {
+          "dimension": "Housing type",
+          "group": "Private, unregulated",
+          "n": 100,
+          "events": 32,
+          "pct": 33.373801,
+          "se": 5.911252
+        }
+      ],
+      "renters_2023_with_breakdown_count_but_fix_311_not_applicable": 0
+    }
+  },
+  "registration_contact_lookup": {
+    "totals": {
+      "contact_rows": 743302,
+      "rows_without_registration": 0,
+      "rows_without_bbl": 0,
+      "rows_with_corporation_name": 195700,
+      "distinct_corporation_names": 112062,
+      "rows_with_person_name": 625873,
+      "repeated_registration_rows": 85
+    },
+    "corporation_name_spellings": {
+      "normalized_names": 103188,
+      "names_with_several_spellings": 7124,
+      "spellings_involved": 15982,
+      "most_spellings": 14
+    },
+    "people_counts_only": {
+      "distinct_person_names": 187931,
+      "with_1_lot": 146326,
+      "with_2_to_9_lots": 37707,
+      "with_10_to_49_lots": 3567,
+      "with_50_or_more_lots": 331,
+      "most_lots_for_one_name": 443
+    },
+    "sample_seed": 20261109,
+    "sample": [
+      {
+        "corp": "ARGO REAL ESTATE, LLC",
+        "norm": "ARGO REAL ESTATE",
+        "contact_rows": 69,
+        "registrations": 69,
+        "lots": 63,
+        "stratum": "50 or more lots",
+        "same_key_spellings": 3,
+        "one_edit_spellings": 1,
+        "lots_with_same_key": 153,
+        "lots_with_near": 154
+      },
+      {
+        "corp": "STELLAR MANAGEMENT",
+        "norm": "STELLAR MANAGEMENT",
+        "contact_rows": 74,
+        "registrations": 74,
+        "lots": 61,
+        "stratum": "50 or more lots",
+        "same_key_spellings": 1,
+        "one_edit_spellings": 2,
+        "lots_with_same_key": 62,
+        "lots_with_near": 64
+      },
+      {
+        "corp": "PRECISE REAL ESTATE MANAGEMENT INC",
+        "norm": "PRECISE REAL ESTATE MANAGEMENT",
+        "contact_rows": 51,
+        "registrations": 51,
+        "lots": 51,
+        "stratum": "50 or more lots",
+        "same_key_spellings": 2,
+        "one_edit_spellings": 2,
+        "lots_with_same_key": 55,
+        "lots_with_near": 57
+      },
+      {
+        "corp": "THE RIDGE OWNERS CORP.",
+        "norm": "THE RIDGE OWNERS",
+        "contact_rows": 14,
+        "registrations": 14,
+        "lots": 14,
+        "stratum": "10 to 49 lots",
+        "same_key_spellings": 0,
+        "one_edit_spellings": 0,
+        "lots_with_same_key": 14,
+        "lots_with_near": 14
+      },
+      {
+        "corp": "BEDFORD PRESTIGE MANAGEMENT INC",
+        "norm": "BEDFORD PRESTIGE MANAGEMENT",
+        "contact_rows": 16,
+        "registrations": 16,
+        "lots": 15,
+        "stratum": "10 to 49 lots",
+        "same_key_spellings": 1,
+        "one_edit_spellings": 0,
+        "lots_with_same_key": 18,
+        "lots_with_near": 18
+      },
+      {
+        "corp": "RELATED MANAGEMENT COMPANY, L.P.",
+        "norm": "RELATED MANAGEMENT",
+        "contact_rows": 19,
+        "registrations": 19,
+        "lots": 19,
+        "stratum": "10 to 49 lots",
+        "same_key_spellings": 8,
+        "one_edit_spellings": 0,
+        "lots_with_same_key": 53,
+        "lots_with_near": 53
+      },
+      {
+        "corp": "Community Recovery Houses HDFC",
+        "norm": "COMMUNITY RECOVERY HOUSES HDFC",
+        "contact_rows": 3,
+        "registrations": 3,
+        "lots": 3,
+        "stratum": "2 to 9 lots",
+        "same_key_spellings": 0,
+        "one_edit_spellings": 0,
+        "lots_with_same_key": 3,
+        "lots_with_near": 3
+      },
+      {
+        "corp": "264-266 W 25 STREET LLC",
+        "norm": "264266 W 25 STREET",
+        "contact_rows": 4,
+        "registrations": 2,
+        "lots": 2,
+        "stratum": "2 to 9 lots",
+        "same_key_spellings": 0,
+        "one_edit_spellings": 0,
+        "lots_with_same_key": 2,
+        "lots_with_near": 2
+      },
+      {
+        "corp": "LIN 1977 MANAGEMENT INC.",
+        "norm": "LIN 1977 MANAGEMENT",
+        "contact_rows": 1,
+        "registrations": 1,
+        "lots": 1,
+        "stratum": "1 lot",
+        "same_key_spellings": 0,
+        "one_edit_spellings": 0,
+        "lots_with_same_key": 1,
+        "lots_with_near": 1
+      },
+      {
+        "corp": "611 EAST 182ND STREET LLC",
+        "norm": "611 EAST 182ND STREET",
+        "contact_rows": 1,
+        "registrations": 1,
+        "lots": 1,
+        "stratum": "1 lot",
+        "same_key_spellings": 0,
+        "one_edit_spellings": 0,
+        "lots_with_same_key": 1,
+        "lots_with_near": 1
+      }
+    ]
+  },
+  "invariants": {
+    "metrics_one_row_per_year_bbl": {
+      "ok": true,
+      "detail": {
+        "rows": 4595719,
+        "distinct_keys": 4595719
+      }
+    },
+    "metrics_rows_equal_gold": {
+      "ok": true,
+      "detail": {
+        "metrics": 4595719,
+        "gold": 4595719
+      }
+    },
+    "percentiles_within_0_100": {
+      "ok": true,
+      "detail": {
+        "complaint_pct": 0,
+        "severe_violation_pct": 0,
+        "open_severe_pct": 0,
+        "open_severe_in_period_pct": 0
+      }
+    },
+    "percentiles_null_exactly_where_defined": {
+      "ok": true,
+      "detail": {
+        "eligible_rows": 1026371,
+        "wrong_null_peer_tenure": 0,
+        "complaint_pct": 0,
+        "severe_violation_pct": 0,
+        "open_severe_pct": 0,
+        "open_severe_in_period_pct": 0
+      }
+    },
+    "rates_never_null": {
+      "ok": true,
+      "detail": {
+        "null_rates": 0,
+        "negative_in_period_stock": 0
+      }
+    },
+    "silver_recount_reproduces_gold": {
+      "ok": true,
+      "detail": {
+        "building_years_that_differ": {
+          "problems": 0,
+          "complaints": 0,
+          "viol_bc": 0,
+          "violations": 0,
+          "open_dec31": 0
+        }
+      }
+    },
+    "outcome_shares_sum_to_100": {
+      "ok": true,
+      "detail": {
+        "rows_checked": 22,
+        "rows_failing": []
+      }
+    },
+    "heat_outcome_shares_sum_to_100": {
+      "ok": true,
+      "detail": {
+        "rows_checked": 7,
+        "rows_failing": []
+      }
+    },
+    "open_stock_age_buckets_cover_stock": {
+      "ok": true,
+      "detail": {
+        "bucket_sum": 1941272,
+        "stock": 1941272,
+        "gold": 1941272
+      }
+    },
+    "sensitivity_baselines_equal_headline": {
+      "ok": true,
+      "detail": {
+        "comparisons": 24,
+        "mismatches": []
+      }
+    }
+  },
+  "errors": []
+}
