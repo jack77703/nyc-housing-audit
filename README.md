@@ -71,6 +71,18 @@ uv run python scripts/profile_bronze.py --snapshot 2026-11-09  # reports/profile
 uv run python scripts/build_gold.py --snapshot 2026-11-09      # silver, rejects, gold, manifests/<snapshot>.gold.json
 ```
 
+Analysis and report (DuckDB only, about 20 seconds):
+
+```bash
+uv run python scripts/download_validation.py --snapshot 2026-11-09  # survey files, manifests/<snapshot>.validation.json
+uv run python scripts/build_analysis.py --snapshot 2026-11-09       # metrics table, report, figures, manifest
+```
+
+- `data/gold/<snapshot>/building_year_metrics.parquet`: one row per lot and year with rates per 100 units, peer percentiles, rent stabilization and subsidy flags, and data-quality flags.
+- `reports/analysis_<snapshot>.md` and `reports/figures/*_<snapshot>.png` are generated entirely by the script and committed. Do not edit them by hand.
+- `manifests/<snapshot>.analysis.json` holds the headline numbers and the invariant results. The script exits non-zero when an invariant fails, and all random draws use a fixed seed, so two runs give identical outputs.
+- The independent check uses the NYC Housing and Vacancy Survey public use files and DOHMH indicator files (`VALIDATION_FILES` in `sources.py`).
+
 - The analysis period starts in 2020 and ends with the last complete calendar year before the snapshot. Override the end with `--last-year`.
 - `build_gold.py` exits non-zero when an invariant fails or new vocabulary appears (an unclassified complaint outcome, an unknown violation class, or unmapped class I texts above the tolerance in `rules.py`).
 - Classification rules live in `src/nyc_housing_audit/rules.py`, each as a Python reference plus a Spark SQL twin that the tests compare.
@@ -78,9 +90,10 @@ uv run python scripts/build_gold.py --snapshot 2026-11-09      # silver, rejects
 ## Layout
 
 ```
-src/nyc_housing_audit/   library code (sources, download, paths, rules, silver)
+src/nyc_housing_audit/   library code (sources, download, paths, rules, silver, analysis, figures)
 scripts/                 command-line entry points
 tests/                   pytest
 manifests/               committed snapshot manifests and profiles
+reports/                 committed generated reports and figures
 data/<layer>/<snapshot>/ git-ignored raw, bronze, silver, gold
 ```
