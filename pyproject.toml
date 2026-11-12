@@ -1,7 +1,7 @@
 [project]
 name = "nyc-housing-audit"
 version = "0.1.0"
-description = "Add your description here"
+description = "Reproducible audit of NYC HPD housing complaints and violations per tax lot and year, with documented export files for a tenant-facing lookup site"
 readme = "README.md"
 authors = [
     { name = "jack.chou", email = "jack881104@gmail.com" }

@@ -1,2 +1,1 @@
-def hello() -> str:
-    return "Hello from nyc-housing-audit!"
+"""Reproducible audit of NYC HPD housing complaints and violations."""
