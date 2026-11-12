@@ -35,6 +35,11 @@ def gold_dir(snapshot: str) -> Path:
     return ROOT / "data" / "gold" / snapshot
 
 
+def export_dir(snapshot: str) -> Path:
+    """Committed handoff files for the lookup site (export/<snapshot>/)."""
+    return ROOT / "export" / snapshot
+
+
 def bronze(snapshot: str, name: str) -> Path:
     return bronze_dir(snapshot) / f"{name}.parquet"
 
