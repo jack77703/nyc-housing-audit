@@ -48,7 +48,7 @@ def test_rendered_dictionary_lists_every_column_and_every_measure():
         assert "**Supports:**" in text and "**Does not support:**" in text
     assert "Things the site must not do" in text
     assert "PACT" in text
-    assert "—" not in text
+    assert chr(0x2014) not in text and chr(0x2013) not in text
 
 
 def exported_manifest():
