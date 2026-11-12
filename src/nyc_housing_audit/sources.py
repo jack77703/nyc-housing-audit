@@ -39,6 +39,20 @@ HISTORICAL_PLUTO: dict[int, tuple[str, str]] = {
     2025: ("25v4", f"{_DCP_NEW}/nyc_pluto_25v4_csv.zip"),
 }
 
+# Rent-stabilized unit counts per BBL per year (2018-2024), scraped by JustFix (nyc-doffer) from
+# NYC Department of Finance property tax Statements of Account and distributed as the nycdb
+# `rentstab_v2` dataset. Not on NYC Open Data, so it is fetched from a plain URL.
+# URL, size (24.7 MB) and Last-Modified (2026-02-10) verified by HTTP HEAD on 2026-11-12.
+# No 2025 file existed at that time. Methodology: https://github.com/nycdb/nycdb/wiki/Dataset:-Rent-Stabilized-Buildings
+RENTSTAB_YEARS: tuple[int, ...] = tuple(range(2018, 2025))
+SUPPLEMENTARY_URLS: dict[str, dict[str, str]] = {
+    "rentstab": {
+        "description": "Rent-stabilized unit counts from DOF tax statements (nycdb rentstab_v2)",
+        "url": "https://s3.amazonaws.com/justfix-data/rentstab_counts_from_doffer_2024.csv",
+        "landing_url": "https://github.com/nycdb/nycdb/wiki/Dataset:-Rent-Stabilized-Buildings",
+    },
+}
+
 SOURCES: dict[str, Source] = {
     s.name: s
     for s in [
@@ -54,5 +68,7 @@ SOURCES: dict[str, Source] = {
         # Supplementary: shown as plain facts (litigation) or used only for validation (AEP).
         Source("litigations", "59kj-x8nc", "HPD Housing Litigations", core=False),
         Source("aep", "hcir-3275", "Buildings Selected for the Alternative Enforcement Program", core=False),
+        # Supplementary: subsidized-housing flag (buildings in HPD-assisted affordable projects).
+        Source("ll44_buildings", "hu6m-9cfi", "Local Law 44 - Building", core=False),
     ]
 }

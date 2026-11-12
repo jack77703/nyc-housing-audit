@@ -1,0 +1,56 @@
+{
+  "files": {
+    "ll44_buildings": {
+      "bytes": 635955,
+      "column_count": 24,
+      "columns": [
+        "projectid",
+        "buildingid",
+        "reportingconstructiontype",
+        "borough_code",
+        "boroid",
+        "block",
+        "lot",
+        "bin",
+        "housenumber",
+        "streetname",
+        "countedrentalunits",
+        "countedhomeownershipunits",
+        "allcountedunits",
+        "totalbuildingunits",
+        "basesquarefootage",
+        "stories",
+        "bbl",
+        "community_board_cb",
+        "council_district",
+        "census_tract",
+        "nta",
+        "latitude",
+        "longitude",
+        "postcode"
+      ],
+      "dataset_id": "hu6m-9cfi",
+      "description": "Local Law 44 - Building",
+      "downloaded_at": "2026-11-12T07:52:26.163234+00:00",
+      "file": "ll44_buildings.csv",
+      "landing_url": "https://data.cityofnewyork.us/d/hu6m-9cfi",
+      "portal_cached_row_count": 3231,
+      "portal_name": "Local Law 44 - Building",
+      "portal_rows_updated_at": "2025-11-17T21:55:13+00:00",
+      "seconds": 0.3,
+      "sha256": "dadb30674e82393cd882b2b73d750c7d20b31ef7ac86f9af5d8f24ebbe68373f",
+      "url": "https://data.cityofnewyork.us/api/v3/views/hu6m-9cfi/export.csv"
+    },
+    "rentstab": {
+      "bytes": 24718961,
+      "description": "Rent-stabilized unit counts from DOF tax statements (nycdb rentstab_v2)",
+      "downloaded_at": "2026-11-12T07:52:21.668674+00:00",
+      "file": "rentstab.csv",
+      "landing_url": "https://github.com/nycdb/nycdb/wiki/Dataset:-Rent-Stabilized-Buildings",
+      "seconds": 4.3,
+      "sha256": "0fb30a563f9318507169db01456260fa13fa73ffeb66b63ed81cfb304409925d",
+      "source_last_modified": "Tue, 10 Feb 2026 14:58:24 GMT",
+      "url": "https://s3.amazonaws.com/justfix-data/rentstab_counts_from_doffer_2024.csv"
+    }
+  }
+}
