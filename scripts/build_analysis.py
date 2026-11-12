@@ -1613,7 +1613,7 @@ def main() -> None:
         "In the pooled row, lots and residential units are summed over the years (lot-years and unit-years).",
     ])
     report = "\n\n".join([intro, *sections]) + "\n"
-    if "—" in report or "–" in report:
+    if chr(0x2014) in report or chr(0x2013) in report:
         ctx.errors.append("report contains a dash character that the house style forbids")
     paths.report(args.snapshot, "analysis").write_text(report)
 
