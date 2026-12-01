@@ -1,3 +1,5 @@
 node_modules/
 dist/
 *.tsbuildinfo
+# The root .gitignore drops every data/ folder; the site data files are generated and committed.
+!src/data/

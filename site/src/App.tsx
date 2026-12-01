@@ -1,10 +1,8 @@
 import { useEffect, useState } from "react";
-import SearchPage from "./pages/SearchPage";
+import Story from "./story/Story";
 import BuildingPage from "./pages/BuildingPage";
-import AreasPage from "./pages/AreasPage";
-import AboutPage from "./pages/AboutPage";
 
-// Hash routes: #/ search, #/building/<bbl>, #/areas, #/about. Works on static hosting.
+// Hash routes: the story at #/ (and its #section anchors), the full record at #/building/<bbl>.
 function useHash(): string {
   const [hash, setHash] = useState(window.location.hash);
   useEffect(() => {
@@ -12,30 +10,24 @@ function useHash(): string {
     window.addEventListener("hashchange", onChange);
     return () => window.removeEventListener("hashchange", onChange);
   }, []);
-  return hash.replace(/^#/, "") || "/";
+  return hash.replace(/^#/, "");
 }
 
 export default function App() {
-  const path = useHash();
-  const building = path.match(/^\/building\/(\d{10})$/);
-
-  let page;
-  if (building) page = <BuildingPage bbl={building[1]} />;
-  else if (path === "/areas") page = <AreasPage />;
-  else if (path === "/about") page = <AboutPage />;
-  else page = <SearchPage />;
+  const building = useHash().match(/^\/building\/(\d{10})$/);
 
   return (
     <>
-      <header>
-        <a className="brand" href="#/">NYC Rental Evidence Card</a>
+      <header className="bar">
+        <a className="logo" href="#/">Evidence Card <span>NYC</span></a>
         <nav>
-          <a href="#/">Search</a>
-          <a href="#/areas">Areas</a>
-          <a href="#/about">About the data</a>
+          <a href="#traps">The traps</a>
+          <a href="#unreported">Unreported</a>
+          <a href="#explore">Explore</a>
+          <a href="#behind">How it's built</a>
         </nav>
       </header>
-      <main>{page}</main>
+      {building ? <main className="record"><BuildingPage bbl={building[1]} /></main> : <Story />}
     </>
   );
 }

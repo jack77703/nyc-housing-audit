@@ -1,0 +1,65 @@
+{
+  "snapshot": "2026-11-09",
+  "first_year": 2020,
+  "last_year": 2025,
+  "traps": {
+    "size": 36.467604,
+    "confirmed": 31.162412,
+    "stale": 56.72152,
+    "names": 18.02677207140439
+  },
+  "ranked_building_years": 1026371,
+  "reporting": {
+    "all": 37.486019,
+    "boroughs": [
+      {
+        "name": "Bronx",
+        "pct": 46.638143,
+        "n": 396
+      },
+      {
+        "name": "Brooklyn",
+        "pct": 37.835218,
+        "n": 352
+      },
+      {
+        "name": "Manhattan",
+        "pct": 31.002805,
+        "n": 302
+      },
+      {
+        "name": "Queens",
+        "pct": 27.737673,
+        "n": 124
+      }
+    ]
+  },
+  "records": {
+    "complaint_problems": 16452312,
+    "violations": 11377456,
+    "building_years": 1026371,
+    "gold_rows": 4595719
+  },
+  "proof": {
+    "spot_checks": 25,
+    "spot_matches": 25,
+    "invariant_errors": 0
+  },
+  "buildings": {
+    "year": 2025,
+    "ranked_lots": 172312,
+    "top_size": 17232,
+    "cutoffs": {
+      "count": 5.0,
+      "rate": 33.333333333333336,
+      "confirmed": 4.0,
+      "open": 100.0
+    },
+    "evidence_counts": {
+      "agree": 27137,
+      "none": 116368,
+      "disagree": 28807
+    },
+    "lots_without_coordinates": 175
+  }
+}
