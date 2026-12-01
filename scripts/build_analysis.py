@@ -351,9 +351,9 @@ def sec_outcomes(ctx: Ctx) -> str:
         f"with the tenant, without an inspection finding."
     )
     return "\n\n".join([
-        "## 1. Complaint outcomes (lead finding)",
+        "## 1. Complaint outcomes",
         "A complaint can list several problems (for example no heat and a leak). Each problem gets its own "
-        "outcome text from HPD, which this audit sorts into six groups. This is the lead finding because it "
+        "outcome text from HPD, which this audit sorts into six groups. This comes first among the detailed sections because it "
         "uses only what HPD recorded about each complaint: it does not assume that complaints and violations "
         "are two independent measurements of the same building.",
         f"**By year received** (all residential lots, {ctx.first} to {ctx.last})",
@@ -1493,6 +1493,233 @@ def sec_contacts(ctx: Ctx) -> str:
     ])
 
 
+# --- Lead section: how much the picture changes -----------------------------------------------
+
+TOP_SHARE = 0.10
+# (id, check, obvious reading, corrected reading, obvious column, corrected column)
+PICTURE_CHECKS = [
+    ("size_complaints", "Building size", "Number of complaints", "Complaints per 100 units", "complaints", "complaint_rate"),
+    ("size_violations", "Building size", "Number of severe violations", "Severe violations per 100 units",
+     "viol_bc", "severe_violation_rate"),
+    ("size_peer", "Building size", "Number of complaints",
+     "Complaint percentile among similar buildings (borough, size band, tenure)", "complaints", "complaint_pct"),
+    ("confirmed", "Inspector confirmation", "Complaint problems per 100 units",
+     "Problems confirmed by a violation, per 100 units", "problem_rate", "confirmed_rate"),
+    ("stale", "Old unclosed records", "Open severe violations per 100 units",
+     "Same, inspected in the analysis period only", "open_severe_prevalence", "open_severe_prevalence_in_period"),
+]
+
+
+def sec_picture(ctx: Ctx) -> str:
+    """Top 10% of ranked building-years under the obvious reading against the corrected one.
+
+    Needs contact_lots and corp_keys, so it runs after sec_contacts although it leads the report.
+    """
+    arr = ctx.arrays("""
+        SELECT m.year, m.units_pluto, m.complaints, m.complaint_rate, m.complaint_pct, m.viol_bc, m.severe_violation_rate,
+               m.open_severe_prevalence, m.open_severe_prevalence_in_period,
+               100.0 * g.problems / m.units_pluto AS problem_rate,
+               100.0 * (g.problems_violation_issued + g.problems_prior_violation) / m.units_pluto AS confirmed_rate
+        FROM metrics m JOIN gold g USING (year, bbl)
+        WHERE m.peer_tenure IS NOT NULL ORDER BY m.year, m.bbl""")
+    year, units = arr["year"], arr["units_pluto"]
+    last = year == ctx.last
+    results, table = {}, []
+    for key, check, obvious, corrected, col_a, col_b in PICTURE_CHECKS:
+        pooled = A.top_set_change(arr[col_a], arr[col_b], year, TOP_SHARE)
+        latest = A.top_set_change(arr[col_a][last], arr[col_b][last], year[last], TOP_SHARE)
+        a, b = A.top_set(arr[col_a], year, TOP_SHARE), A.top_set(arr[col_b], year, TOP_SHARE)
+        groups = {"dropped": a & ~b, "entered": b & ~a, "in_both": a & b}
+        median_units = {k: float(np.median(units[m])) if m.any() else None for k, m in groups.items()}
+        results[key] = {"check": check, "obvious": obvious, "corrected": corrected, "pooled": pooled,
+                        str(ctx.last): latest, "median_units": median_units}
+        table.append([check, obvious, corrected, A.fmt_int(pooled["top_obvious"]), A.fmt_int(pooled["dropped"]),
+                      A.fmt_pct(pooled["dropped_pct"]), A.fmt_pct(latest["dropped_pct"]), A.fmt_pct(pooled["entered_pct"])])
+    # Share of small lots (3 to 5 units) in each top group, against their share of all ranked rows.
+    small = units <= 5
+    tops = {"All ranked building-years": np.ones(len(units), dtype=bool),
+            "Top group by number of complaints": A.top_set(arr["complaints"], year, TOP_SHARE),
+            "Top group by complaints per 100 units": A.top_set(arr["complaint_rate"], year, TOP_SHARE),
+            "Top group by complaint percentile among similar buildings": A.top_set(arr["complaint_pct"], year, TOP_SHARE)}
+    small_rows = [{"group": k, "building_years": int(m.sum()), "median_units": float(np.median(units[m])),
+                   "pct_3_to_5_units": 100.0 * float(small[m].mean())} for k, m in tops.items()]
+    # Granularity of the rate in small lots: one complaint in a 3 to 5 unit lot is 20 to 33 per 100.
+    small_any = small & (arr["complaints"] > 0)
+    small_one = small & (arr["complaints"] == 1)
+    rate_top = tops["Top group by complaints per 100 units"]
+    granularity = {
+        "small_lots_with_a_complaint": int(small_any.sum()),
+        "pct_of_those_in_rate_top_group": 100.0 * float(rate_top[small_any].mean()),
+        "small_lots_with_exactly_one_complaint": int(small_one.sum()),
+        "pct_of_those_in_rate_top_group_one_complaint": 100.0 * float(rate_top[small_one].mean()),
+        "pct_of_rate_top_group_that_is_one_complaint_small_lot": 100.0 * float(small_one[rate_top].mean()),
+    }
+    for key, r in results.items():
+        p = r["pooled"]
+        ctx.check(f"picture_{key}_sets_add_up",
+                  p["in_both"] + p["dropped"] == p["top_obvious"] and p["in_both"] + p["entered"] == p["top_corrected"]
+                  and 0 < p["top_obvious"] <= p["rows"],
+                  {k: p[k] for k in ("rows", "top_obvious", "top_corrected", "in_both", "dropped", "entered")})
+
+    # Registered names: what a name lookup misses when the same name is written another way.
+    # Two baselines: the name exactly as typed on the form, and the site's lookup key
+    # (normalize_name: case and punctuation ignored), each against the suffix-merged key.
+    raw_names = [r[0] for r in ctx.q("SELECT corp FROM corp_keys WHERE norm <> '' ORDER BY corp")]
+    ctx.con.execute("CREATE TABLE corp_site_keys (corp VARCHAR, site_key VARCHAR)")
+    ctx.con.executemany("INSERT INTO corp_site_keys VALUES (?, ?)", [(n, A.normalize_name(n)) for n in raw_names])
+    ctx.con.execute("""
+        CREATE TABLE name_lots AS
+        SELECT DISTINCT c.corp, s.site_key, k.norm, c.bbl
+        FROM contact_lots c JOIN corp_keys k USING (corp) JOIN corp_site_keys s USING (corp)
+        WHERE c.bbl IS NOT NULL AND k.norm <> ''""")
+    names = {}
+    for label, col in (("as_typed", "corp"), ("site_lookup_key", "site_key")):
+        names[label] = ctx.qd(f"""
+            WITH exact AS (SELECT {col} AS name, any_value(norm) AS norm, count(DISTINCT bbl) AS lots FROM name_lots GROUP BY 1),
+                 merged AS (SELECT norm, count(DISTINCT bbl) AS lots FROM name_lots GROUP BY 1),
+                 per_lot AS (SELECT n.bbl, max(m.lots - e.lots) AS missed
+                             FROM name_lots n JOIN exact e ON e.name = n.{col} JOIN merged m ON m.norm = n.norm GROUP BY 1),
+                 portfolio AS (SELECT m.norm, m.lots AS merged_lots, max(e.lots) AS best_exact_lots
+                               FROM merged m JOIN exact e USING (norm) GROUP BY 1, 2)
+            SELECT (SELECT count(*) FROM exact) AS distinct_names,
+                   (SELECT count(*) FROM per_lot) AS lots_with_corporation_name,
+                   (SELECT count(*) FROM per_lot WHERE missed > 0) AS lots_where_lookup_misses_lots,
+                   (SELECT count(*) FROM portfolio WHERE merged_lots >= 10) AS names_with_10_or_more_lots,
+                   (SELECT count(*) FROM portfolio WHERE merged_lots >= 10 AND best_exact_lots < merged_lots) AS of_which_split,
+                   (SELECT median(100.0 * (merged_lots - best_exact_lots) / merged_lots) FROM portfolio
+                    WHERE merged_lots >= 10 AND best_exact_lots < merged_lots) AS median_pct_missed_by_best_spelling,
+                   (SELECT count(*) FROM portfolio WHERE merged_lots >= 10 AND best_exact_lots < 10) AS of_which_no_spelling_reaches_10""")[0]
+    typed, site = names["as_typed"], names["site_lookup_key"]
+    ctx.check("picture_name_counts_consistent",
+              all(0 <= n["lots_where_lookup_misses_lots"] <= n["lots_with_corporation_name"]
+                  and n["of_which_split"] <= n["names_with_10_or_more_lots"] for n in names.values())
+              and site["lots_where_lookup_misses_lots"] <= typed["lots_where_lookup_misses_lots"]
+              and site["distinct_names"] <= typed["distinct_names"], names)
+    ctx.out["picture_change"] = {"top_share": TOP_SHARE, "ranked_building_years": len(year), "checks": results,
+                                 "small_lot_share": small_rows, "rate_granularity_small_lots": granularity,
+                                 "registered_names": names}
+
+    size, conf, stale = results["size_complaints"], results["confirmed"], results["stale"]
+    def share(n: dict, part: str, whole: str) -> float:
+        return 100.0 * n[part] / n[whole]
+
+    miss_pct = share(site, "lots_where_lookup_misses_lots", "lots_with_corporation_name")
+    top = f"top {TOP_SHARE:.0%}"
+    ctx.key_findings.insert(0,
+        f"The list of buildings that look worst depends on how the record is read. Of the building-years in the "
+        f"citywide {top} by number of complaints, {A.fmt_pct(size['pooled']['dropped_pct'])} are no longer in the {top} "
+        f"once complaints are counted per 100 units (median size {A.fmt_int(size['median_units']['dropped'])} units, "
+        f"against {A.fmt_int(size['median_units']['entered'])} for the buildings that replace them, where one complaint is "
+        f"already 20 to 33 per 100 units); "
+        f"{A.fmt_pct(conf['pooled']['dropped_pct'])} of the {top} by complaint problems drop out when only problems "
+        f"confirmed by a violation count; {A.fmt_pct(stale['pooled']['dropped_pct'])} of the {top} by open severe "
+        f"violations drop out when records inspected before {ctx.first} are set aside; and for "
+        f"{A.fmt_pct(miss_pct)} of lots registered under a corporation name, a name lookup that ignores case and "
+        f"punctuation still misses lots registered under the same name with a different legal suffix."
+    )
+    return "\n\n".join([
+        "## How much the picture of a building changes",
+        "**Question.** The obvious way to read HPD's record is to count: the buildings with the most complaints, the "
+        "most open violations, the most lots under one name. This section tests whether that reading survives four "
+        "checks, each of which changes one thing: building size, whether an inspector confirmed the complaint, "
+        f"whether an open violation is an old record that was never closed, and whether one name is one spelling.",
+        f"Unit: {A.fmt_int(len(year))} building-years on lots with 3 or more units that are not NYCHA. The top group "
+        f"is the {top} of these in each year, citywide (ties at the cutoff are kept and a value of zero is never in "
+        "the top group). \"Dropped out\" is the share of the top group under the obvious reading that is not in the "
+        "top group under the corrected reading; \"entered\" is the share of the corrected top group that the obvious "
+        "reading did not show.",
+        A.md_table(["Check", "Obvious reading", "Corrected reading", "Top group, obvious reading", "Dropped out",
+                    "Dropped out (%)", f"Dropped out, {ctx.last} only (%)", "Entered (%)"], table, align="lllrrrrr"),
+        "**Who moves.** Median residential units of the building-years that drop out, enter, or stay:",
+        A.md_table(["Check", "Corrected reading", "Dropped out", "Entered", "In both"],
+                   [[r["check"], r["corrected"], *(A.fmt_int(r["median_units"][k]) for k in ("dropped", "entered", "in_both"))]
+                    for r in results.values()], align="llrrr"),
+        "**Registered names.** A lookup by registered corporation name returns the lots under that name. Two "
+        "lookups are compared with a merged key that also drops the legal suffix (LLC, INC, CORP and similar): the "
+        "name exactly as typed on the form, and the lookup key of the export files, which ignores case, "
+        "punctuation and spacing. This covers every lot with a corporation name in HPD's registration contacts, "
+        "not only the ranked lots above.",
+        A.md_table(["Registered corporation names", "Name as typed", "Case and punctuation ignored"], [
+            ["Distinct names", *(A.fmt_int(n["distinct_names"]) for n in (typed, site))],
+            ["Lots with at least one corporation name", *(A.fmt_int(n["lots_with_corporation_name"]) for n in (typed, site))],
+            ["of which the lookup misses lots under another spelling",
+             *(f"{A.fmt_int(n['lots_where_lookup_misses_lots'])} ({A.fmt_pct(share(n, 'lots_where_lookup_misses_lots', 'lots_with_corporation_name'))})"
+               for n in (typed, site))],
+            ["Names linked to 10 or more lots after merging", *(A.fmt_int(n["names_with_10_or_more_lots"]) for n in (typed, site))],
+            ["of which no single spelling returns all the lots",
+             *(f"{A.fmt_int(n['of_which_split'])} ({A.fmt_pct(share(n, 'of_which_split', 'names_with_10_or_more_lots'))})"
+               for n in (typed, site))],
+            ["of which no single spelling returns 10 lots", *(A.fmt_int(n["of_which_no_spelling_reaches_10"]) for n in (typed, site))],
+            ["Median share of lots missed by the most complete spelling, among split names",
+             *(A.fmt_pct(n["median_pct_missed_by_best_spelling"]) for n in (typed, site))],
+        ]),
+        "**Small buildings in each top group** (complaints, all years pooled):",
+        A.md_table(["Group", "Building-years", "Median units", "Share with 3 to 5 units"],
+                   [[r["group"], A.fmt_int(r["building_years"]), A.fmt_int(r["median_units"]), A.fmt_pct(r["pct_3_to_5_units"])]
+                    for r in small_rows], align="lrrr"),
+        f"**Reading.** The obvious reading does not survive any of the four checks. Counting complaints mostly finds "
+        f"large buildings: lots with 3 to 5 units are {A.fmt_pct(small_rows[0]['pct_3_to_5_units'])} of ranked "
+        f"building-years but {A.fmt_pct(small_rows[1]['pct_3_to_5_units'])} of the top group by number of complaints, "
+        f"and {A.fmt_pct(size['pooled']['dropped_pct'])} of that group (median {A.fmt_int(size['median_units']['dropped'])} "
+        f"units) leaves once complaints are divided by units. The per-unit rate has its own distortion: one complaint "
+        f"in a lot with 3 to 5 units is already 20 to 33 per 100 units, so "
+        f"{A.fmt_pct(granularity['pct_of_those_in_rate_top_group_one_complaint'])} of small lots with exactly one "
+        f"complaint in the year are in the top group by rate, and they make up "
+        f"{A.fmt_pct(granularity['pct_of_rate_top_group_that_is_one_complaint_small_lot'])} of it. Small lots are still "
+        f"a smaller share of every top group ({A.fmt_pct(small_rows[2]['pct_3_to_5_units'])} by rate, "
+        f"{A.fmt_pct(small_rows[3]['pct_3_to_5_units'])} by percentile among similar buildings) than of all ranked "
+        f"building-years, and this record cannot say whether that is fewer problems or fewer reports. The metrics "
+        f"table therefore carries the count, the rate and a peer "
+        f"percentile and not only a rate (section 6). Requiring an inspector's confirmation removes "
+        f"{A.fmt_pct(conf['pooled']['dropped_pct'])} of the top group by complaint problems, and the buildings that "
+        f"leave are small (median {A.fmt_int(conf['median_units']['dropped'])} units against "
+        f"{A.fmt_int(conf['median_units']['entered'])} for those that enter). Setting aside records inspected before "
+        f"{ctx.first} removes {A.fmt_pct(stale['pooled']['dropped_pct'])} of the top group by open severe violations "
+        f"({A.fmt_pct(stale[str(ctx.last)]['dropped_pct'])} in {ctx.last}, when the analysis period covers more of the "
+        f"stock). A name lookup that ignores case and punctuation still misses other lots for {A.fmt_pct(miss_pct)} of "
+        f"lots registered under a corporation name. The later sections give the detail behind each row: sections 1 "
+        "and 3 for confirmation, section 5 for old records, section 6 for peer groups, section 7 for counting "
+        "choices and section 10 for names.",
+        not_shown(
+            "The corrected reading is not the true condition of a building, and no reading here is the right "
+            "one: each trades one distortion for another. Per-unit rates are unstable for small buildings, so "
+            "part of the small buildings that enter the top group are there by chance. A complaint that no violation confirmed can still be real: the "
+            "inspector may not have got in, or the heat may have come back (sections 1 and 3). An old open record "
+            "can still be a present hazard. Merging spellings can join two different companies with similar "
+            "names, and a registered name can be a managing agent, so a merged list is still not an owner's "
+            "portfolio. None of the four checks adds tenants who never complained (section 9)."
+        ),
+    ])
+
+
+def sec_prior_work(ctx: Ctx) -> str:
+    return "\n\n".join([
+        "## Closest prior work and what this audit adds",
+        A.md_table(["Prior work", "What it already does", "What this audit does and does not add"], [
+            ["Boxer, Hong, Kontokosta and Neill, \"Estimating reporting bias in 311 complaint data\", Annals of "
+             "Applied Statistics 19(2), 2025, pages 1691 to 1713, doi:10.1214/24-AOAS2003",
+             "Models underreporting of heat and hot water problems in NYC 311 data with a latent variable model: the "
+             "chance of a problem given building characteristics and the chance of a report given who lives there.",
+             "No new claim about underreporting and no model of it. Section 9 only reads the reporting gap off the "
+             "Housing and Vacancy Survey (who called 311 after a heating breakdown) and uses the survey as an "
+             "outside check at area level."],
+            ["JustFix, Who Owns What (whoownswhat.justfix.org)",
+             "Builds landlord portfolios by linking HPD registrations that share contact names and business "
+             "addresses, and shows complaint and violation counts per building.",
+             "No portfolios. The first section and section 10 measure what a plain name lookup misses and state "
+             "why a registered name is not an owner. Counts are also given per 100 units and against similar "
+             "buildings."],
+            ["HPD Online (hpdonline.nyc.gov)", "The official list of complaints, violations and registrations per building.",
+             "Aggregation per lot and year, unit denominators matched by year, and outcome groups for HPD's "
+             "closing texts."],
+        ], align="lll"),
+        "**What is added.** A reproducible sensitivity audit: how far the group of buildings that look worst moves "
+        "under each reading of the same record (first section), with the processing rules tested, every dropped "
+        "record counted, and each snapshot checksummed. It is not a measurement of the true condition of any "
+        "building, and a newer year of the same data would not change that.",
+    ])
+
+
 # --- Methods, limitations and assembly --------------------------------------------------------
 
 def sec_methods(ctx: Ctx, head: dict) -> str:
@@ -1594,13 +1821,18 @@ def main() -> None:
     for build in (sec_outcomes, sec_agreement, sec_heat, sec_tenure, lambda c: sec_open_stock(c, head), sec_peers,
                   lambda c: sec_sensitivity(c, head), sec_aep, sec_survey, sec_contacts):
         sections.append(build(ctx))
+    sections.insert(0, sec_picture(ctx))
+    sections.insert(1, sec_prior_work(ctx))
     sections += [sec_methods(ctx, head), sec_limitations(ctx)]
 
     intro = "\n\n".join([
         f"# NYC housing complaints and violations, {first} to {last}: analysis report",
         f"Snapshot {args.snapshot}. This file is generated by `scripts/build_analysis.py`; do not edit it by hand. "
-        "It describes what HPD's complaint and violation records show per tax lot and year, how far the two "
-        "sources agree, and how the record compares with an independent household survey.",
+        "The question: how much does the picture of a building change once the record is read with care, that "
+        "is, after accounting for building size, for whether an inspector confirmed the complaint, for open "
+        "violations that are old records never closed, and for names that are spelled more than one way? The "
+        "first section answers it. The numbered sections give the detail per tax lot and year, how far "
+        "complaints and violations agree, and how the record compares with an independent household survey.",
         "## Key findings",
         "\n".join(f"{i}. {text}" for i, text in enumerate(ctx.key_findings, 1)),
         "**Headline rates per 100 residential units, all residential lots**",

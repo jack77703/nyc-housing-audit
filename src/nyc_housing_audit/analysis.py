@@ -284,6 +284,43 @@ def concordant_pairs(a: list[float], b: list[float], a_lo: list[float], a_hi: li
     return {"pairs_clearly_ordered": used, "concordant": int(same)}
 
 
+# --- Top group under two readings of the same record ------------------------------------------
+
+def top_set(values, groups, share: float = 0.10) -> np.ndarray:
+    """Mask of the top `share` of each group: values at or above the group's k-th largest value,
+    where k = ceil(share * group size).
+
+    Ties at the cutoff are all kept, so the set can be larger than the share. A value of zero is
+    never in the top set, in line with the percentile rule that an empty record is never high.
+    """
+    v = np.asarray(values, dtype=float)
+    g = np.asarray(groups)
+    mask = np.zeros(len(v), dtype=bool)
+    for key in np.unique(g):
+        idx = np.flatnonzero(g == key)
+        k = math.ceil(share * len(idx))
+        cutoff = np.partition(v[idx], len(idx) - k)[len(idx) - k]
+        mask[idx] = (v[idx] >= cutoff) & (v[idx] > 0)
+    return mask
+
+
+def top_set_change(obvious, corrected, groups, share: float = 0.10) -> dict:
+    """How far the top group moves when one reading of the record replaces another.
+
+    `obvious` and `corrected` are two measures of the same rows. `dropped` counts rows in the top
+    set of the obvious reading that are not in the top set of the corrected one, `entered` the
+    reverse.
+    """
+    a, b = top_set(obvious, groups, share), top_set(corrected, groups, share)
+    n_a, n_b, both = int(a.sum()), int(b.sum()), int((a & b).sum())
+    return {
+        "rows": len(a), "top_obvious": n_a, "top_corrected": n_b, "in_both": both,
+        "dropped": n_a - both, "entered": n_b - both,
+        "dropped_pct": 100.0 * (n_a - both) / n_a if n_a else None,
+        "entered_pct": 100.0 * (n_b - both) / n_b if n_b else None,
+    }
+
+
 # --- Registration contact names ---------------------------------------------------------------
 
 _ENTITY_SUFFIXES = {"LLC", "INC", "INCORPORATED", "CORP", "CORPORATION", "CO", "COMPANY", "LP", "LLP", "LTD", "LIMITED"}

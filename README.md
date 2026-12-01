@@ -55,6 +55,7 @@ Run each with `uv run python scripts/<name>.py --snapshot <date>`.
 | `profile_supplementary.py` | Profiles the supplementary sources |
 | `build_gold.py` | Spark build of silver, rejects and gold, with reconciliation invariants |
 | `build_analysis.py` | DuckDB metrics table, analysis report, figures and invariants |
+| `spot_check.py` | Recounts a seeded sample of 25 lots record by record against the live portal and writes `reports/spot_check_<snapshot>.md` (needs network) |
 | `export_site.py` | Writes `export/<snapshot>/` and `docs/data_dictionary.md`, failing on any broken invariant |
 | `benchmark.py` | Rebuilds silver and gold in Spark, pandas and DuckDB and compares time and memory (10 to 15 minutes) |
 
@@ -74,7 +75,7 @@ Committed, in `manifests/` (named `<snapshot>.<kind>.json`):
 | `<snapshot>.analysis.json` | Headline numbers and analysis invariants |
 | `<snapshot>.benchmark.json` | Spark versus pandas versus DuckDB timings |
 
-Reports in `reports/` are generated and must not be edited by hand: `analysis_<snapshot>.md` (findings, methods, limitations), `benchmark_<snapshot>.md`, `profile_<snapshot>.md`, and `figures/*_<snapshot>.png`. The export files carry their own manifest, `export/<snapshot>/export_manifest.json` (PLUTO release per year, row counts, columns, SHA-256 and size per file, git commit).
+Reports in `reports/` are generated and must not be edited by hand: `analysis_<snapshot>.md` (the question, findings, methods, limitations), `spot_check_<snapshot>.md` (generated, except its last column, which is filled in by hand from HPD Online), `benchmark_<snapshot>.md`, `profile_<snapshot>.md`, and `figures/*_<snapshot>.png`. The export files carry their own manifest, `export/<snapshot>/export_manifest.json` (PLUTO release per year, row counts, columns, SHA-256 and size per file, git commit).
 
 ## Refreshing the data with a new snapshot
 

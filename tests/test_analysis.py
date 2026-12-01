@@ -166,6 +166,28 @@ def test_concordant_pairs_skips_overlapping_intervals():
     assert A.concordant_pairs(a, [1, 2, 0], lo, hi) == {"pairs_clearly_ordered": 2, "concordant": 1}
 
 
+def test_top_set_keeps_ties_and_never_zero():
+    # Group of 10, top 20% means k = 2; the cutoff value 5 is tied three ways, all kept.
+    values = [9, 5, 5, 5, 1, 0, 0, 0, 0, 0]
+    assert A.top_set(values, [1] * 10, 0.20).tolist() == [True, True, True, True] + [False] * 6
+    # A group where the cutoff falls on zero keeps only the positive values.
+    assert A.top_set([3, 0, 0, 0], [1] * 4, 0.50).tolist() == [True, False, False, False]
+    # Groups are cut separately: each year keeps its own top row.
+    assert A.top_set([1, 2, 30, 40], [2020, 2020, 2021, 2021], 0.50).tolist() == [False, True, False, True]
+
+
+def test_top_set_change_counts_dropped_and_entered():
+    # Four buildings in one year; raw counts favor the big one, rates favor the small one.
+    counts, rates = [50, 10, 4, 0], [5.0, 10.0, 40.0, 0.0]
+    r = A.top_set_change(counts, rates, [2025] * 4, share=0.25)
+    assert (r["top_obvious"], r["top_corrected"], r["in_both"], r["dropped"], r["entered"]) == (1, 1, 0, 1, 1)
+    assert r["dropped_pct"] == 100.0 and r["entered_pct"] == 100.0
+    same = A.top_set_change(rates, rates, [2025] * 4, share=0.25)
+    assert same["dropped"] == 0 and same["dropped_pct"] == 0.0
+    empty = A.top_set_change([0, 0], [0, 0], [1, 1])
+    assert empty["top_obvious"] == 0 and empty["dropped_pct"] is None
+
+
 def test_name_normalization():
     assert A.normalize_corp_name("123 Main St. L.L.C.") == "123 MAIN ST"
     assert A.normalize_corp_name("123 MAIN ST LLC") == "123 MAIN ST"

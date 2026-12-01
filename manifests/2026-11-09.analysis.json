@@ -136,6 +136,7 @@
     }
   },
   "key_findings": [
+    "The list of buildings that look worst depends on how the record is read. Of the building-years in the citywide top 10% by number of complaints, 36.5% are no longer in the top 10% once complaints are counted per 100 units (median size 56 units, against 3 for the buildings that replace them, where one complaint is already 20 to 33 per 100 units); 31.2% of the top 10% by complaint problems drop out when only problems confirmed by a violation count; 56.7% of the top 10% by open severe violations drop out when records inspected before 2020 are set aside; and for 18.0% of lots registered under a corporation name, a name lookup that ignores case and punctuation still misses lots registered under the same name with a different legal suffix.",
     "Of 4,189,527 complaint problems received in 2020 to 2025, 18.5% ended with a violation issued and 1.1% with a violation already on record, while 19.2% ended because the inspector could not get in and 28.2% were closed as resolved after contact with the tenant, without an inspection finding.",
     "Complaint rate and severe violation rate rank buildings similarly (Spearman 0.74, 95% interval 0.74 to 0.75, 1,026,371 building-years), but the figure falls to 0.46 among building-years with any activity, and most inspections are triggered by complaints, so the agreement is partly mechanical.",
     "7.8% of building-years with a severe violation had no complaint that year, and 8.6% of building-years with 5 or more complaints had no severe violation.",
@@ -2906,6 +2907,215 @@
       }
     ]
   },
+  "picture_change": {
+    "top_share": 0.1,
+    "ranked_building_years": 1026371,
+    "checks": {
+      "size_complaints": {
+        "check": "Building size",
+        "obvious": "Number of complaints",
+        "corrected": "Complaints per 100 units",
+        "pooled": {
+          "rows": 1026371,
+          "top_obvious": 112360,
+          "top_corrected": 109155,
+          "in_both": 71385,
+          "dropped": 40975,
+          "entered": 37770,
+          "dropped_pct": 36.467604,
+          "entered_pct": 34.602171
+        },
+        "2025": {
+          "rows": 172312,
+          "top_obvious": 17787,
+          "top_corrected": 19660,
+          "in_both": 11827,
+          "dropped": 5960,
+          "entered": 7833,
+          "dropped_pct": 33.507618,
+          "entered_pct": 39.842319
+        },
+        "median_units": {
+          "dropped": 56.0,
+          "entered": 3.0,
+          "in_both": 16.0
+        }
+      },
+      "size_violations": {
+        "check": "Building size",
+        "obvious": "Number of severe violations",
+        "corrected": "Severe violations per 100 units",
+        "pooled": {
+          "rows": 1026371,
+          "top_obvious": 108162,
+          "top_corrected": 103864,
+          "in_both": 85803,
+          "dropped": 22359,
+          "entered": 18061,
+          "dropped_pct": 20.67177,
+          "entered_pct": 17.389086
+        },
+        "2025": {
+          "rows": 172312,
+          "top_obvious": 17411,
+          "top_corrected": 17784,
+          "in_both": 13618,
+          "dropped": 3793,
+          "entered": 4166,
+          "dropped_pct": 21.785078,
+          "entered_pct": 23.425551
+        },
+        "median_units": {
+          "dropped": 64.0,
+          "entered": 4.0,
+          "in_both": 16.0
+        }
+      },
+      "size_peer": {
+        "check": "Building size",
+        "obvious": "Number of complaints",
+        "corrected": "Complaint percentile among similar buildings (borough, size band, tenure)",
+        "pooled": {
+          "rows": 1026371,
+          "top_obvious": 112360,
+          "top_corrected": 102717,
+          "in_both": 56900,
+          "dropped": 55460,
+          "entered": 45817,
+          "dropped_pct": 49.359203,
+          "entered_pct": 44.60508
+        },
+        "2025": {
+          "rows": 172312,
+          "top_obvious": 17787,
+          "top_corrected": 17232,
+          "in_both": 8429,
+          "dropped": 9358,
+          "entered": 8803,
+          "dropped_pct": 52.611458,
+          "entered_pct": 51.08519
+        },
+        "median_units": {
+          "dropped": 45.0,
+          "entered": 4.0,
+          "in_both": 12.0
+        }
+      },
+      "confirmed": {
+        "check": "Inspector confirmation",
+        "obvious": "Complaint problems per 100 units",
+        "corrected": "Problems confirmed by a violation, per 100 units",
+        "pooled": {
+          "rows": 1026371,
+          "top_obvious": 104395,
+          "top_corrected": 100567,
+          "in_both": 71863,
+          "dropped": 32532,
+          "entered": 28704,
+          "dropped_pct": 31.162412,
+          "entered_pct": 28.542166
+        },
+        "2025": {
+          "rows": 172312,
+          "top_obvious": 18334,
+          "top_corrected": 17322,
+          "in_both": 12860,
+          "dropped": 5474,
+          "entered": 4462,
+          "dropped_pct": 29.857096,
+          "entered_pct": 25.75915
+        },
+        "median_units": {
+          "dropped": 5.0,
+          "entered": 32.0,
+          "in_both": 15.0
+        }
+      },
+      "stale": {
+        "check": "Old unclosed records",
+        "obvious": "Open severe violations per 100 units",
+        "corrected": "Same, inspected in the analysis period only",
+        "pooled": {
+          "rows": 1026371,
+          "top_obvious": 105311,
+          "top_corrected": 103196,
+          "in_both": 45577,
+          "dropped": 59734,
+          "entered": 57619,
+          "dropped_pct": 56.72152,
+          "entered_pct": 55.834528
+        },
+        "2025": {
+          "rows": 172312,
+          "top_obvious": 18048,
+          "top_corrected": 17238,
+          "in_both": 9810,
+          "dropped": 8238,
+          "entered": 7428,
+          "dropped_pct": 45.644947,
+          "entered_pct": 43.090846
+        },
+        "median_units": {
+          "dropped": 4.0,
+          "entered": 13.0,
+          "in_both": 6.0
+        }
+      }
+    },
+    "small_lot_share": [
+      {
+        "group": "All ranked building-years",
+        "building_years": 1026371,
+        "median_units": 4.0,
+        "pct_3_to_5_units": 61.245592
+      },
+      {
+        "group": "Top group by number of complaints",
+        "building_years": 112360,
+        "median_units": 27.0,
+        "pct_3_to_5_units": 10.258989
+      },
+      {
+        "group": "Top group by complaints per 100 units",
+        "building_years": 109155,
+        "median_units": 7.0,
+        "pct_3_to_5_units": 37.520956
+      },
+      {
+        "group": "Top group by complaint percentile among similar buildings",
+        "building_years": 102717,
+        "median_units": 6.0,
+        "pct_3_to_5_units": 46.261086
+      }
+    ],
+    "rate_granularity_small_lots": {
+      "small_lots_with_a_complaint": 49286,
+      "pct_of_those_in_rate_top_group": 83.098649,
+      "small_lots_with_exactly_one_complaint": 24808,
+      "pct_of_those_in_rate_top_group_one_complaint": 66.422122,
+      "pct_of_rate_top_group_that_is_one_complaint_small_lot": 15.095964
+    },
+    "registered_names": {
+      "as_typed": {
+        "distinct_names": 112046,
+        "lots_with_corporation_name": 109293,
+        "lots_where_lookup_misses_lots": 34230,
+        "names_with_10_or_more_lots": 1026,
+        "of_which_split": 730,
+        "median_pct_missed_by_best_spelling": 27.272727,
+        "of_which_no_spelling_reaches_10": 177
+      },
+      "site_lookup_key": {
+        "distinct_names": 105763,
+        "lots_with_corporation_name": 109293,
+        "lots_where_lookup_misses_lots": 19702,
+        "names_with_10_or_more_lots": 1026,
+        "of_which_split": 417,
+        "median_pct_missed_by_best_spelling": 13.333333,
+        "of_which_no_spelling_reaches_10": 59
+      }
+    }
+  },
   "invariants": {
     "metrics_one_row_per_year_bbl": {
       "ok": true,
@@ -2987,6 +3197,84 @@
       "detail": {
         "comparisons": 24,
         "mismatches": []
+      }
+    },
+    "picture_size_complaints_sets_add_up": {
+      "ok": true,
+      "detail": {
+        "rows": 1026371,
+        "top_obvious": 112360,
+        "top_corrected": 109155,
+        "in_both": 71385,
+        "dropped": 40975,
+        "entered": 37770
+      }
+    },
+    "picture_size_violations_sets_add_up": {
+      "ok": true,
+      "detail": {
+        "rows": 1026371,
+        "top_obvious": 108162,
+        "top_corrected": 103864,
+        "in_both": 85803,
+        "dropped": 22359,
+        "entered": 18061
+      }
+    },
+    "picture_size_peer_sets_add_up": {
+      "ok": true,
+      "detail": {
+        "rows": 1026371,
+        "top_obvious": 112360,
+        "top_corrected": 102717,
+        "in_both": 56900,
+        "dropped": 55460,
+        "entered": 45817
+      }
+    },
+    "picture_confirmed_sets_add_up": {
+      "ok": true,
+      "detail": {
+        "rows": 1026371,
+        "top_obvious": 104395,
+        "top_corrected": 100567,
+        "in_both": 71863,
+        "dropped": 32532,
+        "entered": 28704
+      }
+    },
+    "picture_stale_sets_add_up": {
+      "ok": true,
+      "detail": {
+        "rows": 1026371,
+        "top_obvious": 105311,
+        "top_corrected": 103196,
+        "in_both": 45577,
+        "dropped": 59734,
+        "entered": 57619
+      }
+    },
+    "picture_name_counts_consistent": {
+      "ok": true,
+      "detail": {
+        "as_typed": {
+          "distinct_names": 112046,
+          "lots_with_corporation_name": 109293,
+          "lots_where_lookup_misses_lots": 34230,
+          "names_with_10_or_more_lots": 1026,
+          "of_which_split": 730,
+          "median_pct_missed_by_best_spelling": 27.272727,
+          "of_which_no_spelling_reaches_10": 177
+        },
+        "site_lookup_key": {
+          "distinct_names": 105763,
+          "lots_with_corporation_name": 109293,
+          "lots_where_lookup_misses_lots": 19702,
+          "names_with_10_or_more_lots": 1026,
+          "of_which_split": 417,
+          "median_pct_missed_by_best_spelling": 13.333333,
+          "of_which_no_spelling_reaches_10": 59
+        }
       }
     }
   },

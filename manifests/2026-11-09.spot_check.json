@@ -1,0 +1,512 @@
+{
+  "snapshot": "2026-11-09",
+  "year": 2024,
+  "seed": 20261109,
+  "verdicts": {
+    "match": 25,
+    "legitimate difference": 0,
+    "unexplained difference": 0
+  },
+  "lots": [
+    {
+      "bbl": 2037160015,
+      "borough": "BX",
+      "units_pluto": 3,
+      "complaints": 0,
+      "viol_bc": 1,
+      "stratum": "3-5",
+      "gold_matches_silver": true,
+      "live_complaints": 0,
+      "live_viol_bc_all_kinds": 1,
+      "explained": [],
+      "unexplained": {
+        "complaints_only_ours": [],
+        "complaints_only_live": [],
+        "violations_only_ours": [],
+        "violations_only_live": []
+      },
+      "unexplained_records": 0,
+      "verdict": "match"
+    },
+    {
+      "bbl": 2041680022,
+      "borough": "BX",
+      "units_pluto": 18,
+      "complaints": 5,
+      "viol_bc": 0,
+      "stratum": "6-19",
+      "gold_matches_silver": true,
+      "live_complaints": 5,
+      "live_viol_bc_all_kinds": 0,
+      "explained": [],
+      "unexplained": {
+        "complaints_only_ours": [],
+        "complaints_only_live": [],
+        "violations_only_ours": [],
+        "violations_only_live": []
+      },
+      "unexplained_records": 0,
+      "verdict": "match"
+    },
+    {
+      "bbl": 2033070053,
+      "borough": "BX",
+      "units_pluto": 38,
+      "complaints": 16,
+      "viol_bc": 26,
+      "stratum": "20-49",
+      "gold_matches_silver": true,
+      "live_complaints": 16,
+      "live_viol_bc_all_kinds": 26,
+      "explained": [],
+      "unexplained": {
+        "complaints_only_ours": [],
+        "complaints_only_live": [],
+        "violations_only_ours": [],
+        "violations_only_live": []
+      },
+      "unexplained_records": 0,
+      "verdict": "match"
+    },
+    {
+      "bbl": 2030890037,
+      "borough": "BX",
+      "units_pluto": 64,
+      "complaints": 3,
+      "viol_bc": 13,
+      "stratum": "50+",
+      "gold_matches_silver": true,
+      "live_complaints": 3,
+      "live_viol_bc_all_kinds": 13,
+      "explained": [],
+      "unexplained": {
+        "complaints_only_ours": [],
+        "complaints_only_live": [],
+        "violations_only_ours": [],
+        "violations_only_live": []
+      },
+      "unexplained_records": 0,
+      "verdict": "match"
+    },
+    {
+      "bbl": 2046460005,
+      "borough": "BX",
+      "units_pluto": 3,
+      "complaints": 0,
+      "viol_bc": 0,
+      "stratum": "empty record",
+      "gold_matches_silver": true,
+      "live_complaints": 0,
+      "live_viol_bc_all_kinds": 0,
+      "explained": [],
+      "unexplained": {
+        "complaints_only_ours": [],
+        "complaints_only_live": [],
+        "violations_only_ours": [],
+        "violations_only_live": []
+      },
+      "unexplained_records": 0,
+      "verdict": "match"
+    },
+    {
+      "bbl": 3038060008,
+      "borough": "BK",
+      "units_pluto": 3,
+      "complaints": 2,
+      "viol_bc": 25,
+      "stratum": "3-5",
+      "gold_matches_silver": true,
+      "live_complaints": 2,
+      "live_viol_bc_all_kinds": 25,
+      "explained": [],
+      "unexplained": {
+        "complaints_only_ours": [],
+        "complaints_only_live": [],
+        "violations_only_ours": [],
+        "violations_only_live": []
+      },
+      "unexplained_records": 0,
+      "verdict": "match"
+    },
+    {
+      "bbl": 3026550010,
+      "borough": "BK",
+      "units_pluto": 6,
+      "complaints": 0,
+      "viol_bc": 1,
+      "stratum": "6-19",
+      "gold_matches_silver": true,
+      "live_complaints": 0,
+      "live_viol_bc_all_kinds": 1,
+      "explained": [],
+      "unexplained": {
+        "complaints_only_ours": [],
+        "complaints_only_live": [],
+        "violations_only_ours": [],
+        "violations_only_live": []
+      },
+      "unexplained_records": 0,
+      "verdict": "match"
+    },
+    {
+      "bbl": 3015900017,
+      "borough": "BK",
+      "units_pluto": 35,
+      "complaints": 13,
+      "viol_bc": 6,
+      "stratum": "20-49",
+      "gold_matches_silver": true,
+      "live_complaints": 13,
+      "live_viol_bc_all_kinds": 6,
+      "explained": [],
+      "unexplained": {
+        "complaints_only_ours": [],
+        "complaints_only_live": [],
+        "violations_only_ours": [],
+        "violations_only_live": []
+      },
+      "unexplained_records": 0,
+      "verdict": "match"
+    },
+    {
+      "bbl": 3051850016,
+      "borough": "BK",
+      "units_pluto": 66,
+      "complaints": 34,
+      "viol_bc": 140,
+      "stratum": "50+",
+      "gold_matches_silver": true,
+      "live_complaints": 34,
+      "live_viol_bc_all_kinds": 140,
+      "explained": [],
+      "unexplained": {
+        "complaints_only_ours": [],
+        "complaints_only_live": [],
+        "violations_only_ours": [],
+        "violations_only_live": []
+      },
+      "unexplained_records": 0,
+      "verdict": "match"
+    },
+    {
+      "bbl": 3084160064,
+      "borough": "BK",
+      "units_pluto": 3,
+      "complaints": 0,
+      "viol_bc": 0,
+      "stratum": "empty record",
+      "gold_matches_silver": true,
+      "live_complaints": 0,
+      "live_viol_bc_all_kinds": 0,
+      "explained": [],
+      "unexplained": {
+        "complaints_only_ours": [],
+        "complaints_only_live": [],
+        "violations_only_ours": [],
+        "violations_only_live": []
+      },
+      "unexplained_records": 0,
+      "verdict": "match"
+    },
+    {
+      "bbl": 1012440054,
+      "borough": "MN",
+      "units_pluto": 3,
+      "complaints": 1,
+      "viol_bc": 0,
+      "stratum": "3-5",
+      "gold_matches_silver": true,
+      "live_complaints": 1,
+      "live_viol_bc_all_kinds": 0,
+      "explained": [],
+      "unexplained": {
+        "complaints_only_ours": [],
+        "complaints_only_live": [],
+        "violations_only_ours": [],
+        "violations_only_live": []
+      },
+      "unexplained_records": 0,
+      "verdict": "match"
+    },
+    {
+      "bbl": 1010430063,
+      "borough": "MN",
+      "units_pluto": 18,
+      "complaints": 3,
+      "viol_bc": 5,
+      "stratum": "6-19",
+      "gold_matches_silver": true,
+      "live_complaints": 3,
+      "live_viol_bc_all_kinds": 5,
+      "explained": [],
+      "unexplained": {
+        "complaints_only_ours": [],
+        "complaints_only_live": [],
+        "violations_only_ours": [],
+        "violations_only_live": []
+      },
+      "unexplained_records": 0,
+      "verdict": "match"
+    },
+    {
+      "bbl": 1021220052,
+      "borough": "MN",
+      "units_pluto": 39,
+      "complaints": 20,
+      "viol_bc": 31,
+      "stratum": "20-49",
+      "gold_matches_silver": true,
+      "live_complaints": 20,
+      "live_viol_bc_all_kinds": 31,
+      "explained": [],
+      "unexplained": {
+        "complaints_only_ours": [],
+        "complaints_only_live": [],
+        "violations_only_ours": [],
+        "violations_only_live": []
+      },
+      "unexplained_records": 0,
+      "verdict": "match"
+    },
+    {
+      "bbl": 1003980035,
+      "borough": "MN",
+      "units_pluto": 61,
+      "complaints": 4,
+      "viol_bc": 0,
+      "stratum": "50+",
+      "gold_matches_silver": true,
+      "live_complaints": 4,
+      "live_viol_bc_all_kinds": 0,
+      "explained": [],
+      "unexplained": {
+        "complaints_only_ours": [],
+        "complaints_only_live": [],
+        "violations_only_ours": [],
+        "violations_only_live": []
+      },
+      "unexplained_records": 0,
+      "verdict": "match"
+    },
+    {
+      "bbl": 1005250027,
+      "borough": "MN",
+      "units_pluto": 20,
+      "complaints": 0,
+      "viol_bc": 0,
+      "stratum": "empty record",
+      "gold_matches_silver": true,
+      "live_complaints": 0,
+      "live_viol_bc_all_kinds": 0,
+      "explained": [],
+      "unexplained": {
+        "complaints_only_ours": [],
+        "complaints_only_live": [],
+        "violations_only_ours": [],
+        "violations_only_live": []
+      },
+      "unexplained_records": 0,
+      "verdict": "match"
+    },
+    {
+      "bbl": 4020160077,
+      "borough": "QN",
+      "units_pluto": 3,
+      "complaints": 4,
+      "viol_bc": 8,
+      "stratum": "3-5",
+      "gold_matches_silver": true,
+      "live_complaints": 4,
+      "live_viol_bc_all_kinds": 8,
+      "explained": [],
+      "unexplained": {
+        "complaints_only_ours": [],
+        "complaints_only_live": [],
+        "violations_only_ours": [],
+        "violations_only_live": []
+      },
+      "unexplained_records": 0,
+      "verdict": "match"
+    },
+    {
+      "bbl": 4008390008,
+      "borough": "QN",
+      "units_pluto": 13,
+      "complaints": 1,
+      "viol_bc": 0,
+      "stratum": "6-19",
+      "gold_matches_silver": true,
+      "live_complaints": 1,
+      "live_viol_bc_all_kinds": 0,
+      "explained": [],
+      "unexplained": {
+        "complaints_only_ours": [],
+        "complaints_only_live": [],
+        "violations_only_ours": [],
+        "violations_only_live": []
+      },
+      "unexplained_records": 0,
+      "verdict": "match"
+    },
+    {
+      "bbl": 4006850042,
+      "borough": "QN",
+      "units_pluto": 20,
+      "complaints": 6,
+      "viol_bc": 19,
+      "stratum": "20-49",
+      "gold_matches_silver": true,
+      "live_complaints": 6,
+      "live_viol_bc_all_kinds": 19,
+      "explained": [],
+      "unexplained": {
+        "complaints_only_ours": [],
+        "complaints_only_live": [],
+        "violations_only_ours": [],
+        "violations_only_live": []
+      },
+      "unexplained_records": 0,
+      "verdict": "match"
+    },
+    {
+      "bbl": 4015250001,
+      "borough": "QN",
+      "units_pluto": 72,
+      "complaints": 1,
+      "viol_bc": 6,
+      "stratum": "50+",
+      "gold_matches_silver": true,
+      "live_complaints": 1,
+      "live_viol_bc_all_kinds": 6,
+      "explained": [],
+      "unexplained": {
+        "complaints_only_ours": [],
+        "complaints_only_live": [],
+        "violations_only_ours": [],
+        "violations_only_live": []
+      },
+      "unexplained_records": 0,
+      "verdict": "match"
+    },
+    {
+      "bbl": 4019680028,
+      "borough": "QN",
+      "units_pluto": 3,
+      "complaints": 0,
+      "viol_bc": 0,
+      "stratum": "empty record",
+      "gold_matches_silver": true,
+      "live_complaints": 0,
+      "live_viol_bc_all_kinds": 0,
+      "explained": [],
+      "unexplained": {
+        "complaints_only_ours": [],
+        "complaints_only_live": [],
+        "violations_only_ours": [],
+        "violations_only_live": []
+      },
+      "unexplained_records": 0,
+      "verdict": "match"
+    },
+    {
+      "bbl": 5005360085,
+      "borough": "SI",
+      "units_pluto": 3,
+      "complaints": 1,
+      "viol_bc": 0,
+      "stratum": "3-5",
+      "gold_matches_silver": true,
+      "live_complaints": 1,
+      "live_viol_bc_all_kinds": 0,
+      "explained": [],
+      "unexplained": {
+        "complaints_only_ours": [],
+        "complaints_only_live": [],
+        "violations_only_ours": [],
+        "violations_only_live": []
+      },
+      "unexplained_records": 0,
+      "verdict": "match"
+    },
+    {
+      "bbl": 5005280045,
+      "borough": "SI",
+      "units_pluto": 16,
+      "complaints": 5,
+      "viol_bc": 8,
+      "stratum": "6-19",
+      "gold_matches_silver": true,
+      "live_complaints": 5,
+      "live_viol_bc_all_kinds": 8,
+      "explained": [],
+      "unexplained": {
+        "complaints_only_ours": [],
+        "complaints_only_live": [],
+        "violations_only_ours": [],
+        "violations_only_live": []
+      },
+      "unexplained_records": 0,
+      "verdict": "match"
+    },
+    {
+      "bbl": 5035460031,
+      "borough": "SI",
+      "units_pluto": 20,
+      "complaints": 1,
+      "viol_bc": 2,
+      "stratum": "20-49",
+      "gold_matches_silver": true,
+      "live_complaints": 1,
+      "live_viol_bc_all_kinds": 2,
+      "explained": [],
+      "unexplained": {
+        "complaints_only_ours": [],
+        "complaints_only_live": [],
+        "violations_only_ours": [],
+        "violations_only_live": []
+      },
+      "unexplained_records": 0,
+      "verdict": "match"
+    },
+    {
+      "bbl": 5005890053,
+      "borough": "SI",
+      "units_pluto": 72,
+      "complaints": 3,
+      "viol_bc": 10,
+      "stratum": "50+",
+      "gold_matches_silver": true,
+      "live_complaints": 3,
+      "live_viol_bc_all_kinds": 10,
+      "explained": [],
+      "unexplained": {
+        "complaints_only_ours": [],
+        "complaints_only_live": [],
+        "violations_only_ours": [],
+        "violations_only_live": []
+      },
+      "unexplained_records": 0,
+      "verdict": "match"
+    },
+    {
+      "bbl": 5001140040,
+      "borough": "SI",
+      "units_pluto": 3,
+      "complaints": 0,
+      "viol_bc": 0,
+      "stratum": "empty record",
+      "gold_matches_silver": true,
+      "live_complaints": 0,
+      "live_viol_bc_all_kinds": 0,
+      "explained": [],
+      "unexplained": {
+        "complaints_only_ours": [],
+        "complaints_only_live": [],
+        "violations_only_ours": [],
+        "violations_only_live": []
+      },
+      "unexplained_records": 0,
+      "verdict": "match"
+    }
+  ]
+}
