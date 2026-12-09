@@ -57,15 +57,15 @@ export default function Explore() {
     map.current = m;
     Promise.all([loadPoints(), m.once("load")]).then(([points]) => {
       m.addSource("b", { type: "geojson", data: points });
-      // r indexes EVIDENCE_ORDER: 0 agree, 1 disagree, 2 no record. Disagree draws on top, no record below.
+      // r indexes EVIDENCE_ORDER: 0 high, 1 mixed, 2 low, 3 no record. Drawn in that order, high on top.
       m.addLayer({
         id: "b", type: "circle", source: "b",
-        layout: { "circle-sort-key": ["match", ["get", "r"], 1, 2, 0, 1, 0] },
+        layout: { "circle-sort-key": ["-", 3, ["get", "r"]] },
         paint: {
           "circle-radius": ["interpolate", ["linear"], ["zoom"],
-            10, ["match", ["get", "r"], 2, 0.8, 1.4],
-            15, ["match", ["get", "r"], 2, 4.5, 7]],
-          "circle-color": ["match", ["get", "r"], 0, EVIDENCE.agree.color, 1, EVIDENCE.disagree.color, EVIDENCE.none.color],
+            10, ["match", ["get", "r"], 3, 0.8, 1.4],
+            15, ["match", ["get", "r"], 3, 4.5, 7]],
+          "circle-color": ["match", ["get", "r"], 0, EVIDENCE.high.color, 1, EVIDENCE.mixed.color, 2, EVIDENCE.low.color, EVIDENCE.none.color],
           "circle-stroke-color": "#fff",
           "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], 11, 0, 14, 1.2],
         },
@@ -78,8 +78,7 @@ export default function Explore() {
         const { x, y } = e.point;
         const found = m.queryRenderedFeatures([[x - HIT_PX, y - HIT_PX], [x + HIT_PX, y + HIT_PX]], { layers: ["b"] });
         if (!found.length) return;
-        const priority = [1, 2, 0]; // same order as the drawing: disagree, agree, no record
-        found.sort((a, b) => priority[b.properties.r] - priority[a.properties.r]);
+        found.sort((a, b) => a.properties.r - b.properties.r); // same order as the drawing: high first
         setSelected(found[0].properties.b);
       });
       m.on("mousemove", (e) => {

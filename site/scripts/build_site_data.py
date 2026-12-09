@@ -39,13 +39,16 @@ READINGS = {
     "open": "open_severe_prevalence_in_period",
 }
 
-# Evidence classes describe whether the readings agree, not whether a building is good or bad:
-# 'agree' when every reading or no reading puts the lot in the top group, 'disagree' otherwise.
+# Evidence classes say how many readings put the lot in the top group, not whether a building is
+# good or bad: 'high' when every reading does, 'low' when none does, 'mixed' otherwise, and 'none'
+# when the lot has no record that year. 'high' and 'low' are kept apart because both are cases of
+# the readings agreeing, and drawing them alike would show the top and the bottom as one group.
 CLASS_SQL = f"""
     CASE
       WHEN complaints + problems + viol_bc + viol_bc_open_dec31_in_period = 0 THEN 'none'
-      WHEN n_top IN (0, {len(READINGS)}) THEN 'agree'
-      ELSE 'disagree'
+      WHEN n_top = {len(READINGS)} THEN 'high'
+      WHEN n_top = 0 THEN 'low'
+      ELSE 'mixed'
     END"""
 
 

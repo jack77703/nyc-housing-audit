@@ -21,7 +21,7 @@ npm run build    # static output in site/dist/
 - `buildings.parquet`: one row per ranked lot (3 or more units, not NYCHA) in the last analysis year, with coordinates from PLUTO, a percentile under four readings (number of complaints, complaints per 100 units, inspector-confirmed problems per 100 units, open severe violations inspected since 2020 per 100 units), whether each reading puts the lot in the citywide top 10%, and an evidence class.
 - `headlines.json`: figures for the story sections, read from `manifests/`.
 
-The readings and the top 10% rule match the picture-change section of `reports/analysis_<snapshot>.md`. Evidence classes say whether the readings agree, never whether a building is good or bad: `agree` (every reading or no reading puts the lot in the top 10%), `disagree` (some do), `none` (no records that year).
+The readings and the top 10% rule match the picture-change section of `reports/analysis_<snapshot>.md`. Evidence classes say how many readings put the lot in the top 10%, never whether a building is good or bad: `high` (every reading does), `mixed` (some do), `low` (none does, but the lot has records that year) and `none` (no records that year). `high` and `low` are kept apart so the top and the bottom of the city never share a color. The readings are not independent (three of them count the same complaints), so agreement between them is partly built in.
 
 To regenerate, fetch only PLUTO from the bronze release, then run the script:
 

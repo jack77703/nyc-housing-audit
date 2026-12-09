@@ -104,7 +104,7 @@ export default function Story() {
         <div className="wrap">
           <div className="explore-head reveal">
             <div className="eyebrow">Explore</div>
-            <h2>Every dot is a building. Its color says whether four readings of its record agree.</h2>
+            <h2>Every dot is a building. Its color says how many of four readings put it in the city's highest 10%.</h2>
           </div>
           <Explore />
           <p className="caveat">

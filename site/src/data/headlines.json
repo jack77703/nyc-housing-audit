@@ -56,9 +56,10 @@
       "open": 100.0
     },
     "evidence_counts": {
-      "agree": 27137,
+      "low": 21238,
+      "mixed": 28807,
       "none": 116368,
-      "disagree": 28807
+      "high": 5899
     },
     "lots_without_coordinates": 175
   }

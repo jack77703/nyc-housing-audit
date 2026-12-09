@@ -117,7 +117,7 @@ function EmptyCard() {
       <h3>Pick a building</h3>
       <p className="verdict-note">
         Click a dot or search an address. Each of the {total.toLocaleString()} buildings with 3 or more units is read
-        four ways, and sorted by whether the readings agree.
+        four ways, and sorted by how many readings put it in the city's highest 10%.
       </p>
       <div className="class-list">
         {EVIDENCE_ORDER.map((e) => (
