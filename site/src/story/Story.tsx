@@ -133,6 +133,45 @@ export default function Story() {
           </div>
         </div>
       </section>
+      <section id="methods">
+        <div className="wrap">
+          <div className="reveal">
+            <div className="eyebrow">Methods &amp; limitations</div>
+            <h2>What a dot can and cannot tell you.</h2>
+          </div>
+          <div className="methods reveal">
+            <div>
+              <h3>Method</h3>
+              <dl>
+                <dt>Unit</dt>
+                <dd>One tax lot (BBL) per year, with 3 or more residential units. NYCHA is not compared.</dd>
+                <dt>Four readings</dt>
+                <dd>Complaints; complaints per 100 units; inspector-confirmed problems per 100 units;
+                  open severe violations inspected since {headlines.first_year} per 100 units.</dd>
+                <dt>Highest 10%</dt>
+                <dd>For each reading, the top 10% of the {buildings.ranked_lots.toLocaleString()} lots compared
+                  in {buildings.year}, ties at the cutoff included. A zero never counts.</dd>
+                <dt>Color</dt>
+                <dd>Consistent: all four readings or none put the lot in the highest 10%. Mixed signals: some do.
+                  No record: nothing on file that year.</dd>
+              </dl>
+            </div>
+            <div>
+              <h3>Limitations</h3>
+              <ul>
+                <li><b>A lot is not a building.</b> {pct(buildings.multi_building_pct)}% of lots hold more than one building,
+                  and one complex can span several lots.</li>
+                <li><b>One address per lot.</b> Another entrance's address may not be found.</li>
+                <li><b>{buildings.lots_without_coordinates} lots</b> have no coordinates and are not on the map.</li>
+                <li><b>Reporting, not conditions.</b> Most problems are never reported.</li>
+                <li><b>{buildings.year} is still settling.</b> Records for the latest year are still being added and closed.</li>
+                <li><b>No landlord ranking.</b> Registered names are not owners, and {pct(traps.names)}% of lots
+                  miss other lots under the same company because names are spelled differently.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
       <footer>
         Data: NYC Open Data (HPD complaints, violations and registrations; PLUTO) and the NYC Housing and Vacancy Survey.
         Snapshot {headlines.snapshot}. Map © OpenStreetMap contributors, OpenFreeMap.

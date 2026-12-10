@@ -153,6 +153,16 @@ h2 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.05; max-width: 18ch; }
 .step:last-child span { color: #262a52; }
 .proof { display: flex; gap: 3rem; margin-top: 3rem; flex-wrap: wrap; color: #a7aab3; font-size: 0.92rem; }
 .proof b { color: var(--paper); font-family: var(--serif); font-size: 1.5rem; margin-right: 0.4rem; }
+
+/* Methods & limitations */
+.methods { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; margin-top: 3rem; }
+.methods h3 { margin: 0 0 1.2rem; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--muted); }
+.methods dl { margin: 0; display: grid; grid-template-columns: 8.5rem 1fr; gap: 1rem 1.2rem; }
+.methods dt { font-weight: 600; font-size: 0.92rem; }
+.methods dd { margin: 0; color: var(--muted); font-size: 0.92rem; line-height: 1.5; }
+.methods ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 1rem; }
+.methods li { font-size: 0.92rem; line-height: 1.5; color: var(--muted); padding-left: 1rem; border-left: 2px solid var(--line); }
+.methods li b { color: var(--ink); font-weight: 600; }
 footer { padding: 2rem 2.5rem; font-size: 0.8rem; color: #7d808a; background: var(--ink); border-top: 1px solid #2a2d35; }
 
 /* Full record page */
@@ -169,7 +179,7 @@ main.record .meta, main.record .note { color: var(--muted); font-size: 0.9rem; }
 
 @media (max-width: 900px) {
   .traps, .flow { grid-template-columns: 1fr 1fr; }
-  .split, .explore { grid-template-columns: 1fr; }
+  .split, .explore, .methods { grid-template-columns: 1fr; }
   .explore { height: auto; }
   .mapwrap { height: 60vh; }
   .step { margin: 0 0 1rem; }

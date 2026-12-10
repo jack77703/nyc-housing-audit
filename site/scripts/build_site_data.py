@@ -54,7 +54,7 @@ def build_buildings(con: duckdb.DuckDBPyConnection, snapshot: str, year: int, ou
     pluto = paths.bronze(snapshot, "pluto")
     con.execute(f"""
         CREATE TABLE ranked AS
-        SELECT bbl, units_pluto, complaints, problems, viol_bc, viol_bc_open_dec31_in_period,
+        SELECT bbl, units_pluto, multi_building, complaints, problems, viol_bc, viol_bc_open_dec31_in_period,
                {", ".join(f"{sql} AS m_{key}" for key, sql in READINGS.items())}
         FROM '{export}' WHERE year = {year} AND complaint_pct IS NOT NULL""")
     n = con.execute("SELECT count(*) FROM ranked").fetchone()[0]
@@ -88,10 +88,12 @@ def build_buildings(con: duckdb.DuckDBPyConnection, snapshot: str, year: int, ou
     counts = dict(con.execute("SELECT evidence, count(*) FROM classified GROUP BY 1").fetchall())
     no_coords = con.execute(f"SELECT count(*) FROM '{out}' WHERE lat IS NULL").fetchone()[0]
     rows = con.execute(f"SELECT count(*) FROM '{out}'").fetchone()[0]
+    multi_building_pct = con.execute("SELECT 100.0 * avg(multi_building::INT) FROM ranked").fetchone()[0]
     if rows != n or sum(counts.values()) != n:
         raise SystemExit(f"row count mismatch: ranked {n}, written {rows}, classes {sum(counts.values())}")
     return {"year": year, "ranked_lots": n, "top_size": k, "cutoffs": cutoffs,
-            "evidence_counts": counts, "lots_without_coordinates": no_coords}
+            "evidence_counts": counts, "lots_without_coordinates": no_coords,
+            "multi_building_pct": multi_building_pct}
 
 
 def build_headlines(snapshot: str, buildings: dict) -> dict:

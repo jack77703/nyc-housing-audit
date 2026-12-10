@@ -25,6 +25,7 @@ export default function App() {
           <a href="#unreported">Unreported</a>
           <a href="#explore">Explore</a>
           <a href="#behind">How it's built</a>
+          <a href="#methods">Methods</a>
         </nav>
       </header>
       {building ? <main className="record"><BuildingPage bbl={building[1]} /></main> : <Story />}
